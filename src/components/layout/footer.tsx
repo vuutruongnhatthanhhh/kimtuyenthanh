@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { CloudDivider } from "@/components/decorative/ornaments";
+import { FOOTER_LINKS } from "@/config/navigation";
+import { SITE } from "@/config/site";
+
+export function Footer() {
+  return (
+    <footer className="no-print mt-20 border-t border-line/60 bg-deep/60 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p className="font-display text-2xl">{SITE.name}</p>
+          <p className="mt-1 text-soft">{SITE.slogan}</p>
+          <CloudDivider className="mt-5" />
+          <p className="mt-5 max-w-prose text-sm text-muted">
+            Tử Vi Đẩu Số là hệ thống quan niệm truyền thống, chưa được khoa học chứng minh có khả năng dự đoán tương lai. Nội dung trên Mệnh An để tham khảo, tìm hiểu văn hóa và suy ngẫm cá nhân.
+          </p>
+        </div>
+        <ul className="grid content-start gap-x-6 gap-y-1 sm:grid-cols-2">
+          {FOOTER_LINKS.map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1.5 text-sm text-soft hover:text-gold-soft">{l.label}</Link></li>)}
+        </ul>
+      </div>
+    </footer>
+  );
+}

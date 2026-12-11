@@ -1,0 +1,119 @@
+"use client";
+
+import { Bell, ChevronRight, Search, UserRound } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Popover } from "radix-ui";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { SEGMENT_LABELS } from "@/config/navigation";
+import { SERVICES, serviceBySlug } from "@/config/services";
+import { formatDate } from "@/lib/utils";
+import { dayStemBranch, nameOf } from "@/modules/lich/can-chi";
+import { solarToLunar } from "@/modules/lich/lunar";
+import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
+import { useUser } from "./use-user";
+
+function Breadcrumb() {
+  const segments = usePathname().split("/").filter(Boolean);
+  if (segments.length === 0) return <span className="text-sm text-soft">Dashboard</span>;
+  const label = (s: string) => SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? ARTICLES.find((a) => a.slug === s)?.title ?? "Chi tiết";
+  return (
+    <nav aria-label="Breadcrumb" className="min-w-0">
+      <ol className="flex items-center gap-1.5 text-sm">
+        <li className="hidden sm:block"><Link href="/" className="text-muted hover:text-ink">Dashboard</Link></li>
+        {segments.map((s, i) => {
+          const last = i === segments.length - 1;
+          return (
+            <li key={s} className={last ? "flex min-w-0 items-center gap-1.5" : "hidden items-center gap-1.5 sm:flex"}>
+              <ChevronRight className="hidden size-3.5 shrink-0 text-line sm:block" aria-hidden="true" />
+              {last ? <span aria-current="page" className="truncate text-ink">{label(s)}</span> : <Link href={`/${segments.slice(0, i + 1).join("/")}`} className="text-muted hover:text-ink">{label(s)}</Link>}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+const TARGETS = [
+  { label: "Lập lá số tử vi", href: "/tu-vi/lap-la-so", note: "Tử Vi" },
+  { label: "Đổi ngày âm lịch, dương lịch", href: "/tra-cuu", note: "Tra cứu" },
+  { label: "Tra can chi và nạp âm", href: "/tra-cuu", note: "Tra cứu" },
+  ...SERVICES.filter((s) => s.onDashboard).map((s) => ({ label: s.name, href: `/${s.slug}`, note: s.status === "active" ? "Dịch vụ" : "Sắp ra mắt" })),
+  ...ARTICLES.map((a) => ({ label: a.title, href: `/tu-vi/kien-thuc/${a.slug}`, note: "Kiến thức" })),
+];
+
+function ServiceSearch() {
+  const [query, setQuery] = useState("");
+  const [focused, setFocused] = useState(false);
+  const router = useRouter();
+  const results = query.trim() ? TARGETS.filter((t) => strip(t.label).includes(strip(query.trim()))).slice(0, 7) : [];
+  const close = () => { setQuery(""); setFocused(false); };
+  return (
+    <form
+      role="search"
+      className="relative hidden w-full max-w-xs md:block"
+      onSubmit={(e) => { e.preventDefault(); if (results[0]) { router.push(results[0].href); close(); } }}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
+      onKeyDown={(e) => { if (e.key === "Escape") close(); }}
+    >
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm dịch vụ, kiến thức" aria-label="Tìm dịch vụ, kiến thức" className="h-10 w-full rounded-sm border border-line bg-deep/50 pr-3 pl-9 text-sm placeholder:text-muted focus:border-gold" />
+      {focused && query.trim() && (
+        <ul className="absolute top-full right-0 left-0 mt-2 overflow-hidden rounded-sm border border-line bg-raised shadow-lift">
+          {results.length === 0 && <li className="px-4 py-3 text-sm text-soft">Không tìm thấy mục phù hợp.</li>}
+          {results.map((r) => (
+            <li key={r.label}>
+              <Link href={r.href} onClick={close} className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm hover:bg-card focus-visible:bg-card">
+                <span>{r.label}</span><span className="shrink-0 text-xs text-soft">{r.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </form>
+  );
+}
+
+const subscribe = (cb: () => void) => { const t = setInterval(cb, 60000); return () => clearInterval(t); };
+/** Ngày hôm nay theo giờ Việt Nam, dạng chuỗi để ổn định giữa các lần render. */
+const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+
+function Today() {
+  const iso = useSyncExternalStore(subscribe, todayVn, () => null);
+  if (!iso) return <div className="hidden h-9 w-40 xl:block" />;
+  const [year, month, day] = iso.split("-").map(Number);
+  const lunar = solarToLunar({ year, month, day });
+  return (
+    <div className="hidden shrink-0 text-right text-sm leading-snug xl:block">
+      <p className="text-soft">{formatDate({ year, month, day })}</p>
+      <p className="text-muted">{lunar.day} tháng {lunar.month}{lunar.isLeapMonth ? " nhuận" : ""} âm, ngày {nameOf(dayStemBranch({ year, month, day }))}</p>
+    </div>
+  );
+}
+
+export function Header({ menu }: { menu: ReactNode }) {
+  const user = useUser();
+  return (
+    <header className="no-print sticky top-0 z-20 flex h-18 items-center gap-3 border-b border-line/60 bg-night/92 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+      {menu}
+      <div className="min-w-0 flex-1"><Breadcrumb /></div>
+      <ServiceSearch />
+      <Today />
+      <Popover.Root>
+        <Popover.Trigger className="grid size-11 shrink-0 place-items-center rounded-sm text-soft hover:bg-raised" aria-label="Thông báo"><Bell className="size-[1.15rem]" strokeWidth={1.5} aria-hidden="true" /></Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content sideOffset={8} align="end" className="z-40 w-64 rounded-sm border border-line bg-raised p-4 text-sm text-soft shadow-lift">Bạn chưa có thông báo nào.</Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+      {user ? (
+        <Link href="/tai-khoan" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/60 bg-card text-gold-soft" aria-label="Tài khoản của tôi"><UserRound className="size-4.5" aria-hidden="true" /></Link>
+      ) : (
+        <Link href="/dang-nhap" className={buttonVariants({ variant: "outline", size: "sm", className: "shrink-0" })}>Đăng nhập</Link>
+      )}
+    </header>
+  );
+}

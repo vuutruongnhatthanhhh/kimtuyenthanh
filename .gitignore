@@ -1,0 +1,39 @@
+# Thư viện
+node_modules/
+
+# Kết quả build
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Biến môi trường và khóa bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Kiểm thử
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+coverage/
+
+# Supabase và hosting
+supabase/.temp/
+supabase/.branches/
+.vercel/
+
+# Log
+*.log
+
+# Công cụ, editor, hệ điều hành
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
