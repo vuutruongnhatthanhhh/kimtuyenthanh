@@ -13,7 +13,7 @@ Bảng miếu hãm, đại vận và lưu niên, xuất PDF, các sao còn thi�
 
 ## Các module tiếp theo
 
-Thứ tự đề xuất theo phần dùng lại được: Lịch vạn niên (đã có bộ lịch), Tình duyên (so hai lá số), Bát Tự (cần thêm tiết khí), Thần số học, rồi các module còn lại. Để mở một module: tạo `src/modules/<tên>`, trang trong `src/app/<slug>`, đổi `status` ở `src/config/services.ts` và `supabase/seed.sql`.
+Bát Tự đã mở (12/2026); còn thiếu lưu vào tài khoản, giờ mặt trời thực, dụng thần. Thần số học đã mở (12/2026), tính hoàn toàn trên trình duyệt; còn thiếu lưu vào tài khoản và so hai người. Tình duyên đã mở (12/2026): xem tuổi, cung phi, Bát Tự, Thần số học, năm cưới theo tục lệ; còn thiếu so cung Phu Thê trong Tử Vi và lưu vào tài khoản. Chiêm tinh đã mở (12/2026): bản đồ sao, hệ nhà Whole Sign; còn thiếu hệ Placidus, nhập toạ độ tùy ý, vận hạn (transit). Tarot đã mở (12/2026): 78 lá, 5 kiểu trải bài, xáo bằng crypto trên trình duyệt; còn thiếu lưu lượt rút vào tài khoản, thêm kiểu trải bài và tranh minh họa riêng cho từng lá. Kinh Dịch đã mở (12/2026): 64 quẻ, gieo xu, nhập quẻ tự gieo, Mai Hoa theo thời gian, quy tắc hào động của Chu Hy; còn thiếu lưu quẻ, cỏ thi, Mai Hoa đầy đủ và Lục Hào. Phong thủy nhà cửa đã mở (12/2026): Bát Trạch theo tuổi, đánh giá hướng nhà bằng hướng hoặc số độ, bố trí từng phòng, màu theo mệnh, năm làm nhà; còn thiếu vẽ mặt bằng, Huyền Không Phi Tinh và lưu kết quả. Thứ tự đề xuất tiếp theo: Lịch vạn niên (đã có lịch âm và tiết khí), rồi các module còn lại. Để mở một module: tạo `src/modules/<tên>`, trang trong `src/app/<slug>`, đổi `status` ở `src/config/services.ts` và `supabase/seed.sql`.
 
 ## Cần quyết định kinh doanh
 

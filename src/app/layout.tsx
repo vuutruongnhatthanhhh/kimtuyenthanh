@@ -4,6 +4,10 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Footer } from "@/components/layout/footer";
 import { SITE } from "@/config/site";
+import { BaziProvider } from "@/modules/bat-tu/components/bazi-context";
+import { NumerologyProvider } from "@/modules/than-so-hoc/components/numerology-context";
+import { CompatProvider } from "@/modules/tinh-duyen/components/compat-context";
+import { AstroProvider } from "@/modules/chiem-tinh/components/astro-context";
 import { ReadingProvider } from "@/modules/tu-vi/components/reading-context";
 import "./globals.css";
 
@@ -23,7 +27,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="vi" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
         <ReadingProvider>
-          <AppShell footer={<Footer />}>{children}</AppShell>
+          <BaziProvider>
+            <NumerologyProvider>
+              <CompatProvider>
+                <AstroProvider>
+                  <AppShell footer={<Footer />}>{children}</AppShell>
+                </AstroProvider>
+              </CompatProvider>
+            </NumerologyProvider>
+          </BaziProvider>
         </ReadingProvider>
       </body>
     </html>

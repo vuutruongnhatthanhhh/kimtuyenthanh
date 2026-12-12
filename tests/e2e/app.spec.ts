@@ -1,5 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
+import { loadEnvConfig } from "@next/env";
 import { expect, test as base, type Page } from "@playwright/test";
+
+/** Đọc .env giống Next.js để biết bản build có cấu hình Supabase hay không. */
+const supabaseConfigured = Boolean(loadEnvConfig(process.cwd(), false, { info: () => {}, error: () => {} }).combinedEnv.NEXT_PUBLIC_SUPABASE_URL);
 
 /** Mọi test đều thất bại nếu trang có lỗi console. */
 const test = base.extend<{ page: Page }>({
@@ -25,6 +29,227 @@ async function castChart(page: Page) {
   await expect(page.getByRole("heading", { name: "Lá số của Bình" })).toBeVisible();
 }
 
+async function castBazi(page: Page) {
+  await page.goto("/bat-tu/lap-la-so");
+  await page.getByLabel("Tên gọi").fill("Bình");
+  await page.getByText("Nam", { exact: true }).click();
+  await page.getByLabel("Ngày", { exact: true }).fill("20");
+  await page.getByLabel("Tháng", { exact: true }).fill("5");
+  await page.getByLabel("Năm", { exact: true }).fill("1990");
+  await page.getByLabel("Giờ (0–23)").fill("9");
+  await page.getByLabel("Phút").fill("30");
+  await page.getByRole("button", { name: "Lập Bát Tự" }).click();
+  await expect(page.getByRole("heading", { name: "Bát Tự của Bình" })).toBeVisible();
+}
+
+async function castNumerology(page: Page) {
+  await page.goto("/than-so-hoc/tinh");
+  await page.getByLabel("Họ tên đầy đủ (không bắt buộc)").fill("Trần An");
+  await page.getByLabel("Ngày", { exact: true }).fill("20");
+  await page.getByLabel("Tháng", { exact: true }).fill("5");
+  await page.getByLabel("Năm", { exact: true }).fill("1990");
+  await page.getByRole("button", { name: "Xem các con số" }).click();
+  await expect(page.getByRole("heading", { name: "Các con số của Trần An" })).toBeVisible();
+}
+
+async function castCompat(page: Page) {
+  await page.goto("/tinh-duyen/xem");
+  for (const [i, p] of [["Người thứ nhất", { name: "An", g: "Nam", d: "20", m: "5", y: "1990" }], ["Người thứ hai", { name: "Bình", g: "Nữ", d: "15", m: "1", y: "1993" }]] as const) {
+    const box = page.getByRole("group", { name: i });
+    await box.getByLabel("Tên gọi (không bắt buộc)").fill(p.name);
+    await box.getByText(p.g, { exact: true }).click();
+    await box.getByLabel("Ngày", { exact: true }).fill(p.d);
+    await box.getByLabel("Tháng", { exact: true }).fill(p.m);
+    await box.getByLabel("Năm", { exact: true }).fill(p.y);
+  }
+  await page.getByRole("button", { name: "Xem tình duyên" }).click();
+  await expect(page.getByRole("heading", { name: "An và Bình" })).toBeVisible();
+}
+
+async function castAstro(page: Page) {
+  await page.goto("/chiem-tinh/lap-ban-do");
+  await page.getByLabel("Tên gọi (không bắt buộc)").fill("An");
+  await page.getByLabel("Ngày", { exact: true }).fill("20");
+  await page.getByLabel("Tháng", { exact: true }).fill("5");
+  await page.getByLabel("Năm", { exact: true }).fill("1990");
+  await page.getByLabel("Giờ (0–23)").fill("9");
+  await page.getByLabel("Phút").fill("30");
+  await page.getByLabel("Thành phố gần nơi sinh nhất").selectOption("ha-noi");
+  await page.getByRole("button", { name: "Lập bản đồ sao" }).click();
+  await expect(page.getByRole("heading", { name: "Bản đồ sao của An" })).toBeVisible();
+}
+
+test("Tarot: xáo, rút ba lá, lật và đọc", async ({ page }) => {
+  await page.goto("/tarot");
+  await page.getByRole("link", { name: "Rút bài" }).first().click();
+  await expect(page).toHaveURL(/\/tarot\/rut-bai$/);
+  await page.getByText("Ba lá: tình huống và lời khuyên").click();
+  await page.getByText("Công việc", { exact: true }).click();
+  await page.getByLabel("Câu hỏi của bạn (không bắt buộc)").fill("Mình nên chú ý điều gì?");
+  await page.getByRole("button", { name: "Xáo bài" }).click();
+  await expect(page.getByRole("button", { name: /Lá úp thứ/ })).toHaveCount(78);
+  for (const n of [3, 30, 60]) await page.getByRole("button", { name: `Lá úp thứ ${n}`, exact: true }).click();
+  await page.getByRole("button", { name: "Lật tất cả" }).click();
+  await expect(page.getByRole("heading", { name: "Nhìn tổng thể" })).toBeVisible();
+  await expect(page.getByText("Câu hỏi: “Mình nên chú ý điều gì?”")).toBeVisible();
+  await expect(page.locator("article h3")).toHaveCount(3);
+  // Câu hỏi không vào URL hay bộ nhớ trình duyệt.
+  expect(page.url()).not.toContain("chú");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toContain("chú ý");
+});
+
+test("Tarot: trang ý nghĩa lá bài", async ({ page }) => {
+  await page.goto("/tarot/bai");
+  await page.getByRole("link", { name: "Ngôi Sao" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Ngôi Sao" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lá ngược" })).toBeVisible();
+});
+
+test("Kinh Dịch: nhập quẻ tự gieo, gieo xu và lập quẻ Mai Hoa", async ({ page }) => {
+  await page.goto("/kinh-dich");
+  await page.getByRole("link", { name: "Gieo quẻ" }).first().click();
+  await expect(page).toHaveURL(/\/kinh-dich\/gieo-que$/);
+  await page.getByLabel("Điều bạn muốn hỏi (không bắt buộc)").fill("Nên giữ thái độ nào?");
+  await page.getByText("Tự gieo, nhập kết quả").click();
+  for (let i = 1; i <= 6; i++) await page.getByLabel(`Lần ${i} (hào ${i})`).selectOption(i === 1 ? "9" : "7");
+  await page.getByRole("button", { name: "Lập quẻ" }).click();
+  await expect(page.getByRole("heading", { name: "Quẻ của bạn" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "1. Thuần Càn" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "44. Thiên Phong Cấu" })).toBeVisible();
+  await expect(page.getByText("Trọng tâm: Hào Sơ Cửu, quẻ Càn")).toBeVisible();
+  await expect(page.getByText("Câu hỏi: “Nên giữ thái độ nào?”")).toBeVisible();
+
+  await page.getByText("Gieo xu trực tuyến").click();
+  await page.getByRole("button", { name: "Gieo lần 1" }).click();
+  await expect(page.getByRole("img", { name: /Mặt (dương|âm)/ })).toHaveCount(3);
+  await page.getByRole("button", { name: "Gieo nhanh cả sáu" }).click();
+  await expect(page.getByRole("heading", { name: "Đọc quẻ thế nào" })).toBeVisible();
+
+  await page.getByText("Theo thời gian (Mai Hoa)").click();
+  await page.getByLabel("Ngày dương lịch").fill("10/02/2024");
+  await page.getByLabel("Giờ", { exact: true }).selectOption("12");
+  await page.getByRole("button", { name: "Lập quẻ" }).click();
+  await expect(page.getByRole("link", { name: "4. Sơn Thủy Mông" })).toBeVisible();
+  expect(page.url()).not.toContain("thái");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toContain("thái độ");
+});
+
+test("Kinh Dịch: trang quẻ có đủ sáu hào", async ({ page }) => {
+  await page.goto("/kinh-dich/que");
+  await page.getByRole("link", { name: /^11 Thái/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Địa Thiên Thái" })).toBeVisible();
+  await expect(page.getByText(/^Hào \d: /)).toHaveCount(6);
+  await page.getByRole("link", { name: /Quẻ sau/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Thiên Địa Bĩ" })).toBeVisible();
+});
+
+test("Phong thủy: xem hướng nhà theo tuổi và số độ la bàn", async ({ page }) => {
+  await page.goto("/phong-thuy");
+  await page.getByRole("link", { name: "Xem hướng hợp tuổi" }).first().click();
+  await expect(page).toHaveURL(/\/phong-thuy\/xem-huong$/);
+  await page.getByLabel("Ngày sinh (dương lịch)").pressSequentially("31022000");
+  await expect(page.getByLabel("Ngày sinh (dương lịch)")).toHaveValue("31/02/2000");
+  await page.getByRole("button", { name: "Xem hướng hợp tuổi" }).click();
+  await expect(page.getByText(/^Ngày sinh chưa đúng/)).toBeVisible();
+  await page.getByLabel("Ngày sinh (dương lịch)").fill("20/05/1990");
+  await page.getByLabel("Hướng nhà", { exact: true }).selectOption("nam");
+  await page.getByLabel("Năm dự định làm nhà (không bắt buộc)").fill("2026");
+  await page.getByRole("button", { name: "Xem hướng hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Kết quả cho nam tuổi Canh Ngọ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cung Khảm, Đông tứ mệnh" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /La bàn tám hướng cho cung Khảm/ })).toBeVisible();
+  await expect(page.getByText("Hướng nhà gặp Diên Niên")).toBeVisible();
+  for (const h of ["Gợi ý bố trí theo tuổi bạn", "Màu sắc hợp mệnh Lộ Bàng Thổ", "Năm làm nhà theo tục lệ"]) await expect(page.getByRole("heading", { name: h })).toBeVisible();
+  await expect(page.locator("tbody tr")).toHaveCount(10);
+
+  await page.getByText("Nữ", { exact: true }).click();
+  await page.getByLabel("Tôi đã đo bằng la bàn, nhập số độ").check();
+  await page.getByLabel("Số độ la bàn").fill("21");
+  await page.getByRole("button", { name: "Xem hướng hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Cung Cấn, Tây tứ mệnh" })).toBeVisible();
+  await expect(page.getByText(/thuộc sơn Quý/)).toBeVisible();
+  await expect(page.getByText(/sát ranh giới hai cung/)).toBeVisible();
+  expect(page.url()).not.toContain("1990");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toContain("1990");
+});
+
+test("Phong thủy: nguyên tắc từng phòng và bảng cung mệnh", async ({ page }) => {
+  await page.goto("/phong-thuy/nguyen-tac");
+  await expect(page.getByRole("heading", { level: 2, name: "Bếp" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tọa hung hướng cát" })).toBeVisible();
+  await page.goto("/phong-thuy/cung-menh");
+  const row = page.getByRole("row", { name: /^1990 / });
+  await expect(row).toContainText("Canh Ngọ");
+  await expect(row).toContainText("Khảm");
+  await expect(row).toContainText("Cấn");
+});
+
+test("Chiêm tinh: lập bản đồ sao và đọc các phần", async ({ page }) => {
+  await page.goto("/chiem-tinh");
+  await page.getByRole("link", { name: "Lập bản đồ sao" }).first().click();
+  await expect(page).toHaveURL(/\/chiem-tinh\/lap-ban-do$/);
+  await castAstro(page);
+  await expect(page).toHaveURL(/\/chiem-tinh\/ket-qua$/);
+  // 20/05/1990 09:30 Hà Nội: Mặt Trời ở cuối Kim Ngưu.
+  await expect(page.getByRole("heading", { name: "Mặt Trời ở Kim Ngưu" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Vòng bản đồ sao/ })).toBeVisible();
+  for (const h of ["Bộ ba chính", "Các hành tinh", "Mười hai nhà", "Góc chiếu", "Cân bằng nguyên tố", "Cách tính"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  }
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Chưa có bản đồ sao để xem" })).toBeVisible();
+});
+
+test("Tình duyên: so hai người và đọc các phần", async ({ page }) => {
+  await page.goto("/tinh-duyen");
+  await page.getByRole("link", { name: "Xem tình duyên" }).first().click();
+  await expect(page).toHaveURL(/\/tinh-duyen\/xem$/);
+  await castCompat(page);
+  await expect(page).toHaveURL(/\/tinh-duyen\/ket-qua$/);
+  // 15/01/1993 còn trước Tết nên Bình tuổi Nhâm Thân; Canh Ngọ (Lộ Bàng Thổ) sinh Nhâm Thân (Kiếm Phong Kim).
+  await expect(page.getByText("Nhâm Thân (1992)")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mệnh nạp âm: Tương sinh" })).toBeVisible();
+  for (const h of ["Tổng quan", "Xem tuổi", "Cung phi Bát trạch", "Bát Tự", "Thần số học", "Năm cưới theo tục lệ", "Gợi ý trò chuyện"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  }
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Chưa có kết quả để xem" })).toBeVisible();
+});
+
+test("Thần số học: tính các con số và đọc các phần", async ({ page }) => {
+  await page.goto("/than-so-hoc");
+  await page.getByRole("link", { name: "Tính thần số học" }).first().click();
+  await expect(page).toHaveURL(/\/than-so-hoc\/tinh$/);
+  await castNumerology(page);
+  await expect(page).toHaveURL(/\/than-so-hoc\/ket-qua$/);
+  // 20/05/1990, "Trần An": chủ đạo 8, sứ mệnh 5 (đã kiểm ở unit test).
+  await expect(page.getByRole("heading", { name: "Số 8: Người tổ chức" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sứ mệnh: 5" })).toBeVisible();
+  await expect(page.getByRole("table", { name: /Biểu đồ ngày sinh/ })).toBeVisible();
+  for (const h of ["Các con số từ tên", "Biểu đồ ngày sinh", "Đỉnh cao và thử thách", "Năm cá nhân", "Cách tính"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  }
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Chưa có kết quả để xem" })).toBeVisible();
+});
+
+test("Bát Tự: lập tứ trụ và đọc các phần", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Lập Bát Tự" }).first().click();
+  await expect(page).toHaveURL(/\/bat-tu\/lap-la-so$/);
+  await castBazi(page);
+  await expect(page).toHaveURL(/\/bat-tu\/ket-qua$/);
+  // 20/05/1990 09:30 giờ Việt Nam: Canh Ngọ, Tân Tỵ, Ất Dậu, Tân Tỵ (đã đối chiếu lunar-typescript).
+  const table = page.getByRole("table", { name: /Tứ trụ/ });
+  for (const c of ["Canh", "Ngọ", "Tân", "Tỵ", "Ất", "Dậu"]) await expect(table.getByText(c, { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ất Mộc – hoa cỏ, dây leo" })).toBeVisible();
+  for (const h of ["Mùa sinh và sức mạnh", "Thập thần", "Đại vận", "Lưu niên", "Cơ sở và quy ước"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  }
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Chưa có lá số để xem" })).toBeVisible();
+});
+
 test("Dashboard → Tử Vi → nhập → lá số → chi tiết cung", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Thấu hiểu bản thân");
@@ -38,7 +263,7 @@ test("Dashboard → Tử Vi → nhập → lá số → chi tiết cung", async 
   await expect(page.getByRole("heading", { name: "Cung Quan Lộc", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Xem cung Quan Lộc" })).toHaveAttribute("aria-pressed", "true");
   await page.getByText("Cơ sở luận giải").first().click();
-  await expect(page.getByText("Thẩm định").first()).toBeVisible();
+  await expect(page.getByText("Quy tắc", { exact: true }).first()).toBeVisible();
   for (const name of ["Danh sách sao", "Cơ sở và thuật ngữ", "Luận giải"]) {
     await page.getByRole("tab", { name, exact: true }).click();
     await expect(page.getByRole("tabpanel", { name, exact: true })).toBeVisible();
@@ -101,6 +326,7 @@ test("không biết giờ sinh thì chỉ trả về phần tính được", asy
 });
 
 test("chưa kết nối Supabase: báo rõ, không giả lập", async ({ page }) => {
+  test.skip(supabaseConfigured, "Đã cấu hình Supabase trong .env");
   for (const path of ["/dang-nhap", "/dang-ky", "/ho-so-cua-toi", "/bao-cao-cua-toi", "/lich-su-tra-cuu", "/tai-khoan"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Tài khoản chưa được cấu hình" })).toBeVisible();
@@ -122,11 +348,11 @@ test("tra cứu: đổi lịch", async ({ page }) => {
 });
 
 test("trang cá nhân và sắp ra mắt có noindex; trang công khai thì không", async ({ page }) => {
-  for (const path of ["/tu-vi/ket-qua", "/bat-tu", "/dang-nhap", "/tai-khoan"]) {
+  for (const path of ["/tu-vi/ket-qua", "/bat-tu/ket-qua", "/than-so-hoc/ket-qua", "/tinh-duyen/ket-qua", "/chiem-tinh/ket-qua", "/lich-van-nien", "/dang-nhap", "/tai-khoan"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   }
-  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung", "/bat-tu", "/bat-tu/kien-thuc/thap-than", "/than-so-hoc", "/than-so-hoc/kien-thuc/bieu-do-ngay-sinh", "/tinh-duyen", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/kien-thuc/goc-chieu", "/tarot", "/tarot/bai/ngoi-sao", "/tarot/kien-thuc/la-nguoc", "/kinh-dich", "/kinh-dich/que/11-dia-thien-thai", "/kinh-dich/kien-thuc/bat-quai", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/kien-thuc/bat-trach", "/kien-thuc"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
@@ -141,19 +367,50 @@ test("mọi liên kết nội bộ trên Dashboard đều mở được", async 
 });
 
 test("không tràn ngang và không có lỗi tiếp cận nghiêm trọng", async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(400_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const check = async (label: string) => {
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), label).toBeLessThanOrEqual(0);
+    // So với độ rộng thiết bị: trình duyệt di động tự nới khung nhìn khi trang tràn, nên innerWidth không đáng tin.
+    const width = page.viewportSize()!.width;
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), label).toBeLessThanOrEqual(width);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${label} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
   };
-  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/dieu-khoan", "/dang-nhap"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/bat-tu/lap-la-so", "/bat-tu/kien-thuc/tang-can", "/than-so-hoc", "/than-so-hoc/tinh", "/than-so-hoc/kien-thuc/con-so-chu-dao", "/tinh-duyen", "/tinh-duyen/xem", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/lap-ban-do", "/chiem-tinh/kien-thuc/12-cung-hoang-dao", "/tarot", "/tarot/rut-bai", "/tarot/bai", "/tarot/bai/10-kiem", "/tarot/kien-thuc/cac-trai-bai", "/kinh-dich", "/kinh-dich/gieo-que", "/kinh-dich/que", "/kinh-dich/que/1-thuan-can", "/kinh-dich/kien-thuc/64-que", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/cung-menh", "/phong-thuy/kien-thuc/xac-dinh-huong-nha", "/dieu-khoan", "/dang-nhap"]) {
     await page.goto(path);
     await check(path);
   }
   await castChart(page);
   await check("/tu-vi/ket-qua");
+  await castBazi(page);
+  await check("/bat-tu/ket-qua");
+  await castNumerology(page);
+  await check("/than-so-hoc/ket-qua");
+  await castCompat(page);
+  await check("/tinh-duyen/ket-qua");
+  await castAstro(page);
+  await check("/chiem-tinh/ket-qua");
+  await page.goto("/tarot/rut-bai");
+  await page.getByText("Mười lá: Chữ thập Celtic").click();
+  await page.getByRole("button", { name: "Xáo bài" }).click();
+  await check("/tarot/rut-bai (chọn lá)");
+  await page.getByRole("button", { name: "Chọn giúp tôi" }).click();
+  await page.getByRole("button", { name: "Lật tất cả" }).click();
+  await expect(page.getByRole("heading", { name: "Nhìn tổng thể" })).toBeVisible();
+  await check("/tarot/rut-bai (kết quả)");
+  await page.goto("/kinh-dich/gieo-que");
+  await page.getByRole("button", { name: "Gieo lần 1" }).click();
+  await check("/kinh-dich/gieo-que (đang gieo)");
+  await page.getByRole("button", { name: "Gieo nhanh cả sáu" }).click();
+  await check("/kinh-dich/gieo-que (kết quả)");
+  await page.getByText("Theo thời gian (Mai Hoa)").click();
+  await check("/kinh-dich/gieo-que (Mai Hoa)");
+  await page.goto("/phong-thuy/xem-huong");
+  await page.getByLabel("Ngày sinh (dương lịch)").fill("20/05/1990");
+  await page.getByLabel("Hướng nhà", { exact: true }).selectOption("tay-nam");
+  await page.getByRole("button", { name: "Xem hướng hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Năm làm nhà theo tục lệ" })).toBeVisible();
+  await check("/phong-thuy/xem-huong (kết quả)");
 });
 
 test("điều hướng trên di động và thu gọn trên desktop", async ({ page, isMobile }) => {

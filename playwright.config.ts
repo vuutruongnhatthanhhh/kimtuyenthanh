@@ -16,6 +16,6 @@ export default defineConfig({
     command: `npx next start -p ${PORT}`,
     port: PORT,
     reuseExistingServer: false,
-    env: { KNOWLEDGE_POLICY: "preview", NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}` },
+    env: { NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}` },
   },
 });

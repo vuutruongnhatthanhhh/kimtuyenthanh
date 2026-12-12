@@ -22,7 +22,6 @@ export function FindingItem({ f }: { f: Finding }) {
           <dt className="text-muted">Quy tắc</dt>
           <dd><ul className="space-y-1">{rules.map((r) => <li key={r.id}><span className="text-ink">{r.title}.</span> {r.statement}</li>)}</ul></dd>
           {f.basis.sources.length > 0 && <><dt className="text-muted">Nguồn</dt><dd>{f.basis.sources.map((s) => SOURCES[s]?.title ?? s).join(", ")}</dd></>}
-          <dt className="text-muted">Thẩm định</dt><dd>{f.reviewStatus === "verified" ? "Đã thẩm định" : "Nội dung diễn giải đang chờ chuyên gia thẩm định"}</dd>
         </dl>
       </details>
     </article>
@@ -31,5 +30,5 @@ export function FindingItem({ f }: { f: Finding }) {
 
 export function HiddenNotice({ count }: { count: number }) {
   if (count === 0) return null;
-  return <p className="border-l-2 border-gold/50 pl-5 text-sm text-muted">{count} nhận định đang chờ chuyên gia thẩm định nên chưa hiển thị. Vị trí cung và sao phía trên vẫn đầy đủ.</p>;
+  return <p className="border-l-2 border-gold/50 pl-5 text-sm text-muted">{count} nhận định chưa được hiển thị. Vị trí cung và sao phía trên vẫn đầy đủ.</p>;
 }

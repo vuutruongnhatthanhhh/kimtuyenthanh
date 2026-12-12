@@ -70,8 +70,8 @@ function PalaceDetailPanel({ reading, id, onSelect }: { reading: Reading; id: Pa
 function Report({ reading }: { reading: Reading }) {
   const { report } = reading;
   return (
-    <div className="grid gap-10 lg:grid-cols-[13rem_1fr]">
-      <nav aria-label="Mục lục luận giải" className="no-print lg:sticky lg:top-24 lg:self-start">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[13rem_1fr]">
+      <nav aria-label="Mục lục luận giải" className="no-print min-w-0 lg:sticky lg:top-24 lg:self-start">
         <ol className="flex gap-x-5 overflow-x-auto pb-2 text-sm lg:block lg:border-l lg:border-line">
           {report.sections.map((s) => (
             <li key={s.id} className="shrink-0"><a href={`#${s.id}`} className="block py-1.5 text-soft hover:text-gold-soft lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-gold">{s.title}</a></li>
@@ -80,7 +80,7 @@ function Report({ reading }: { reading: Reading }) {
       </nav>
       <div className="min-w-0 space-y-16">
         {report.policy === "preview" && (
-          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các sao đã được kiểm thử tự động. Phần diễn giải do Mệnh An biên soạn theo ý nghĩa truyền thống và đang chờ chuyên gia thẩm định.</p>
+          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các sao đã được kiểm thử tự động. Phần diễn giải do Mệnh An biên soạn theo ý nghĩa truyền thống, mang tính tham khảo.</p>
         )}
         {report.sections.map((s) => (
           <section key={s.id} id={s.id}>

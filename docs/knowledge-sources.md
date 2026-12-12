@@ -8,12 +8,12 @@ Nguồn của từng quy tắc tính nằm ở `RULES` và `SOURCES` trong `src/
 
 | `KNOWLEDGE_POLICY` | Hiển thị |
 | --- | --- |
-| `strict` (mặc định production) | Chỉ nội dung đã thẩm định. Hiện tại: lá số đầy đủ, phần luận giải trống kèm thông báo. |
-| `preview` (mặc định `npm run dev`) | Cả nội dung chờ thẩm định, có gắn nhãn. |
+| để trống hoặc `preview` (mặc định) | Hiện đầy đủ toàn bộ luận giải, không gắn nhãn thẩm định. |
+| `strict` | Chỉ nội dung đã đánh dấu `verified` trong `REVIEWS`. Hiện tại: lá số đầy đủ, phần luận giải trống. |
 
-Bật `preview` ở production là quyết định của chủ dự án.
+Chủ dự án đã chọn hiện đầy đủ theo mặc định (12/2026).
 
-Các bài ở `/tu-vi/kien-thuc` không theo biến này: luôn hiển thị, có ghi "đang chờ chuyên gia thẩm định".
+Các bài ở `/tu-vi/kien-thuc` không theo biến này: luôn hiển thị. Toàn bộ nội dung Bát Tự (`src/modules/bat-tu/knowledge`) cũng luôn hiển thị và chưa đi qua quy trình thẩm định bên dưới.
 
 
 ## Quy trình thẩm định

@@ -11,13 +11,22 @@ import { SERVICES, serviceBySlug } from "@/config/services";
 import { formatDate } from "@/lib/utils";
 import { dayStemBranch, nameOf } from "@/modules/lich/can-chi";
 import { solarToLunar } from "@/modules/lich/lunar";
+import { BAZI_ARTICLES } from "@/modules/bat-tu/knowledge/articles-index";
+import { NUMEROLOGY_ARTICLES } from "@/modules/than-so-hoc/knowledge/articles-index";
+import { COMPAT_ARTICLES } from "@/modules/tinh-duyen/knowledge/articles-index";
+import { ASTRO_ARTICLES } from "@/modules/chiem-tinh/knowledge/articles-index";
+import { FENGSHUI_ARTICLES } from "@/modules/phong-thuy/knowledge/articles-index";
+import { HEXAGRAMS } from "@/modules/kinh-dich/data/hexagrams";
+import { ICHING_ARTICLES } from "@/modules/kinh-dich/knowledge/articles-index";
+import { DECK } from "@/modules/tarot/data/deck";
+import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
 import { useUser } from "./use-user";
 
 function Breadcrumb() {
   const segments = usePathname().split("/").filter(Boolean);
   if (segments.length === 0) return <span className="text-sm text-soft">Dashboard</span>;
-  const label = (s: string) => SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? ARTICLES.find((a) => a.slug === s)?.title ?? "Chi tiết";
+  const label = (s: string) => SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? ARTICLES.find((a) => a.slug === s)?.title ?? HEXAGRAMS.find((h) => h.slug === s)?.name ?? DECK.find((c) => c.slug === s)?.name ?? "Chi tiết";
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex items-center gap-1.5 text-sm">
@@ -39,10 +48,28 @@ function Breadcrumb() {
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 const TARGETS = [
   { label: "Lập lá số tử vi", href: "/tu-vi/lap-la-so", note: "Tử Vi" },
+  { label: "Lập lá số Bát Tự, tứ trụ", href: "/bat-tu/lap-la-so", note: "Bát Tự" },
+  { label: "Tính thần số học, con số chủ đạo", href: "/than-so-hoc/tinh", note: "Thần số học" },
+  { label: "Xem tuổi vợ chồng, tình duyên hai người", href: "/tinh-duyen/xem", note: "Tình duyên" },
+  { label: "Lập bản đồ sao, cung hoàng đạo, cung mọc", href: "/chiem-tinh/lap-ban-do", note: "Chiêm tinh" },
+  { label: "Rút bài tarot", href: "/tarot/rut-bai", note: "Tarot" },
+  { label: "Gieo quẻ Kinh Dịch, xin quẻ", href: "/kinh-dich/gieo-que", note: "Kinh Dịch" },
+  { label: "Xem hướng nhà hợp tuổi, phong thủy", href: "/phong-thuy/xem-huong", note: "Phong thủy" },
+  { label: "Tra cung mệnh, cung phi theo năm sinh", href: "/phong-thuy/cung-menh", note: "Phong thủy" },
+  { label: "Bố trí phong thủy phòng ngủ, bếp, bàn thờ", href: "/phong-thuy/nguyen-tac", note: "Phong thủy" },
   { label: "Đổi ngày âm lịch, dương lịch", href: "/tra-cuu", note: "Tra cứu" },
   { label: "Tra can chi và nạp âm", href: "/tra-cuu", note: "Tra cứu" },
   ...SERVICES.filter((s) => s.onDashboard).map((s) => ({ label: s.name, href: `/${s.slug}`, note: s.status === "active" ? "Dịch vụ" : "Sắp ra mắt" })),
-  ...ARTICLES.map((a) => ({ label: a.title, href: `/tu-vi/kien-thuc/${a.slug}`, note: "Kiến thức" })),
+  ...ARTICLES.map((a) => ({ label: a.title, href: `/tu-vi/kien-thuc/${a.slug}`, note: "Kiến thức Tử Vi" })),
+  ...BAZI_ARTICLES.map((a) => ({ label: a.title, href: `/bat-tu/kien-thuc/${a.slug}`, note: "Kiến thức Bát Tự" })),
+  ...NUMEROLOGY_ARTICLES.map((a) => ({ label: a.title, href: `/than-so-hoc/kien-thuc/${a.slug}`, note: "Kiến thức Thần số học" })),
+  ...COMPAT_ARTICLES.map((a) => ({ label: a.title, href: `/tinh-duyen/kien-thuc/${a.slug}`, note: "Kiến thức Tình duyên" })),
+  ...ASTRO_ARTICLES.map((a) => ({ label: a.title, href: `/chiem-tinh/kien-thuc/${a.slug}`, note: "Kiến thức Chiêm tinh" })),
+  ...TAROT_ARTICLES.map((a) => ({ label: a.title, href: `/tarot/kien-thuc/${a.slug}`, note: "Kiến thức Tarot" })),
+  ...DECK.map((c) => ({ label: `Lá ${c.name} (${c.en})`, href: `/tarot/bai/${c.slug}`, note: "Lá bài Tarot" })),
+  ...ICHING_ARTICLES.map((a) => ({ label: a.title, href: `/kinh-dich/kien-thuc/${a.slug}`, note: "Kiến thức Kinh Dịch" })),
+  ...FENGSHUI_ARTICLES.map((a) => ({ label: a.title, href: `/phong-thuy/kien-thuc/${a.slug}`, note: "Kiến thức Phong thủy" })),
+  ...HEXAGRAMS.map((h) => ({ label: `Quẻ ${h.n} ${h.fullName}`, href: `/kinh-dich/que/${h.slug}`, note: "Quẻ Kinh Dịch" })),
 ];
 
 function ServiceSearch() {

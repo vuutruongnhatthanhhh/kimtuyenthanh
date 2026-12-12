@@ -14,7 +14,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const QUICK = [
   { label: "Lập lá số tử vi", note: "Từ ngày và giờ sinh", href: "/tu-vi/lap-la-so" },
-  { label: "Thiên can địa chi", note: "Của năm, tháng, ngày, giờ", href: "/tra-cuu#can-chi" },
+  { label: "Lập Bát Tự", note: "Tứ trụ, ngũ hành, đại vận", href: "/bat-tu/lap-la-so" },
+  { label: "Tính thần số học", note: "Con số chủ đạo, năm cá nhân", href: "/than-so-hoc/tinh" },
   { label: "Ngũ hành nạp âm", note: "Theo năm sinh âm lịch", href: "/tra-cuu#nap-am" },
   { label: "Đổi lịch âm dương", note: "Lịch Việt Nam, có tháng nhuận", href: "/tra-cuu#doi-lich" },
 ];
@@ -26,14 +27,16 @@ const SPAN: Record<string, string> = {
   "chiem-tinh": "lg:col-span-1", "kinh-dich": "lg:col-span-1", tarot: "lg:col-span-1", "tro-ly-ai": "lg:col-span-2", "cua-hang": "lg:col-span-2",
 };
 
-function SoonTile({ s }: { s: Service }) {
+function ServiceTile({ s }: { s: Service }) {
   const wide = SPAN[s.slug] === "lg:col-span-2";
+  const active = s.status === "active";
   return (
     <li className={cn("reveal", SPAN[s.slug])}>
       <Link
         href={`/${s.slug}`}
         className={cn(
-          "group flex h-full gap-4 overflow-hidden rounded-sm border border-line/70 bg-umber p-5 transition-[border-color,box-shadow,background-color] duration-300 hover:border-gold/70 hover:bg-raised hover:shadow-[0_0_34px_-12px_#c6a15b]",
+          "group flex h-full gap-4 overflow-hidden rounded-sm border p-5 transition-[border-color,box-shadow,background-color] duration-300 hover:border-gold/70 hover:bg-raised hover:shadow-[0_0_34px_-12px_#c6a15b]",
+          active ? "border-gold/50 bg-raised" : "border-line/70 bg-umber",
           wide ? "items-center" : "flex-col",
         )}
       >
@@ -41,7 +44,7 @@ function SoonTile({ s }: { s: Service }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="text-xl text-ink">{s.name}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-soft">{s.short}</p>
-          <p className="mt-auto pt-3 text-sm text-muted transition-colors group-hover:text-gold-soft">Sắp ra mắt</p>
+          <p className={cn("mt-auto pt-3 text-sm transition-colors group-hover:text-gold-soft", active ? "font-medium text-gold-soft" : "text-muted")}>{active ? "Đang mở, miễn phí" : "Sắp ra mắt"}</p>
         </div>
       </Link>
     </li>
@@ -70,7 +73,7 @@ function ChartSketch({ className }: { className?: string }) {
 const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "vi", description: SITE.description };
 
 export default function DashboardPage() {
-  const listed = SERVICES.filter((s) => s.onDashboard && s.status === "coming_soon");
+  const listed = SERVICES.filter((s) => s.onDashboard && s.slug !== "tu-vi");
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -87,14 +90,14 @@ export default function DashboardPage() {
             <p className="mt-6 max-w-md text-lg text-soft">Khám phá hệ thống kiến thức tử vi, bát tự, thần số học và phong thủy truyền thống thông qua công nghệ hiện đại.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg"><Link href="/tu-vi/lap-la-so">Lập lá số tử vi</Link></Button>
-              <Button asChild size="lg" variant="outline"><a href="#dich-vu">Khám phá dịch vụ</a></Button>
+              <Button asChild size="lg" variant="outline"><Link href="/bat-tu/lap-la-so">Lập Bát Tự</Link></Button>
             </div>
           </div>
         </div>
       </section>
 
       <section aria-label="Tra cứu nhanh" className="border-b border-line/60 bg-deep/50">
-        <ul className="mx-auto grid max-w-6xl sm:grid-cols-2 lg:grid-cols-4 lg:px-4">
+        <ul className="mx-auto grid max-w-6xl sm:grid-cols-2 lg:grid-cols-5 lg:px-4">
           {QUICK.map((q) => (
             <li key={q.label} className="border-line/60 not-last:border-b sm:not-last:border-b-0 lg:not-last:border-r">
               <Link href={q.href} className="group flex items-center justify-between gap-3 px-5 py-5 hover:bg-umber">
@@ -109,7 +112,7 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <section id="dich-vu" className="pt-16">
           <h2 className="text-3xl sm:text-4xl">Mười hai danh mục</h2>
-          <p className="mt-2 max-w-prose text-soft">Tử Vi Đẩu Số đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
+          <p className="mt-2 max-w-prose text-soft">Tử Vi Đẩu Số, Bát Tự, Thần số học, Tình duyên, Chiêm tinh, Tarot, Kinh Dịch và Phong thủy nhà cửa đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <li className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
               <div className="parchment old-frame group relative flex h-full flex-col gap-6 overflow-hidden rounded-sm p-7 shadow-lift sm:flex-row sm:items-center sm:p-9">
@@ -125,7 +128,7 @@ export default function DashboardPage() {
                 <ChartSketch className="w-44 shrink-0 self-center transition-transform duration-700 group-hover:rotate-1 group-hover:scale-[1.03] sm:w-52" />
               </div>
             </li>
-            {listed.map((s) => <SoonTile key={s.slug} s={s} />)}
+            {listed.map((s) => <ServiceTile key={s.slug} s={s} />)}
           </ul>
         </section>
 

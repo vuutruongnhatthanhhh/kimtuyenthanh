@@ -61,7 +61,7 @@ export const ARTICLE_BODY: Record<ArticleSlug, ReactNode> = {
           })}
         </section>
       ))}
-      <p className="mt-10 max-w-[68ch] text-sm text-muted">Phần mô tả do Mệnh An biên soạn theo ý nghĩa truyền thống, đang chờ chuyên gia thẩm định. Ngũ hành của một vài sao có cách gán khác nhau giữa các sách.</p>
+      <p className="mt-10 max-w-[68ch] text-sm text-muted">Phần mô tả do Mệnh An biên soạn theo ý nghĩa truyền thống. Ngũ hành của một vài sao có cách gán khác nhau giữa các sách.</p>
     </>
   ),
   "can-chi": (

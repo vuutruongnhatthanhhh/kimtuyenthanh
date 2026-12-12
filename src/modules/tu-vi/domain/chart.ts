@@ -6,7 +6,7 @@ import type { MainStarId, StarId } from "./stars";
 export const SCHOOL = "vn-nam-phai";
 export const SCHOOL_NAME = "Tử Vi Việt Nam, Nam phái (lệ Dương Nam – Âm Nữ)";
 /** Tăng khi thay đổi bất kỳ quy tắc an sao hay lịch pháp nào. */
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.0.1";
 /** Tăng khi thay đổi nội dung luận giải. */
 export const KNOWLEDGE_VERSION = "1.0.0";
 export const REPORT_VERSION = "1.0.0";

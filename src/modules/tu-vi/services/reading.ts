@@ -47,9 +47,7 @@ export function buildReading(input: BirthInput, policy: KnowledgePolicy): Readin
   };
 }
 
-/** strict ở production trừ khi chủ dự án chủ động bật preview. */
+/** Mặc định hiện đầy đủ nội dung. Đặt KNOWLEDGE_POLICY=strict để chỉ hiện nội dung đã thẩm định. */
 export function knowledgePolicy(): KnowledgePolicy {
-  const v = process.env.KNOWLEDGE_POLICY;
-  if (v === "strict" || v === "preview") return v;
-  return process.env.NODE_ENV === "production" ? "strict" : "preview";
+  return process.env.KNOWLEDGE_POLICY === "strict" ? "strict" : "preview";
 }

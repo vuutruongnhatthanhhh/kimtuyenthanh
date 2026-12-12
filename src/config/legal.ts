@@ -6,7 +6,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Giới thiệu Mệnh An",
     lead: "Một nơi để tìm hiểu kiến thức phương Đông theo cách rõ ràng và bình tĩnh.",
     sections: [
-      { h: "Chúng tôi làm gì", p: ["Mệnh An tự động tính và giải thích lá số Tử Vi Đẩu Số. Bạn nhập ngày giờ sinh, hệ thống tính theo quy tắc truyền thống và trình bày kết quả kèm cơ sở của từng nhận định."] },
+      { h: "Chúng tôi làm gì", p: ["Mệnh An tự động tính và giải thích lá số Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, các con số Thần số học, bản đồ sao chiêm tinh, so tình duyên hai người, và cung cấp công cụ rút bài tarot, gieo quẻ Kinh Dịch, xem hướng nhà theo phong thủy Bát Trạch. Bạn nhập ngày giờ sinh (và họ tên, nếu tính Thần số học), hệ thống tính theo quy tắc truyền thống và trình bày kết quả kèm cơ sở của từng nhận định."] },
       { h: "Cách chúng tôi làm việc", p: ["Vị trí các sao do một bộ máy tính toán thực hiện, không do AI tự nghĩ ra. Cùng một ngày giờ sinh luôn cho cùng một lá số.", "Những điểm các trường phái chưa thống nhất được ghi rõ trên lá số. Những gì chưa đủ nguồn thì chưa hiển thị."] },
       { h: "Điều chúng tôi không làm", p: ["Mệnh An không hứa đổi vận, không giải hạn, không dự đoán tai họa, bệnh tật hay tuổi thọ, và không dùng nỗi sợ để bán hàng."] },
     ],

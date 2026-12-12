@@ -7,6 +7,13 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 | `src/app` | Trang và route. `[slug]` phục vụ các trang "sắp ra mắt" và trang pháp lý. |
 | `src/modules/lich` | Lịch âm dương, can chi, múi giờ. Không phụ thuộc UI hay Tử Vi. |
 | `src/modules/tu-vi` | Toàn bộ Tử Vi, xem [tu-vi-engine.md](tu-vi-engine.md). |
+| `src/modules/bat-tu` | Bát Tự, xem [bat-tu-engine.md](bat-tu-engine.md). Dùng chung form và lịch với Tử Vi. |
+| `src/modules/chiem-tinh` | Chiêm tinh, xem [chiem-tinh.md](chiem-tinh.md). Tự tính thiên văn, chạy trên trình duyệt. |
+| `src/modules/tarot` | Tarot, xem [tarot.md](tarot.md). Bộ bài, xáo và trải bài chạy hoàn toàn trên trình duyệt. |
+| `src/modules/kinh-dich` | Kinh Dịch, xem [kinh-dich.md](kinh-dich.md). Gieo và đọc quẻ hoàn toàn trên trình duyệt; dùng lịch âm của `src/modules/lich` cho Mai Hoa. |
+| `src/modules/phong-thuy` | Phong thủy nhà cửa (Bát Trạch), xem [phong-thuy.md](phong-thuy.md). Chạy trên trình duyệt; dùng lại cung phi của `tinh-duyen` và lịch âm của `lich`. |
+| `src/modules/tinh-duyen` | So hai người, xem [tinh-duyen.md](tinh-duyen.md). Dùng lại bộ tính Bát Tự và Thần số học. |
+| `src/modules/than-so-hoc` | Thần số học, xem [than-so-hoc.md](than-so-hoc.md). Tính trên trình duyệt, không có server action. |
 | `src/modules/account` | Đăng nhập, đăng ký, tài khoản. |
 | `src/components` | Giao diện dùng chung. Màu và chữ khai báo ở `src/app/globals.css`. |
 | `src/config` | Danh mục dịch vụ, điều hướng, nội dung pháp lý. |

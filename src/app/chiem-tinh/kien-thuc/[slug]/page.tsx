@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CloudDivider } from "@/components/decorative/ornaments";
+import { Button } from "@/components/ui/button";
+import { SITE, pageMeta } from "@/config/site";
+import { ASTRO_ARTICLE_BODY } from "@/modules/chiem-tinh/knowledge/articles";
+import { ASTRO_ARTICLES } from "@/modules/chiem-tinh/knowledge/articles-index";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => ASTRO_ARTICLES.map(({ slug }) => ({ slug }));
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const a = ASTRO_ARTICLES.find((x) => x.slug === slug)!;
+  return pageMeta(a.title, a.summary, `/chiem-tinh/kien-thuc/${slug}`);
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const i = ASTRO_ARTICLES.findIndex((x) => x.slug === slug);
+  const a = ASTRO_ARTICLES[i];
+  const next = ASTRO_ARTICLES[(i + 1) % ASTRO_ARTICLES.length];
+  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, inLanguage: "vi", publisher: { "@type": "Organization", name: SITE.name }, mainEntityOfPage: `${SITE.url}/chiem-tinh/kien-thuc/${slug}` };
+  return (
+    <article className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <h1 className="text-4xl sm:text-5xl">{a.title}</h1>
+      <p className="mt-3 font-display text-xl text-gold-soft italic">{a.summary}</p>
+      {ASTRO_ARTICLE_BODY[a.slug]}
+      <p className="mt-10 text-sm text-muted">Bài do Mệnh An biên soạn theo kiến thức phổ biến.</p>
+      <CloudDivider className="mt-10" />
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
+        <Link href={`/chiem-tinh/kien-thuc/${next.slug}`} className="text-lg hover:text-gold-soft"><span className="block text-sm text-muted">Bài tiếp theo</span>{next.title}</Link>
+        <Button asChild><Link href="/chiem-tinh/lap-ban-do">Lập bản đồ sao của bạn</Link></Button>
+      </div>
+    </article>
+  );
+}

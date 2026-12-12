@@ -25,10 +25,9 @@ export function StarButton({ id, reading, className, style }: { id: string; read
         <Popover.Content sideOffset={6} collisionPadding={12} className="z-50 w-72 rounded-sm border border-gold/50 bg-raised p-4 text-sm text-ink shadow-lift">
           <p className="font-display text-xl text-gold-soft">{info?.name ?? starName(id)}</p>
           {home && <p className="text-muted">Tại cung {home.name}, {BRANCHES[home.branch]}</p>}
-          <p className="mt-2 text-soft">{info?.text ?? "Vị trí sao đã được tính, nội dung giải thích đang chờ thẩm định."}</p>
+          <p className="mt-2 text-soft">{info?.text ?? "Chưa có phần giải thích cho sao này."}</p>
           <p className="mt-3 border-t border-line pt-2 text-xs text-muted">
             Trạng thái miếu, hãm: chưa hiển thị vì các nguồn chưa thống nhất.
-            {info?.status === "pending_review" && info.text && " Nguồn: Ban biên soạn Mệnh An, đang chờ chuyên gia thẩm định."}
           </p>
           <Popover.Arrow className="fill-gold/50" />
         </Popover.Content>
