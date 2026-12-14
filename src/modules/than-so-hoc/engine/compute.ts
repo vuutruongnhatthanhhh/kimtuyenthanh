@@ -84,6 +84,16 @@ function nameNumber(words: string[], pick: (c: string) => boolean, label: string
   return { value: reduce(total), steps: `${label}: ${detail}. Cộng: ${parts.filter((p) => p.sum > 0).map((p) => p.value).join(" + ")} = ${arrow(total)}.` };
 }
 
+/** Bộ số từ họ tên, không cần ngày sinh (dùng cho mục Đặt tên). */
+export function nameNumbers(fullName: string): { normalized: string; expression: Derived; soulUrge: Derived | null; personality: Derived | null } | null {
+  const normalized = normalizeName(fullName);
+  if (!normalized) return null;
+  const words = normalized.split(" ");
+  const expression = nameNumber(words, () => true, "Mọi chữ cái");
+  if (!expression) return null;
+  return { normalized, expression, soulUrge: nameNumber(words, (c) => VOWELS.has(c), "Nguyên âm"), personality: nameNumber(words, (c) => !VOWELS.has(c), "Phụ âm") };
+}
+
 export function computeNumerology(input: NumerologyInput): NumerologyChart {
   const { day, month, year } = input;
 

@@ -12,6 +12,10 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 | `src/modules/tarot` | Tarot, xem [tarot.md](tarot.md). Bộ bài, xáo và trải bài chạy hoàn toàn trên trình duyệt. |
 | `src/modules/kinh-dich` | Kinh Dịch, xem [kinh-dich.md](kinh-dich.md). Gieo và đọc quẻ hoàn toàn trên trình duyệt; dùng lịch âm của `src/modules/lich` cho Mai Hoa. |
 | `src/modules/phong-thuy` | Phong thủy nhà cửa (Bát Trạch), xem [phong-thuy.md](phong-thuy.md). Chạy trên trình duyệt; dùng lại cung phi của `tinh-duyen` và lịch âm của `lich`. |
+| `src/modules/phong-thuy-van-phong` | Phong thủy văn phòng, xem [phong-thuy-van-phong.md](phong-thuy-van-phong.md). Chạy trên trình duyệt; dùng lại engine Bát Trạch của `phong-thuy`. |
+| `src/modules/sim-so` | Sim số, xem [sim-so.md](sim-so.md). Chạy trên trình duyệt; dùng lại quẻ của `kinh-dich`, nạp âm của `lich`. |
+| `src/modules/bien-so-xe` | Biển số xe, xem [bien-so-xe.md](bien-so-xe.md). Chạy trên trình duyệt; dùng lại engine và component của `sim-so`. |
+| `src/modules/dat-ten` | Đặt tên, xem [dat-ten.md](dat-ten.md). Chạy trên trình duyệt; dùng nạp âm của `lich`, quan hệ ngũ hành của `sim-so`, con số tên của `than-so-hoc`. |
 | `src/modules/tinh-duyen` | So hai người, xem [tinh-duyen.md](tinh-duyen.md). Dùng lại bộ tính Bát Tự và Thần số học. |
 | `src/modules/than-so-hoc` | Thần số học, xem [than-so-hoc.md](than-so-hoc.md). Tính trên trình duyệt, không có server action. |
 | `src/modules/account` | Đăng nhập, đăng ký, tài khoản. |

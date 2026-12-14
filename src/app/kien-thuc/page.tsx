@@ -7,10 +7,14 @@ import { COMPAT_ARTICLES } from "@/modules/tinh-duyen/knowledge/articles-index";
 import { ASTRO_ARTICLES } from "@/modules/chiem-tinh/knowledge/articles-index";
 import { ICHING_ARTICLES } from "@/modules/kinh-dich/knowledge/articles-index";
 import { FENGSHUI_ARTICLES } from "@/modules/phong-thuy/knowledge/articles-index";
+import { OFFICE_ARTICLES } from "@/modules/phong-thuy-van-phong/knowledge/articles-index";
+import { SIM_ARTICLES } from "@/modules/sim-so/knowledge/articles-index";
+import { PLATE_ARTICLES } from "@/modules/bien-so-xe/knowledge/articles-index";
+import { NAMING_ARTICLES } from "@/modules/dat-ten/knowledge/articles-index";
 import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
 
-export const metadata = pageMeta("Kiến thức huyền học", "Bài viết nền tảng về Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, xem tuổi vợ chồng, chiêm tinh phương Tây, tarot, Kinh Dịch và phong thủy.", "/kien-thuc");
+export const metadata = pageMeta("Kiến thức huyền học", "Bài viết nền tảng về Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, xem tuổi vợ chồng, chiêm tinh phương Tây, tarot, Kinh Dịch, phong thủy nhà cửa, văn phòng, ý nghĩa sim số, biển số xe và cách đặt tên.", "/kien-thuc");
 
 const TOPICS = [
   { title: "Tử Vi Đẩu Số", href: "/tu-vi/kien-thuc", base: "/tu-vi/kien-thuc", list: ARTICLES },
@@ -21,6 +25,10 @@ const TOPICS = [
   { title: "Tarot", href: "/tarot/kien-thuc", base: "/tarot/kien-thuc", list: TAROT_ARTICLES },
   { title: "Kinh Dịch", href: "/kinh-dich/kien-thuc", base: "/kinh-dich/kien-thuc", list: ICHING_ARTICLES },
   { title: "Phong thủy nhà cửa", href: "/phong-thuy/kien-thuc", base: "/phong-thuy/kien-thuc", list: FENGSHUI_ARTICLES },
+  { title: "Phong thủy văn phòng", href: "/phong-thuy-van-phong/kien-thuc", base: "/phong-thuy-van-phong/kien-thuc", list: OFFICE_ARTICLES },
+  { title: "Sim số", href: "/sim-so/kien-thuc", base: "/sim-so/kien-thuc", list: SIM_ARTICLES },
+  { title: "Biển số xe", href: "/bien-so-xe/kien-thuc", base: "/bien-so-xe/kien-thuc", list: PLATE_ARTICLES },
+  { title: "Đặt tên", href: "/dat-ten/kien-thuc", base: "/dat-ten/kien-thuc", list: NAMING_ARTICLES },
 ];
 
 export default function KnowledgeHub() {

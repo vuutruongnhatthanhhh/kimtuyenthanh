@@ -12,7 +12,7 @@ export function Footer() {
           <p className="mt-1 text-soft">{SITE.slogan}</p>
           <CloudDivider className="mt-5" />
           <p className="mt-5 max-w-prose text-sm text-muted">
-            Tử Vi Đẩu Số, Bát Tự, Thần số học, xem tuổi, chiêm tinh, tarot, Kinh Dịch và phong thủy là những hệ thống quan niệm truyền thống, chưa được khoa học chứng minh có khả năng dự đoán tương lai. Nội dung trên Mệnh An để tham khảo, tìm hiểu văn hóa và suy ngẫm cá nhân.
+            Tử Vi Đẩu Số, Bát Tự, Thần số học, xem tuổi, chiêm tinh, tarot, Kinh Dịch, phong thủy và ý nghĩa con số là những hệ thống quan niệm truyền thống, chưa được khoa học chứng minh có khả năng dự đoán tương lai. Nội dung trên Mệnh An để tham khảo, tìm hiểu văn hóa và suy ngẫm cá nhân.
           </p>
         </div>
         <ul className="grid content-start gap-x-6 gap-y-1 sm:grid-cols-2">

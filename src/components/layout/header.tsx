@@ -8,7 +8,7 @@ import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { SEGMENT_LABELS } from "@/config/navigation";
 import { SERVICES, serviceBySlug } from "@/config/services";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { dayStemBranch, nameOf } from "@/modules/lich/can-chi";
 import { solarToLunar } from "@/modules/lich/lunar";
 import { BAZI_ARTICLES } from "@/modules/bat-tu/knowledge/articles-index";
@@ -16,6 +16,10 @@ import { NUMEROLOGY_ARTICLES } from "@/modules/than-so-hoc/knowledge/articles-in
 import { COMPAT_ARTICLES } from "@/modules/tinh-duyen/knowledge/articles-index";
 import { ASTRO_ARTICLES } from "@/modules/chiem-tinh/knowledge/articles-index";
 import { FENGSHUI_ARTICLES } from "@/modules/phong-thuy/knowledge/articles-index";
+import { OFFICE_ARTICLES } from "@/modules/phong-thuy-van-phong/knowledge/articles-index";
+import { SIM_ARTICLES } from "@/modules/sim-so/knowledge/articles-index";
+import { PLATE_ARTICLES } from "@/modules/bien-so-xe/knowledge/articles-index";
+import { NAMING_ARTICLES } from "@/modules/dat-ten/knowledge/articles-index";
 import { HEXAGRAMS } from "@/modules/kinh-dich/data/hexagrams";
 import { ICHING_ARTICLES } from "@/modules/kinh-dich/knowledge/articles-index";
 import { DECK } from "@/modules/tarot/data/deck";
@@ -30,13 +34,13 @@ function Breadcrumb() {
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex items-center gap-1.5 text-sm">
-        <li className="hidden sm:block"><Link href="/" className="text-muted hover:text-ink">Dashboard</Link></li>
+        <li className={segments.length > 1 ? "hidden 2xl:block" : "hidden sm:block"}><Link href="/" className="text-muted hover:text-ink">Dashboard</Link></li>
         {segments.map((s, i) => {
           const last = i === segments.length - 1;
           return (
-            <li key={s} className={last ? "flex min-w-0 items-center gap-1.5" : "hidden items-center gap-1.5 sm:flex"}>
-              <ChevronRight className="hidden size-3.5 shrink-0 text-line sm:block" aria-hidden="true" />
-              {last ? <span aria-current="page" className="truncate text-ink">{label(s)}</span> : <Link href={`/${segments.slice(0, i + 1).join("/")}`} className="text-muted hover:text-ink">{label(s)}</Link>}
+            <li key={s} className={last ? "flex min-w-0 items-center gap-1.5 sm:max-w-[14rem] sm:shrink-0" : "hidden min-w-0 items-center gap-1.5 sm:flex"}>
+              <ChevronRight className={cn("hidden size-3.5 shrink-0 text-line", i === 0 && segments.length > 1 ? "2xl:block" : "sm:block")} aria-hidden="true" />
+              {last ? <span aria-current="page" className="truncate text-ink">{label(s)}</span> : <Link href={`/${segments.slice(0, i + 1).join("/")}`} className="truncate whitespace-nowrap text-muted hover:text-ink">{label(s)}</Link>}
             </li>
           );
         })}
@@ -57,6 +61,18 @@ const TARGETS = [
   { label: "Xem hướng nhà hợp tuổi, phong thủy", href: "/phong-thuy/xem-huong", note: "Phong thủy" },
   { label: "Tra cung mệnh, cung phi theo năm sinh", href: "/phong-thuy/cung-menh", note: "Phong thủy" },
   { label: "Bố trí phong thủy phòng ngủ, bếp, bàn thờ", href: "/phong-thuy/nguyen-tac", note: "Phong thủy" },
+  { label: "Xem hướng bàn làm việc hợp tuổi", href: "/phong-thuy-van-phong/ban-lam-viec", note: "Phong thủy văn phòng" },
+  { label: "Bố trí văn phòng, phòng giám đốc", href: "/phong-thuy-van-phong/bo-tri", note: "Phong thủy văn phòng" },
+  { label: "Cây phong thủy văn phòng hợp mệnh", href: "/phong-thuy-van-phong/cay-hop-menh", note: "Phong thủy văn phòng" },
+  { label: "Xem ý nghĩa sim số điện thoại", href: "/sim-so/xem-sim", note: "Sim số" },
+  { label: "Ý nghĩa con số, cặp số 68, 79, 39", href: "/sim-so/y-nghia", note: "Sim số" },
+  { label: "Đầu số nhà mạng Viettel, Vinaphone, MobiFone", href: "/sim-so/dau-so", note: "Sim số" },
+  { label: "Xem ý nghĩa biển số xe, số nút", href: "/bien-so-xe/xem-bien", note: "Biển số xe" },
+  { label: "Mã tỉnh trên biển số xe", href: "/bien-so-xe/ma-tinh", note: "Biển số xe" },
+  { label: "Màu xe hợp mệnh, hợp tuổi", href: "/bien-so-xe/mau-xe", note: "Biển số xe" },
+  { label: "Gợi ý đặt tên cho con hợp mệnh", href: "/dat-ten/goi-y", note: "Đặt tên" },
+  { label: "Phân tích ý nghĩa họ tên", href: "/dat-ten/phan-tich", note: "Đặt tên" },
+  { label: "Từ điển tên Hán Việt", href: "/dat-ten/tu-dien", note: "Đặt tên" },
   { label: "Đổi ngày âm lịch, dương lịch", href: "/tra-cuu", note: "Tra cứu" },
   { label: "Tra can chi và nạp âm", href: "/tra-cuu", note: "Tra cứu" },
   ...SERVICES.filter((s) => s.onDashboard).map((s) => ({ label: s.name, href: `/${s.slug}`, note: s.status === "active" ? "Dịch vụ" : "Sắp ra mắt" })),
@@ -69,6 +85,10 @@ const TARGETS = [
   ...DECK.map((c) => ({ label: `Lá ${c.name} (${c.en})`, href: `/tarot/bai/${c.slug}`, note: "Lá bài Tarot" })),
   ...ICHING_ARTICLES.map((a) => ({ label: a.title, href: `/kinh-dich/kien-thuc/${a.slug}`, note: "Kiến thức Kinh Dịch" })),
   ...FENGSHUI_ARTICLES.map((a) => ({ label: a.title, href: `/phong-thuy/kien-thuc/${a.slug}`, note: "Kiến thức Phong thủy" })),
+  ...OFFICE_ARTICLES.map((a) => ({ label: a.title, href: `/phong-thuy-van-phong/kien-thuc/${a.slug}`, note: "Phong thủy văn phòng" })),
+  ...SIM_ARTICLES.map((a) => ({ label: a.title, href: `/sim-so/kien-thuc/${a.slug}`, note: "Sim số" })),
+  ...PLATE_ARTICLES.map((a) => ({ label: a.title, href: `/bien-so-xe/kien-thuc/${a.slug}`, note: "Biển số xe" })),
+  ...NAMING_ARTICLES.map((a) => ({ label: a.title, href: `/dat-ten/kien-thuc/${a.slug}`, note: "Đặt tên" })),
   ...HEXAGRAMS.map((h) => ({ label: `Quẻ ${h.n} ${h.fullName}`, href: `/kinh-dich/que/${h.slug}`, note: "Quẻ Kinh Dịch" })),
 ];
 

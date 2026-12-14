@@ -47,6 +47,6 @@ export const SEGMENT_LABELS: Record<string, string> = {
   "lap-la-so": "Lập lá số", "ket-qua": "Kết quả", "kien-thuc": "Kiến thức", "tra-cuu": "Tra cứu nhanh", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký",
   "quen-mat-khau": "Quên mật khẩu", "dat-lai-mat-khau": "Đặt lại mật khẩu", "tai-khoan": "Cài đặt tài khoản", "ho-so-cua-toi": "Hồ sơ của tôi",
   "bao-cao-cua-toi": "Báo cáo của tôi", "lich-su-tra-cuu": "Lịch sử tra cứu",
-  tinh: "Tính", xem: "Xem tuổi", "lap-ban-do": "Lập bản đồ sao", "rut-bai": "Rút bài", bai: "78 lá bài", "gieo-que": "Gieo quẻ", que: "64 quẻ", "xem-huong": "Xem hướng", "nguyen-tac": "Bố trí từng phòng", "cung-menh": "Tra cung mệnh",
+  tinh: "Tính", xem: "Xem tuổi", "lap-ban-do": "Lập bản đồ sao", "rut-bai": "Rút bài", bai: "78 lá bài", "gieo-que": "Gieo quẻ", que: "64 quẻ", "xem-huong": "Xem hướng", "nguyen-tac": "Bố trí từng phòng", "cung-menh": "Tra cung mệnh", "ban-lam-viec": "Bàn làm việc", "bo-tri": "Bố trí văn phòng", "cay-hop-menh": "Cây hợp mệnh", "xem-sim": "Xem sim", "y-nghia": "Ý nghĩa con số", "dau-so": "Đầu số nhà mạng", "xem-bien": "Xem biển số", "ma-tinh": "Mã tỉnh", "mau-xe": "Màu xe hợp mệnh", "goi-y": "Gợi ý tên", "phan-tich": "Phân tích tên", "tu-dien": "Từ điển tên",
   ...Object.fromEntries(FOOTER_LINKS.map((l) => [l.href.slice(1), l.label])),
 };

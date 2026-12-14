@@ -6,7 +6,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Giới thiệu Mệnh An",
     lead: "Một nơi để tìm hiểu kiến thức phương Đông theo cách rõ ràng và bình tĩnh.",
     sections: [
-      { h: "Chúng tôi làm gì", p: ["Mệnh An tự động tính và giải thích lá số Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, các con số Thần số học, bản đồ sao chiêm tinh, so tình duyên hai người, và cung cấp công cụ rút bài tarot, gieo quẻ Kinh Dịch, xem hướng nhà theo phong thủy Bát Trạch. Bạn nhập ngày giờ sinh (và họ tên, nếu tính Thần số học), hệ thống tính theo quy tắc truyền thống và trình bày kết quả kèm cơ sở của từng nhận định."] },
+      { h: "Chúng tôi làm gì", p: ["Mệnh An tự động tính và giải thích lá số Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, các con số Thần số học, bản đồ sao chiêm tinh, so tình duyên hai người, và cung cấp công cụ rút bài tarot, gieo quẻ Kinh Dịch, xem hướng nhà và hướng bàn làm việc theo phong thủy Bát Trạch, đọc ý nghĩa sim số và biển số xe theo quan niệm dân gian, gợi ý và phân tích tên. Bạn nhập ngày giờ sinh (và họ tên, nếu tính Thần số học), hệ thống tính theo quy tắc truyền thống và trình bày kết quả kèm cơ sở của từng nhận định."] },
       { h: "Cách chúng tôi làm việc", p: ["Vị trí các sao do một bộ máy tính toán thực hiện, không do AI tự nghĩ ra. Cùng một ngày giờ sinh luôn cho cùng một lá số.", "Những điểm các trường phái chưa thống nhất được ghi rõ trên lá số. Những gì chưa đủ nguồn thì chưa hiển thị."] },
       { h: "Điều chúng tôi không làm", p: ["Mệnh An không hứa đổi vận, không giải hạn, không dự đoán tai họa, bệnh tật hay tuổi thọ, và không dùng nỗi sợ để bán hàng."] },
     ],
@@ -27,6 +27,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     lead: "Ngày giờ sinh là thông tin riêng tư. Chúng tôi giữ càng ít càng tốt.",
     sections: [
       { h: "Khi bạn lập lá số mà không đăng nhập", p: ["Ngày giờ sinh được gửi tới máy chủ để tính rồi trả kết quả về. Chúng tôi không lưu lại, không ghi vào nhật ký, không đưa vào đường dẫn và không ghi vào bộ nhớ lâu dài của trình duyệt. Tải lại trang là mất."] },
+      { h: "Công cụ tính trên trình duyệt", p: ["Một số công cụ (Thần số học, Tarot, Kinh Dịch, Phong thủy, Sim số, Biển số xe, Đặt tên…) tính hoàn toàn trên máy bạn. Ngày sinh, câu hỏi, họ tên, số điện thoại và biển số bạn nhập vào các công cụ này không được gửi tới máy chủ, không đưa vào đường dẫn và không lưu lại."] },
       { h: "Khi bạn chọn lưu", p: ["Chúng tôi chỉ lưu sau khi bạn bấm đồng ý. Dữ liệu gồm tên hồ sơ, ngày giờ sinh, nơi sinh nếu bạn nhập, giới tính dùng để tính, lá số và báo cáo. Mục đích duy nhất là để bạn mở lại.", "Mỗi tài khoản chỉ đọc được dữ liệu của chính mình; quy tắc này được thực thi ngay trong cơ sở dữ liệu."] },
       { h: "Tài khoản", p: ["Chúng tôi lưu email để đăng nhập. Mật khẩu do dịch vụ xác thực Supabase xử lý và chúng tôi không đọc được. Trình duyệt giữ cookie phiên đăng nhập, không có cookie quảng cáo."] },
       { h: "Chia sẻ", p: ["Chúng tôi không bán dữ liệu và không gửi ngày giờ sinh cho dịch vụ AI bên thứ ba. Khi bật lưu trữ, dữ liệu nằm trên hạ tầng của Supabase."] },

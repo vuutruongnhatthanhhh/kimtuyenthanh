@@ -57,8 +57,8 @@ export interface Person { gender: Gender; date: SolarDate }
 export interface ElementColors { element: Element; own: string; support: string; avoid: string }
 
 const COLOR: Record<Element, string> = { kim: "trắng, xám, ghi, bạc", moc: "xanh lá", thuy: "đen, xanh dương, xanh nước biển", hoa: "đỏ, hồng, cam, tím", tho: "vàng, nâu đất, be" };
-const GENERATED_BY: Record<Element, Element> = { kim: "tho", moc: "thuy", thuy: "kim", hoa: "moc", tho: "hoa" };
-const CONTROLLED_BY: Record<Element, Element> = { kim: "hoa", moc: "kim", thuy: "tho", hoa: "thuy", tho: "moc" };
+export const GENERATED_BY: Record<Element, Element> = { kim: "tho", moc: "thuy", thuy: "kim", hoa: "moc", tho: "hoa" };
+export const CONTROLLED_BY: Record<Element, Element> = { kim: "hoa", moc: "kim", thuy: "tho", hoa: "thuy", tho: "moc" };
 export const elementColors = (e: Element): ElementColors => ({ element: e, own: COLOR[e], support: COLOR[GENERATED_BY[e]], avoid: COLOR[CONTROLLED_BY[e]] });
 
 export const HOANG_OC = ["Nhất Cát", "Nhì Nghi", "Tam Địa Sát", "Tứ Tấn Tài", "Ngũ Thọ Tử", "Lục Hoang Ốc"];

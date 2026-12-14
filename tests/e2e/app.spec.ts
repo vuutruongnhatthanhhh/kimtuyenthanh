@@ -184,6 +184,163 @@ test("Phong thủy: nguyên tắc từng phòng và bảng cung mệnh", async (
   await expect(row).toContainText("Cấn");
 });
 
+test("Phong thủy văn phòng: hướng bàn làm việc và tự kiểm tra chỗ ngồi", async ({ page }) => {
+  await page.goto("/phong-thuy-van-phong");
+  await page.getByRole("link", { name: "Xem bàn làm việc hợp tuổi" }).first().click();
+  await expect(page).toHaveURL(/\/phong-thuy-van-phong\/ban-lam-viec$/);
+  await page.getByLabel("Ngày sinh (dương lịch)").fill("20/05/1990");
+  await page.getByText("Tập trung, học hỏi").click();
+  await page.getByLabel("Hướng đang ngồi").selectOption("tay");
+  await page.getByText("Tự kiểm tra chỗ ngồi").click();
+  await page.getByRole("group", { name: "Sau lưng bạn là tường hoặc vách chắc?" }).getByText("Không").click();
+  await page.getByRole("group", { name: "Bạn ngồi quay lưng ra cửa ra vào?" }).getByText("Không").click();
+  await page.getByRole("button", { name: "Xem bàn làm việc hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Kết quả cho nam tuổi Canh Ngọ" })).toBeVisible();
+  await expect(page.getByText(/^Cung Khảm, Đông tứ mệnh/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bạn đang ngồi nhìn về Tây" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Có thể điều chỉnh" })).toBeVisible();
+  await expect(page.getByText("Không quay lưng ra cửa.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Màu sắc và cây hợp mệnh Lộ Bàng Thổ" })).toBeVisible();
+
+  await page.getByText("Nữ", { exact: true }).click();
+  await page.getByLabel("Tôi đã đo bằng la bàn, nhập số độ").check();
+  await page.getByLabel("Số độ la bàn").fill("21");
+  await page.getByRole("button", { name: "Xem bàn làm việc hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Kết quả cho nữ tuổi Canh Ngọ" })).toBeVisible();
+  await expect(page.getByText(/^Cung Cấn, Tây tứ mệnh/)).toBeVisible();
+  await expect(page.getByText(/sát ranh giới hai cung/)).toBeVisible();
+  expect(page.url()).not.toContain("1990");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toContain("1990");
+});
+
+test("Phong thủy văn phòng: bố trí và cây hợp mệnh", async ({ page }) => {
+  await page.goto("/phong-thuy-van-phong/bo-tri");
+  await expect(page.getByRole("heading", { level: 2, name: "Phòng giám đốc, người quản lý" })).toBeVisible();
+  await page.goto("/phong-thuy-van-phong/cay-hop-menh");
+  await expect(page.getByRole("heading", { level: 2, name: "Mệnh Thủy" })).toBeVisible();
+  await expect(page.locator("#tat-ca tbody tr")).toHaveCount(16);
+  await page.goto("/phong-thuy-van-phong/kien-thuc/tu-tuong");
+  await expect(page.getByRole("cell", { name: "Huyền Vũ" })).toBeVisible();
+});
+
+test("Sim số: xem ý nghĩa, hợp mệnh và so sánh", async ({ page }) => {
+  await page.goto("/sim-so");
+  await page.getByRole("link", { name: "Xem ý nghĩa sim" }).first().click();
+  await expect(page).toHaveURL(/\/sim-so\/xem-sim$/);
+  await page.getByLabel("Số điện thoại").fill("0123");
+  await page.getByRole("button", { name: "Xem ý nghĩa sim" }).click();
+  await expect(page.getByText(/^Số điện thoại chưa đúng/)).toBeVisible();
+  await page.getByLabel("Số điện thoại").fill("+84 912 345 678");
+  await page.getByLabel("Ngày sinh chủ thuê bao (không bắt buộc)").fill("20/05/1990");
+  await page.getByRole("button", { name: "Xem ý nghĩa sim" }).click();
+  await expect(page.getByRole("heading", { name: "Ý nghĩa dãy số" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "0912 345 678" })).toBeVisible();
+  await expect(page.getByText("Đầu số gốc của Vinaphone", { exact: false })).toBeVisible();
+  await expect(page.getByText("Số tiến …345678")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Quẻ Sơn Thủy Mông" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sơn Phong Cổ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "So với mệnh Lộ Bàng Thổ" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Thêm số để so sánh" }).click();
+  await page.getByRole("textbox", { name: "Số thứ hai" }).fill("0988 886 666");
+  await page.getByRole("button", { name: "Xem ý nghĩa sim" }).click();
+  await expect(page.getByRole("heading", { name: "So sánh 2 số" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /0988 886 666/ })).toContainText("Tứ quý");
+  await page.getByRole("button", { name: "0988 886 666", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "0988 886 666" })).toBeVisible();
+  expect(page.url()).not.toContain("345");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toMatch(/345678|1990/);
+});
+
+test("Sim số: ý nghĩa con số và đầu số", async ({ page }) => {
+  await page.goto("/sim-so/y-nghia");
+  await expect(page.getByRole("heading", { level: 2, name: "Cặp số và cụm số" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /^79 Thần tài lớn/ })).toBeVisible();
+  await page.goto("/sim-so/dau-so");
+  await expect(page.getByRole("heading", { name: "Viettel" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /^Viettel 0162 → 032/ })).toBeVisible();
+});
+
+test("Biển số xe: xem ô tô, hợp mệnh, so sánh xe máy", async ({ page }) => {
+  await page.goto("/bien-so-xe");
+  await page.getByRole("link", { name: "Xem ý nghĩa biển số" }).first().click();
+  await expect(page).toHaveURL(/\/bien-so-xe\/xem-bien$/);
+  await page.getByRole("textbox", { name: "Biển số" }).fill("51G-12");
+  await page.getByRole("button", { name: "Xem ý nghĩa biển số" }).click();
+  await expect(page.getByText(/^Biển số chưa đúng dạng ô tô/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Biển số" }).fill("51g-123.45");
+  await page.getByLabel("Ngày sinh chủ xe (không bắt buộc)").fill("20/05/1990");
+  await page.getByRole("button", { name: "Xem ý nghĩa biển số" }).click();
+  await expect(page.getByRole("heading", { name: "Biển số 51G-123.45" })).toBeVisible();
+  await expect(page.getByText("51 · TP. Hồ Chí Minh")).toBeVisible();
+  await expect(page.getByText("Sảnh tiến 12345")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Quẻ Sơn Thủy Mông" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "So với mệnh Lộ Bàng Thổ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Màu xe hợp mệnh" })).toBeVisible();
+
+  await page.getByText("Xe máy", { exact: true }).click();
+  await page.getByRole("textbox", { name: "Biển số" }).fill("29-B1 686.86");
+  await page.getByRole("button", { name: "Thêm biển để so sánh" }).click();
+  await page.getByRole("textbox", { name: "Biển thứ hai" }).fill("59x1 99999");
+  await page.getByRole("button", { name: "Xem ý nghĩa biển số" }).click();
+  await expect(page.getByRole("heading", { name: "So sánh 2 biển" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /29-B1 686\.86/ })).toContainText("Số lặp");
+  await expect(page.getByRole("row", { name: /59-X1 999\.99/ })).toContainText("Ngũ quý");
+  await page.getByRole("button", { name: "59-X1 999.99", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Biển số 59-X1 999.99" })).toBeVisible();
+  expect(page.url()).not.toContain("686");
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toMatch(/12345|68686|1990/);
+});
+
+test("Biển số xe: mã tỉnh và màu xe", async ({ page }) => {
+  await page.goto("/bien-so-xe/ma-tinh");
+  await expect(page.getByText("43Đà Nẵng")).toBeVisible();
+  await page.goto("/bien-so-xe/mau-xe");
+  await expect(page.getByRole("heading", { name: "Mệnh Kim" })).toBeVisible();
+  await page.goto("/bien-so-xe/kien-thuc/cau-tao-bien-so");
+  await expect(page.getByRole("cell", { name: "Nền vàng, chữ đen" })).toBeVisible();
+});
+
+test("Đặt tên: gợi ý tên cho bé và phân tích họ tên", async ({ page }) => {
+  await page.goto("/dat-ten");
+  await page.getByRole("link", { name: "Gợi ý tên cho bé" }).first().click();
+  await expect(page).toHaveURL(/\/dat-ten\/goi-y$/);
+  await page.getByLabel("Họ của bé").fill("nguyễn");
+  await page.getByLabel("Ngày sinh (dự kiến)").fill("20/05/2026");
+  await page.getByText("Xinh đẹp, thanh tao").click();
+  await page.getByRole("button", { name: "Gợi ý tên" }).click();
+  await expect(page.getByRole("heading", { name: /^\d+ gợi ý$/ })).toBeVisible();
+  await expect(page.getByText(/^Bé mệnh Thiên Hà Thủy/)).toBeVisible();
+  const cards = page.getByRole("listitem").filter({ hasText: /^Nguyễn / });
+  await expect(cards).toHaveCount(12);
+  await page.getByRole("button", { name: "Xem thêm gợi ý" }).click();
+  await expect(cards).toHaveCount(24);
+
+  await page.goto("/dat-ten/phan-tich");
+  await page.getByLabel("Họ và tên").fill("An");
+  await page.getByRole("button", { name: "Phân tích tên" }).click();
+  await expect(page.getByText(/^Họ tên cần từ 2 đến 6 chữ/)).toBeVisible();
+  await page.getByLabel("Họ và tên").fill("nguyễn minh anh");
+  await page.getByLabel("Ngày sinh (không bắt buộc)").fill("20/05/1990");
+  await page.getByRole("button", { name: "Phân tích tên" }).click();
+  await expect(page.getByRole("heading", { name: "Nguyễn Minh Anh" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ngũ hành và mệnh Lộ Bàng Thổ" })).toBeVisible();
+  await expect(page.getByText("Minh: bằng")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Con số của tên" })).toBeVisible();
+  expect(page.url()).not.toMatch(/minh|1990/i);
+  expect(await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).not.toMatch(/Minh Anh|1990/);
+});
+
+test("Đặt tên: từ điển lọc theo hành và nghĩa", async ({ page }) => {
+  await page.goto("/dat-ten/tu-dien");
+  await page.getByLabel("Hành").selectOption("thuy");
+  await expect(page.getByText("Sông lớn")).toBeVisible();
+  await expect(page.getByText("Hoa lan")).toHaveCount(0);
+  await page.getByLabel("Tìm chữ hoặc nghĩa").fill("bien");
+  await expect(page.getByText("Biển lớn, đại dương")).toBeVisible();
+  await expect(page.getByText("Sông lớn")).toHaveCount(0);
+});
+
 test("Chiêm tinh: lập bản đồ sao và đọc các phần", async ({ page }) => {
   await page.goto("/chiem-tinh");
   await page.getByRole("link", { name: "Lập bản đồ sao" }).first().click();
@@ -352,7 +509,7 @@ test("trang cá nhân và sắp ra mắt có noindex; trang công khai thì khô
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   }
-  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung", "/bat-tu", "/bat-tu/kien-thuc/thap-than", "/than-so-hoc", "/than-so-hoc/kien-thuc/bieu-do-ngay-sinh", "/tinh-duyen", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/kien-thuc/goc-chieu", "/tarot", "/tarot/bai/ngoi-sao", "/tarot/kien-thuc/la-nguoc", "/kinh-dich", "/kinh-dich/que/11-dia-thien-thai", "/kinh-dich/kien-thuc/bat-quai", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/kien-thuc/bat-trach", "/kien-thuc"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung", "/bat-tu", "/bat-tu/kien-thuc/thap-than", "/than-so-hoc", "/than-so-hoc/kien-thuc/bieu-do-ngay-sinh", "/tinh-duyen", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/kien-thuc/goc-chieu", "/tarot", "/tarot/bai/ngoi-sao", "/tarot/kien-thuc/la-nguoc", "/kinh-dich", "/kinh-dich/que/11-dia-thien-thai", "/kinh-dich/kien-thuc/bat-quai", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/kien-thuc/bat-trach", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/tu-tuong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/kien-thuc/que-kinh-dich-sim", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/kien-thuc/mau-xe-hop-menh", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/kieng-huy", "/kien-thuc"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
@@ -376,7 +533,7 @@ test("không tràn ngang và không có lỗi tiếp cận nghiêm trọng", asy
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${label} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
   };
-  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/bat-tu/lap-la-so", "/bat-tu/kien-thuc/tang-can", "/than-so-hoc", "/than-so-hoc/tinh", "/than-so-hoc/kien-thuc/con-so-chu-dao", "/tinh-duyen", "/tinh-duyen/xem", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/lap-ban-do", "/chiem-tinh/kien-thuc/12-cung-hoang-dao", "/tarot", "/tarot/rut-bai", "/tarot/bai", "/tarot/bai/10-kiem", "/tarot/kien-thuc/cac-trai-bai", "/kinh-dich", "/kinh-dich/gieo-que", "/kinh-dich/que", "/kinh-dich/que/1-thuan-can", "/kinh-dich/kien-thuc/64-que", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/cung-menh", "/phong-thuy/kien-thuc/xac-dinh-huong-nha", "/dieu-khoan", "/dang-nhap"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/bat-tu/lap-la-so", "/bat-tu/kien-thuc/tang-can", "/than-so-hoc", "/than-so-hoc/tinh", "/than-so-hoc/kien-thuc/con-so-chu-dao", "/tinh-duyen", "/tinh-duyen/xem", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/lap-ban-do", "/chiem-tinh/kien-thuc/12-cung-hoang-dao", "/tarot", "/tarot/rut-bai", "/tarot/bai", "/tarot/bai/10-kiem", "/tarot/kien-thuc/cac-trai-bai", "/kinh-dich", "/kinh-dich/gieo-que", "/kinh-dich/que", "/kinh-dich/que/1-thuan-can", "/kinh-dich/kien-thuc/64-que", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/cung-menh", "/phong-thuy/kien-thuc/xac-dinh-huong-nha", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/bo-tri", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/cay-xanh-van-phong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/dau-so", "/sim-so/kien-thuc/dau-so-nha-mang", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/mau-xe", "/bien-so-xe/kien-thuc/cac-dang-bien-dep", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/phan-tich", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/han-viet-trong-ten", "/dieu-khoan", "/dang-nhap"]) {
     await page.goto(path);
     await check(path);
   }
@@ -411,6 +568,43 @@ test("không tràn ngang và không có lỗi tiếp cận nghiêm trọng", asy
   await page.getByRole("button", { name: "Xem hướng hợp tuổi" }).click();
   await expect(page.getByRole("heading", { name: "Năm làm nhà theo tục lệ" })).toBeVisible();
   await check("/phong-thuy/xem-huong (kết quả)");
+  await page.goto("/phong-thuy-van-phong/ban-lam-viec");
+  await page.getByLabel("Ngày sinh (dương lịch)").fill("20/05/1990");
+  await page.getByLabel("Hướng đang ngồi").selectOption("tay");
+  await page.getByText("Tự kiểm tra chỗ ngồi").click();
+  await page.getByRole("group", { name: "Sau lưng bạn là tường hoặc vách chắc?" }).getByText("Không").click();
+  await page.getByRole("button", { name: "Xem bàn làm việc hợp tuổi" }).click();
+  await expect(page.getByRole("heading", { name: "Chỗ ngồi của bạn" })).toBeVisible();
+  await check("/phong-thuy-van-phong/ban-lam-viec (kết quả)");
+  await page.goto("/sim-so/xem-sim");
+  await page.getByLabel("Số điện thoại").fill("0912345678");
+  await page.getByLabel("Ngày sinh chủ thuê bao (không bắt buộc)").fill("20/05/1990");
+  await page.getByRole("button", { name: "Thêm số để so sánh" }).click();
+  await page.getByRole("textbox", { name: "Số thứ hai" }).fill("0988886666");
+  await page.getByRole("button", { name: "Xem ý nghĩa sim" }).click();
+  await expect(page.getByRole("heading", { name: "So sánh 2 số" })).toBeVisible();
+  await check("/sim-so/xem-sim (kết quả)");
+  await page.goto("/bien-so-xe/xem-bien");
+  await page.getByRole("textbox", { name: "Biển số" }).fill("51G12345");
+  await page.getByLabel("Ngày sinh chủ xe (không bắt buộc)").fill("20/05/1990");
+  await page.getByRole("button", { name: "Thêm biển để so sánh" }).click();
+  await page.getByRole("textbox", { name: "Biển thứ hai" }).fill("30A99999");
+  await page.getByRole("button", { name: "Xem ý nghĩa biển số" }).click();
+  await expect(page.getByRole("heading", { name: "So sánh 2 biển" })).toBeVisible();
+  await check("/bien-so-xe/xem-bien (kết quả)");
+  await page.goto("/dat-ten/goi-y");
+  await page.getByLabel("Họ của bé").fill("Trần");
+  await page.getByLabel("Ngày sinh (dự kiến)").fill("20/05/2026");
+  await page.getByText("Thông minh, học giỏi").click();
+  await page.getByRole("button", { name: "Gợi ý tên" }).click();
+  await expect(page.getByRole("heading", { name: /gợi ý$/ })).toBeVisible();
+  await check("/dat-ten/goi-y (kết quả)");
+  await page.goto("/dat-ten/phan-tich");
+  await page.getByLabel("Họ và tên").fill("Trần Bảo An");
+  await page.getByLabel("Ngày sinh (không bắt buộc)").fill("20/05/2024");
+  await page.getByRole("button", { name: "Phân tích tên" }).click();
+  await expect(page.getByRole("heading", { name: "Âm điệu" })).toBeVisible();
+  await check("/dat-ten/phan-tich (kết quả)");
 });
 
 test("điều hướng trên di động và thu gọn trên desktop", async ({ page, isMobile }) => {
