@@ -99,7 +99,7 @@ export const PALACE_KNOWLEDGE: Record<PalaceId, { meaning: string; focus: string
   "quan-loc": { meaning: "Nói về công việc, vai trò xã hội và cách bạn theo đuổi sự nghiệp.", focus: "công việc và vai trò xã hội" },
   "no-boc": { meaning: "Nói về bạn bè, cộng sự, người cùng làm. Tên cổ Nô Bộc nghĩa là người giúp việc, nay hiểu rộng là các mối quan hệ xã hội.", focus: "bạn bè và cộng sự" },
   "thien-di": { meaning: "Nói về môi trường bên ngoài, sự đi xa và hình ảnh của bạn trong mắt người khác.", focus: "môi trường bên ngoài và hình ảnh của bạn" },
-  "tat-ach": { meaning: "Trong văn hóa cổ nói về những điều khiến con người bận lòng. Mệnh An chỉ giải thích ở mức biểu tượng, không nói về bệnh tật.", focus: "nhịp sống và sự cân bằng" },
+  "tat-ach": { meaning: "Trong văn hóa cổ nói về những điều khiến con người bận lòng. Kim Tuyền Thanh chỉ giải thích ở mức biểu tượng, không nói về bệnh tật.", focus: "nhịp sống và sự cân bằng" },
   "tai-bach": { meaning: "Nói về cách bạn kiếm, dùng và nghĩ về tiền bạc.", focus: "tiền bạc và cách sử dụng nguồn lực" },
   "tu-tuc": { meaning: "Nói về con cái, thế hệ sau và cả những gì bạn tạo ra.", focus: "thế hệ sau và sự sáng tạo" },
   "phu-the": { meaning: "Nói về tình cảm đôi lứa, hôn nhân và cách bạn gắn bó.", focus: "tình cảm đôi lứa" },

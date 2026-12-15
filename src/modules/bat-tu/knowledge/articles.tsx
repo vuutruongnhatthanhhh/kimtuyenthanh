@@ -33,7 +33,7 @@ export const BAZI_ARTICLE_BODY: Record<BaziArticleSlug, ReactNode> = {
       <P>Hệ quả dễ nhầm: người sinh sau Tết nhưng trước Lập Xuân vẫn mang năm cũ trong Bát Tự, và ngược lại. Tháng nhuận âm lịch không có ý nghĩa gì trong Bát Tự.</P>
       <Table head={["Tiết", "Bắt đầu tháng", "Dương lịch"]} rows={JIE} />
       <H>Vì sao giờ giao tiết quan trọng</H>
-      <P>Thời điểm giao tiết rơi vào một phút cụ thể, có thể giữa đêm. Người sinh trong vòng vài giờ quanh mốc đó cần giờ sinh chính xác, vì lệch một chút là đổi trụ tháng, thậm chí đổi trụ năm. Mệnh An tính thời điểm giao tiết theo thiên văn, sai số dưới một phút, và cảnh báo khi giờ sinh nằm sát mốc.</P>
+      <P>Thời điểm giao tiết rơi vào một phút cụ thể, có thể giữa đêm. Người sinh trong vòng vài giờ quanh mốc đó cần giờ sinh chính xác, vì lệch một chút là đổi trụ tháng, thậm chí đổi trụ năm. Kim Tuyền Thanh tính thời điểm giao tiết theo thiên văn, sai số dưới một phút, và cảnh báo khi giờ sinh nằm sát mốc.</P>
     </>
   ),
   "nhat-chu": (

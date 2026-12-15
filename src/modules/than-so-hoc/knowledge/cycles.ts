@@ -1,6 +1,6 @@
 import type { ArrowId } from "../engine/compute";
 
-/** Ban biên soạn Mệnh An diễn đạt lại cách hiểu phổ biến; mang tính gợi ý, không phải lời tiên đoán. */
+/** Ban biên soạn Kim Tuyền Thanh diễn đạt lại cách hiểu phổ biến; mang tính gợi ý, không phải lời tiên đoán. */
 
 export const PERSONAL_YEAR: Record<number, { theme: string; focus: string; advice: string }> = {
   1: { theme: "Khởi đầu", focus: "Năm mở ra chu kỳ chín năm mới: gieo hạt, bắt đầu dự án, định hướng lại bản thân.", advice: "Dám đặt mục tiêu mới và chủ động hành động; điều bạn khởi động năm nay sẽ đi cùng bạn nhiều năm." },

@@ -42,7 +42,7 @@ export function NameAnalysisView({ a }: { a: NameAnalysis }) {
                     </li>
                   ))}
                 </ul>
-              ) : <span className="mt-1 block text-sm text-soft">Chữ này chưa có trong từ điển của Mệnh An. Nghĩa phụ thuộc chữ Hán mà gia đình chọn.</span>}
+              ) : <span className="mt-1 block text-sm text-soft">Chữ này chưa có trong từ điển của Kim Tuyền Thanh. Nghĩa phụ thuộc chữ Hán mà gia đình chọn.</span>}
               {w.fit && <span className={cn("mt-2 inline-block rounded-sm border px-1.5 text-xs", FIT[w.fit].cls)}>{FIT[w.fit].label}</span>}
             </li>
           ))}

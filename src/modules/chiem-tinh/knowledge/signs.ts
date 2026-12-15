@@ -1,5 +1,5 @@
 /**
- * Mười hai cung hoàng đạo. Ban biên soạn Mệnh An diễn đạt lại cách hiểu phổ biến của chiêm tinh phương Tây hiện đại;
+ * Mười hai cung hoàng đạo. Ban biên soạn Kim Tuyền Thanh diễn đạt lại cách hiểu phổ biến của chiêm tinh phương Tây hiện đại;
  * mang tính gợi ý để tự suy ngẫm, không phải lời tiên đoán.
  */
 export interface SignText {

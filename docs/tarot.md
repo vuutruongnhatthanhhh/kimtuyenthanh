@@ -34,7 +34,7 @@ Test (`tests/tarot.test.ts`) kiểm tra bộ bài đủ 78 lá không trùng, sh
 
 ## Hình lá bài
 
-Mặt lá là thiết kế riêng của Mệnh An (`components/card-face.tsx`): số La Mã hoặc bậc, biểu tượng lucide hoặc số pip, tên lá. Không dùng tranh Rider–Waite–Smith hay bộ bài thương mại nào.
+Mặt lá là thiết kế riêng của Kim Tuyền Thanh (`components/card-face.tsx`): số La Mã hoặc bậc, biểu tượng lucide hoặc số pip, tên lá. Không dùng tranh Rider–Waite–Smith hay bộ bài thương mại nào.
 
 ## Riêng tư
 

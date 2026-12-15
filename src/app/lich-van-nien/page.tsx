@@ -65,7 +65,7 @@ export default function CalendarPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Lịch để hiểu, không để lo</h2>
-        <p className="mt-4 max-w-prose">Hoàng đạo, trực, sao và các ngày kiêng là quy ước của lịch vạn sự xưa, được ghi lại để bạn hiểu phong tục và tham khảo khi gia đình muốn chọn ngày. Ngày nào cũng là ngày bình thường để học tập, làm việc và gặp gỡ. Mệnh An không bán dịch vụ “xem ngày cải vận”.</p>
+        <p className="mt-4 max-w-prose">Hoàng đạo, trực, sao và các ngày kiêng là quy ước của lịch vạn sự xưa, được ghi lại để bạn hiểu phong tục và tham khảo khi gia đình muốn chọn ngày. Ngày nào cũng là ngày bình thường để học tập, làm việc và gặp gỡ. Kim Tuyền Thanh không bán dịch vụ “xem ngày cải vận”.</p>
       </section>
 
       <section className="mt-20">

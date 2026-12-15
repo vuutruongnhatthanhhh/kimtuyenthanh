@@ -1,6 +1,6 @@
 /**
  * Ý nghĩa Con số chủ đạo (số đường đời) theo cách hiểu phổ biến của Thần số học Pythagoras.
- * Ban biên soạn Mệnh An diễn đạt lại; mang tính tham khảo, không phải lời tiên đoán.
+ * Ban biên soạn Kim Tuyền Thanh diễn đạt lại; mang tính tham khảo, không phải lời tiên đoán.
  */
 export interface LifePathText {
   title: string;

@@ -46,7 +46,7 @@ export const OFFICE_ARTICLE_BODY: Record<OfficeArticleSlug, ReactNode> = {
     <>
       <P>Theo Bát Trạch, mỗi người có một cung phi tính từ năm sinh và giới tính, cho ra bốn hướng tốt và bốn hướng kém. Với bàn làm việc, hướng được xét là hướng bạn nhìn khi ngồi, tức hướng mặt, không phải hướng lưng ghế.</P>
       <H>Chọn hướng theo mục tiêu</H>
-      <P>Bốn hướng tốt mang bốn sắc thái khác nhau. Mệnh An xếp thứ tự ưu tiên theo việc bạn cần nhất:</P>
+      <P>Bốn hướng tốt mang bốn sắc thái khác nhau. Kim Tuyền Thanh xếp thứ tự ưu tiên theo việc bạn cần nhất:</P>
       <Table head={["Mục tiêu", "Phù hợp với", "Thứ tự ưu tiên"]} rows={GOALS.map((g) => [g.name, g.about, g.order.map(starName).join(" → ")])} />
       <H>Bốn sao tốt nói gì</H>
       <Table head={["Sao", "Quan niệm", "Hợp với"]} rows={STARS.filter((s) => s.good).map((s) => [s.name, s.meaning, s.suits])} />
@@ -79,7 +79,7 @@ export const OFFICE_ARTICLE_BODY: Record<OfficeArticleSlug, ReactNode> = {
     <>
       <P>Cây xanh là cách đơn giản nhất để văn phòng có sức sống. Phong thủy gắn mỗi loại cây với một hoặc vài hành theo màu lá, màu hoa, dáng cây; người ta thường chọn cây có hành bản mệnh hoặc hành sinh ra mệnh mình.</P>
       <H>Cây theo mệnh</H>
-      <P>Bảng dưới đây liệt kê những cây trong danh sách của Mệnh An được xem là hợp với từng mệnh (có hành bản mệnh hoặc hành sinh ra mệnh):</P>
+      <P>Bảng dưới đây liệt kê những cây trong danh sách của Kim Tuyền Thanh được xem là hợp với từng mệnh (có hành bản mệnh hoặc hành sinh ra mệnh):</P>
       <Table head={["Mệnh", "Cây hợp"]} rows={ELEMENTS.map((e) => [ELEMENT_NAMES[e], PLANTS.filter((p) => plantFit(e, p) === "hop").map((p) => p.name).join(", ")])} />
       <H>Chọn theo ánh sáng trước</H>
       <P>Cây hợp mệnh mà héo vì thiếu nắng thì không còn ý nghĩa. Chỗ xa cửa sổ, chỉ có đèn: chọn cây chịu bóng như lưỡi hổ, kim tiền, trầu bà, ngọc ngân. Gần cửa sổ có ánh sáng gián tiếp: hồng môn, lan ý, lan hồ điệp. Sen đá và xương rồng cần nắng trực tiếp, đặt trong phòng máy lạnh thường không sống lâu.</P>
@@ -102,7 +102,7 @@ export const OFFICE_ARTICLE_BODY: Record<OfficeArticleSlug, ReactNode> = {
       <H>Ranh giới trong ngày</H>
       <P>Một thói quen đánh dấu đầu và cuối ngày làm việc (dọn bàn, tắt đèn bàn, gập máy) giúp đầu óc chuyển trạng thái, giống như bước ra khỏi văn phòng. Nếu không có phòng riêng, một tấm bình phong hay kệ sách ngăn đôi cũng đủ tạo cảm giác “đang ở chỗ làm”.</P>
       <H>Hướng ngồi ở nhà</H>
-      <P>Bạn có thể dùng công cụ xem bàn làm việc của Mệnh An để tìm hướng hợp tuổi trong góc làm việc ở nhà. Khi hướng tốt không khả thi, ưu tiên chỗ yên tĩnh và đủ sáng.</P>
+      <P>Bạn có thể dùng công cụ xem bàn làm việc của Kim Tuyền Thanh để tìm hướng hợp tuổi trong góc làm việc ở nhà. Khi hướng tốt không khả thi, ưu tiên chỗ yên tĩnh và đủ sáng.</P>
     </>
   ),
   "khoa-hoc-va-van-phong": (

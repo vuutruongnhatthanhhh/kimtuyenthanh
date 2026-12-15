@@ -86,7 +86,7 @@ export interface SuggestInput {
   tags: Tag[];
   /** Hành mong muốn (thường là hành bản mệnh và hành sinh mệnh). Rỗng là không xét. */
   elements: Element[];
-  /** Chữ đệm cố định; rỗng để Mệnh An gợi ý. */
+  /** Chữ đệm cố định; rỗng để Kim Tuyền Thanh gợi ý. */
   middle?: string;
 }
 

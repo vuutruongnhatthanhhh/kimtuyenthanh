@@ -9,7 +9,7 @@ const ICONS: Record<string, LucideIcon> = { BellRing, BookOpen, Coins, Crown, Dr
 const SUIT_TINT: Record<string, string> = { gay: "text-[#a2401f]", coc: "text-[#2f5d7c]", kiem: "text-[#5b5f6b]", tien: "text-[#7a5a16]" };
 const PIPS: Record<string, number> = { at: 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10 };
 
-/** Mặt bài do Mệnh An tự thiết kế: số hoặc bậc ở trên, biểu tượng ở giữa, tên ở dưới. */
+/** Mặt bài do Kim Tuyền Thanh tự thiết kế: số hoặc bậc ở trên, biểu tượng ở giữa, tên ở dưới. */
 export function CardFace({ card, reversed = false, className }: { card: TarotCard; reversed?: boolean; className?: string }) {
   const Icon = ICONS[card.icon] ?? Star;
   const rank = card.slug.split("-")[0];

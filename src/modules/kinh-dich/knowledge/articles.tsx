@@ -18,7 +18,7 @@ export const ICHING_ARTICLE_BODY: Record<IchingArticleSlug, ReactNode> = {
       <H>Từ sách bói đến triết học</H>
       <P>Nhờ phần chú giải, Kinh Dịch trở thành kinh điển hàng đầu của Nho giáo và ảnh hưởng sâu tới Đạo giáo, y học, phong thủy, Tử Vi. Ý tưởng cốt lõi: mọi thứ luôn biến đổi (Dịch), nhưng biến đổi theo quy luật, và người hiểu quy luật thì biết ứng xử đúng thời.</P>
       <P>Ở Việt Nam, Kinh Dịch được học trong khoa cử Nho học suốt nhiều thế kỷ và được nhiều học giả dịch, chú giải sang tiếng Việt.</P>
-      <H>Ở Mệnh An</H>
+      <H>Ở Kim Tuyền Thanh</H>
       <P>Lời quẻ, lời tượng và lời hào được diễn ý sang tiếng Việt hiện đại, rút gọn, kèm gợi ý ứng dụng. Chúng tôi coi Kinh Dịch là một kho ngôn ngữ để suy ngẫm về hoàn cảnh của mình, không phải lời tiên tri. Quẻ được gieo ngay trên máy bạn và không được lưu lại.</P>
     </>
   ),
@@ -64,7 +64,7 @@ export const ICHING_ARTICLE_BODY: Record<IchingArticleSlug, ReactNode> = {
       <P>Khi hai đồng giống nhau, đồng còn lại “quyết định”: một dương giữa hai âm thì hào là dương. Đây là quy ước truyền thống, tương ứng với ý của Kinh Dịch rằng cái hiếm làm chủ.</P>
       <H>Cỏ thi</H>
       <P>Cách cổ hơn dùng 50 cọng cỏ thi, chia và đếm theo một nghi thức dài. Xác suất khác đồng xu: hào dương động (9) dễ ra hơn hào âm động (6). Cách đồng xu xuất hiện muộn hơn nhưng đơn giản nên phổ biến.</P>
-      <H>Ở Mệnh An</H>
+      <H>Ở Kim Tuyền Thanh</H>
       <P>Mục gieo xu trực tuyến dùng nguồn ngẫu nhiên mã hóa của trình duyệt (crypto.getRandomValues), cho đúng xác suất của ba đồng xu thật. Nếu muốn, bạn có thể tự gieo xu ở nhà rồi nhập kết quả.</P>
       <H>Tâm thế khi gieo</H>
       <P>Người xưa dặn: hỏi một lần, rõ ràng, thành tâm. Gieo lại nhiều lần để tìm quẻ mình thích thì quẻ mất ý nghĩa, như lời quẻ Mông: hỏi hai ba lần là nhờn.</P>
@@ -84,7 +84,7 @@ export const ICHING_ARTICLE_BODY: Record<IchingArticleSlug, ReactNode> = {
         ["5", "Lời hào duy nhất không động của biến quẻ"],
         ["6", "Quẻ Càn đọc Dụng Cửu, quẻ Khôn đọc Dụng Lục; quẻ khác đọc lời quẻ của biến quẻ"],
       ]} />
-      <P>Mệnh An làm theo bảng này và ghi rõ quy tắc đang dùng ở phần kết quả. Đây là một quy ước, không phải luật bắt buộc; nhiều người đọc cả bản quẻ, các hào động và biến quẻ rồi tự tổng hợp.</P>
+      <P>Kim Tuyền Thanh làm theo bảng này và ghi rõ quy tắc đang dùng ở phần kết quả. Đây là một quy ước, không phải luật bắt buộc; nhiều người đọc cả bản quẻ, các hào động và biến quẻ rồi tự tổng hợp.</P>
       <H>Hỗ quẻ</H>
       <P>Lấy hào 2, 3, 4 của bản quẻ làm hạ quái và hào 3, 4, 5 làm thượng quái, ta được hỗ quẻ (quẻ nhân). Hỗ quẻ được xem là diễn biến bên trong, phần “ruột” của sự việc mà bên ngoài chưa thấy.</P>
       <H>Thác quẻ và tổng quẻ</H>
@@ -107,7 +107,7 @@ export const ICHING_ARTICLE_BODY: Record<IchingArticleSlug, ReactNode> = {
       <H>Ví dụ</H>
       <P>Mùng 1 Tết năm Giáp Thìn (10/2/2024), giờ Ngọ. Năm Thìn là 5, tháng 1, ngày 1: 5 + 1 + 1 = 7, ra Cấn (núi) là thượng quái. Giờ Ngọ là 7: 7 + 7 = 14, chia 8 dư 6, ra Khảm (nước) là hạ quái. 14 chia 6 dư 2: hào 2 động. Quẻ là Sơn Thủy Mông, động hào 2.</P>
       <H>Ghi chú</H>
-      <P>Mệnh An tính lịch âm theo múi giờ Việt Nam. Giờ Tý từ 23h được tính là giờ Tý nhưng vẫn giữ ngày của lịch dương hôm đó; một số trường phái tính sang ngày hôm sau. Mai Hoa đầy đủ còn xét thể dụng, ngũ hành sinh khắc và nhiều phép lập quẻ khác (theo số, theo chữ, theo vật), chưa có ở đây.</P>
+      <P>Kim Tuyền Thanh tính lịch âm theo múi giờ Việt Nam. Giờ Tý từ 23h được tính là giờ Tý nhưng vẫn giữ ngày của lịch dương hôm đó; một số trường phái tính sang ngày hôm sau. Mai Hoa đầy đủ còn xét thể dụng, ngũ hành sinh khắc và nhiều phép lập quẻ khác (theo số, theo chữ, theo vật), chưa có ở đây.</P>
     </>
   ),
   "64-que": (

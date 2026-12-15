@@ -22,7 +22,7 @@ export default function PrefixPage() {
         <p className="mt-2 max-w-[68ch] text-soft">Từ tháng 9 năm 2018, thuê bao 11 số được đổi đầu số, giữ nguyên phần đuôi. Nếu danh bạ cũ còn số 11 số, đây là bảng để đổi lại.</p>
         <Table head={["Nhà mạng", "Đầu số cũ → mới"]} rows={PREFIX_CHANGES.map(([a, b, c]) => [a, [b, c].filter(Boolean).join(", ")])} />
       </section>
-      <p className="mt-10 text-sm text-muted">Danh sách do Mệnh An tổng hợp, có thể chưa cập nhật khi nhà mạng cấp đầu số mới. Đọc thêm: <Link href="/sim-so/kien-thuc/dau-so-nha-mang" className="text-gold-soft underline-offset-4 hover:underline">Đầu số các nhà mạng</Link>.</p>
+      <p className="mt-10 text-sm text-muted">Danh sách do Kim Tuyền Thanh tổng hợp, có thể chưa cập nhật khi nhà mạng cấp đầu số mới. Đọc thêm: <Link href="/sim-so/kien-thuc/dau-so-nha-mang" className="text-gold-soft underline-offset-4 hover:underline">Đầu số các nhà mạng</Link>.</p>
     </Page>
   );
 }

@@ -35,7 +35,7 @@ export const SIM_ARTICLE_BODY: Record<SimArticleSlug, ReactNode> = {
       <H>Số Tiên Thiên của tám quẻ</H>
       <Table head={["Số", "Quẻ", "Tượng", "Hành"]} rows={[...TRIGRAMS].sort((a, b) => a.xian - b.xian).map((t) => [String(t.xian), t.name, t.image, t.element])} />
       <H>Các biến thể</H>
-      <P>Có trang chia dãy số làm đôi theo cách khác, có trang bỏ số 0 đầu, có trang lấy cả số giờ hiện tại để tính hào động. Vì vậy cùng một số, mỗi nơi có thể cho ra một quẻ khác. Mệnh An dùng cách phổ biến nhất ở trên và ghi rõ từng bước để bạn tự kiểm tra.</P>
+      <P>Có trang chia dãy số làm đôi theo cách khác, có trang bỏ số 0 đầu, có trang lấy cả số giờ hiện tại để tính hào động. Vì vậy cùng một số, mỗi nơi có thể cho ra một quẻ khác. Kim Tuyền Thanh dùng cách phổ biến nhất ở trên và ghi rõ từng bước để bạn tự kiểm tra.</P>
       <H>Đọc quẻ thế nào</H>
       <P>Mỗi quẻ trong Kinh Dịch là một tình thế, có lúc thuận, lúc cần kiên nhẫn. Không có quẻ nào là “xấu tuyệt đối”: quẻ Khốn dạy giữ mình lúc khó, quẻ Bĩ dạy chờ thời. Xem quẻ của số điện thoại nên coi như một lời nhắc để suy ngẫm, không phải lời phán về người dùng số.</P>
     </>
@@ -48,7 +48,7 @@ export const SIM_ARTICLE_BODY: Record<SimArticleSlug, ReactNode> = {
       <P>Mệnh ở đây là mệnh nạp âm theo năm sinh âm lịch (ví dụ Canh Ngọ 1990 là Lộ Bàng Thổ). Theo quan niệm, số mang hành của mệnh hoặc hành sinh ra mệnh là tương hợp; số mang hành khắc mệnh thì nên ít.</P>
       <Table head={["Mệnh", "Số cùng hành", "Số sinh mệnh", "Số khắc mệnh"]} rows={ELEMENTS.map((e) => [ELEMENT_NAMES[e], digitsOf(e), digitsOf(GENERATED_BY[e]), digitsOf(CONTROLLED_BY[e])])} />
       <H>Có cách tính khác</H>
-      <P>Một số nơi lấy hành theo Lạc Thư hoặc theo tổng nút, nên kết quả khác nhau. Mệnh An dùng Hà Đồ vì đây là cách phổ biến và minh bạch nhất. Dù tính cách nào, đó vẫn là quan niệm truyền thống.</P>
+      <P>Một số nơi lấy hành theo Lạc Thư hoặc theo tổng nút, nên kết quả khác nhau. Kim Tuyền Thanh dùng Hà Đồ vì đây là cách phổ biến và minh bạch nhất. Dù tính cách nào, đó vẫn là quan niệm truyền thống.</P>
     </>
   ),
   "am-duong-va-nut": (
@@ -74,7 +74,7 @@ export const SIM_ARTICLE_BODY: Record<SimArticleSlug, ReactNode> = {
       <H>Vì sao dễ nhớ lại quan trọng</H>
       <P>Với người kinh doanh, khách hàng nhớ được số là có thể gọi lại. Đuôi lặp, tiến hay năm sinh giúp người nghe nhớ số sau một lần đọc. Đây là lý do thực tế khiến các dạng sim này có giá cao, không cần đến yếu tố tâm linh.</P>
       <H>Không đẹp không có nghĩa là xấu</H>
-      <P>Đa số số điện thoại không thuộc dạng đặc biệt nào. Mệnh An không chấm điểm hay xếp loại “xấu” cho số điện thoại; kết quả chỉ trình bày những gì dãy số có.</P>
+      <P>Đa số số điện thoại không thuộc dạng đặc biệt nào. Kim Tuyền Thanh không chấm điểm hay xếp loại “xấu” cho số điện thoại; kết quả chỉ trình bày những gì dãy số có.</P>
     </>
   ),
   "dau-so-nha-mang": (
@@ -101,7 +101,7 @@ export const SIM_ARTICLE_BODY: Record<SimArticleSlug, ReactNode> = {
       <H>Cẩn thận với “sim cải vận”</H>
       <P>Một số nơi bán “sim phong thủy” kèm lời hứa đổi vận, chữa bệnh, giữ hạnh phúc gia đình, với giá rất cao. Không có cơ sở nào cho những lời hứa này. Nếu bạn thích một con số vì ý nghĩa của nó, hãy mua với giá bạn thấy xứng đáng cho niềm vui đó, không phải vì sợ.</P>
       <H>Đổi số có nên không</H>
-      <P>Đổi số kéo theo việc cập nhật ngân hàng, giấy tờ, thông báo với người quen. Nếu số hiện tại không gây phiền gì, không cần đổi chỉ vì kết quả xem sim. Mệnh An không bán sim và không nhận hoa hồng từ bên bán sim nào.</P>
+      <P>Đổi số kéo theo việc cập nhật ngân hàng, giấy tờ, thông báo với người quen. Nếu số hiện tại không gây phiền gì, không cần đổi chỉ vì kết quả xem sim. Kim Tuyền Thanh không bán sim và không nhận hoa hồng từ bên bán sim nào.</P>
     </>
   ),
 };

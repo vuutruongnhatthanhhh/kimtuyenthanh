@@ -51,7 +51,7 @@ export const ASTRO_ARTICLE_BODY: Record<AstroArticleSlug, ReactNode> = {
       <P>Nếu cung hoàng đạo chia bầu trời theo mùa, thì nhà chia bầu trời theo chuyển động quay của Trái Đất trong ngày, bắt đầu từ cung mọc.</P>
       <Table head={["Nhà", "Lĩnh vực"]} rows={HOUSES.map((h) => [h.name, h.area])} />
       <H>Các hệ chia nhà</H>
-      <P>Có nhiều cách chia nhà. Trọn cung (Whole Sign) là cách cổ nhất: mỗi cung là một nhà, nhà 1 là cả cung mọc. Placidus, phổ biến trong chiêm tinh hiện đại, chia theo thời gian và cho các nhà rộng hẹp khác nhau, gặp khó ở vĩ độ cao. Mệnh An dùng Whole Sign vì đơn giản, rõ ràng và dùng được ở mọi nơi; hành tinh nằm sát ranh giới có thể được hệ khác xếp sang nhà kế bên.</P>
+      <P>Có nhiều cách chia nhà. Trọn cung (Whole Sign) là cách cổ nhất: mỗi cung là một nhà, nhà 1 là cả cung mọc. Placidus, phổ biến trong chiêm tinh hiện đại, chia theo thời gian và cho các nhà rộng hẹp khác nhau, gặp khó ở vĩ độ cao. Kim Tuyền Thanh dùng Whole Sign vì đơn giản, rõ ràng và dùng được ở mọi nơi; hành tinh nằm sát ranh giới có thể được hệ khác xếp sang nhà kế bên.</P>
       <P>Nhà trống (không có hành tinh) không có nghĩa là lĩnh vực đó kém quan trọng; nó vận hành theo phong cách của cung nằm ở nhà đó và của chủ tinh cung ấy.</P>
     </>
   ),
@@ -60,7 +60,7 @@ export const ASTRO_ARTICLE_BODY: Record<AstroArticleSlug, ReactNode> = {
       <P>Góc chiếu là khoảng cách góc đặc biệt giữa hai hành tinh trên vòng hoàng đạo. Các góc này lấy từ việc chia vòng tròn cho 1, 2, 3, 4, 6.</P>
       <Table head={["Góc chiếu", "Góc", "Ý nghĩa"]} rows={(Object.keys(ASPECT_TEXT) as (keyof typeof ASPECT_TEXT)[]).map((k) => [ASPECT_TEXT[k].name, `${({ conjunction: 0, sextile: 60, square: 90, trine: 120, opposition: 180 })[k]}°`, ASPECT_TEXT[k].about])} />
       <H>Biên độ (orb)</H>
-      <P>Hai hành tinh hiếm khi cách nhau đúng 90° hay 120°, nên người ta chấp nhận một biên độ vài độ. Góc càng khít thì càng mạnh. Mỗi trường phái dùng biên độ hơi khác nhau; Mệnh An dùng 8° cho giao hội và đối đỉnh, 7° cho vuông và tam hợp, 4° cho lục hợp, nới thêm 2° khi có Mặt Trời hoặc Mặt Trăng.</P>
+      <P>Hai hành tinh hiếm khi cách nhau đúng 90° hay 120°, nên người ta chấp nhận một biên độ vài độ. Góc càng khít thì càng mạnh. Mỗi trường phái dùng biên độ hơi khác nhau; Kim Tuyền Thanh dùng 8° cho giao hội và đối đỉnh, 7° cho vuông và tam hợp, 4° cho lục hợp, nới thêm 2° khi có Mặt Trời hoặc Mặt Trăng.</P>
       <H>Góc “xấu” không xấu</H>
       <P>Vuông góc và đối đỉnh tạo căng thẳng, nhưng chính căng thẳng là động lực để thay đổi. Nhiều bản đồ của người thành công có nhiều góc vuông. Tam hợp dễ chịu nhưng đôi khi khiến người ta ỷ lại vào tài năng sẵn có.</P>
     </>

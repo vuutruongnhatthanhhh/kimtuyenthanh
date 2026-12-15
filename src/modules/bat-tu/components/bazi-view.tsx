@@ -149,7 +149,7 @@ export function BaziView({ chart }: { chart: BaziChart }) {
         </nav>
 
         <div className="min-w-0 space-y-16">
-          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Tứ trụ, tàng can, thập thần và đại vận được tính tự động và kiểm thử với thư viện độc lập. Phần diễn giải do Mệnh An biên soạn theo quan niệm Tử Bình phổ biến, mang tính tham khảo.</p>
+          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Tứ trụ, tàng can, thập thần và đại vận được tính tự động và kiểm thử với thư viện độc lập. Phần diễn giải do Kim Tuyền Thanh biên soạn theo quan niệm Tử Bình phổ biến, mang tính tham khảo.</p>
 
           <Section id="nhat-chu" title={dm.title} lead="Can của trụ ngày đại diện cho chính bạn. Mọi chữ khác được đọc trong quan hệ với Nhật chủ.">
             <Item title="Hình tượng">{dm.image}</Item>
@@ -257,7 +257,7 @@ export function BaziView({ chart }: { chart: BaziChart }) {
           </Section>
 
           <Section id="than-sat" title="Thần sát" lead="Một số sao phụ phổ biến. Thần sát chỉ tô điểm thêm, không quyết định lá số.">
-            {chart.shenSha.length === 0 && <p className="text-soft">Không có thần sát nào trong danh sách Mệnh An đang tính.</p>}
+            {chart.shenSha.length === 0 && <p className="text-soft">Không có thần sát nào trong danh sách Kim Tuyền Thanh đang tính.</p>}
             {chart.shenSha.map((s) => (
               <Item key={s.id} title={SHENSHA_TEXT[s.id].name}>
                 <p className="text-sm text-muted">Tại trụ {pillarList(s.pillars)}. {s.basis}.</p>

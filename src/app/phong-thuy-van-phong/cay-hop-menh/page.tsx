@@ -54,7 +54,7 @@ export default function PlantsPage() {
 
       <section className="parchment old-frame mt-16 rounded-sm p-6 sm:p-8">
         <h2 className="text-2xl">Cây không thay được thông gió</h2>
-        <p className="mt-3 max-w-prose">Vài chậu cây giúp không gian dễ chịu hơn, nhưng lượng chất ô nhiễm chúng hấp thụ trong một căn phòng thật rất nhỏ so với việc mở cửa hay bật quạt thông gió. Mệnh An không bán cây hay vật phẩm phong thủy.</p>
+        <p className="mt-3 max-w-prose">Vài chậu cây giúp không gian dễ chịu hơn, nhưng lượng chất ô nhiễm chúng hấp thụ trong một căn phòng thật rất nhỏ so với việc mở cửa hay bật quạt thông gió. Kim Tuyền Thanh không bán cây hay vật phẩm phong thủy.</p>
       </section>
 
       <div className="mt-12 flex flex-wrap items-center gap-4">

@@ -57,7 +57,7 @@ export function FengShuiView({ r }: { r: FengShuiResult }) {
                 <li>Bố trí giường, bàn làm việc, bàn thờ theo hướng tốt của bạn (xem bảng bên dưới).</li>
                 <li>Dùng khu vực các hướng kém cho bếp, nhà vệ sinh, kho.</li>
               </ul>
-              <p className="mt-2 text-sm text-muted">Mệnh An không khuyên mua vật phẩm để “hóa giải”. Một ngôi nhà sáng, thoáng, an toàn quan trọng hơn mọi hướng.</p>
+              <p className="mt-2 text-sm text-muted">Kim Tuyền Thanh không khuyên mua vật phẩm để “hóa giải”. Một ngôi nhà sáng, thoáng, an toàn quan trọng hơn mọi hướng.</p>
             </div>
           )}
         </section>

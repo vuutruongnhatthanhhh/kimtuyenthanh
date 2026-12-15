@@ -91,7 +91,7 @@ export function CompatView({ result: c }: { result: Compatibility }) {
         </nav>
 
         <div className="min-w-0 space-y-16">
-          <Section id="tong-quan" title="Tổng quan" lead="Mệnh An không chấm điểm và không kết luận hợp hay không hợp. Dưới đây là những điểm thuận và những điểm nên lưu ý tìm được ở từng phép xem.">
+          <Section id="tong-quan" title="Tổng quan" lead="Kim Tuyền Thanh không chấm điểm và không kết luận hợp hay không hợp. Dưới đây là những điểm thuận và những điểm nên lưu ý tìm được ở từng phép xem.">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-sm border border-line/70 bg-umber/50 p-5">
                 <h3 className="font-display text-2xl text-moc">Điểm thuận</h3>
@@ -111,7 +111,7 @@ export function CompatView({ result: c }: { result: Compatibility }) {
 
           <Section id="tuoi" title="Xem tuổi" lead="Phép xem tuổi vợ chồng quen thuộc ở Việt Nam: so mệnh nạp âm, thiên can và địa chi của năm sinh âm lịch.">
             {by("tuoi").map((f) => <FindingItem key={f.title} f={f} />)}
-            {(a.solar.month <= 2 || b.solar.month <= 2) && <p className="max-w-[68ch] text-sm text-muted">Tuổi tính theo năm âm lịch, đổi vào Tết. Người sinh tháng 1, tháng 2 dương lịch có thể mang tuổi của năm trước; Mệnh An đã đổi lịch tự động.</p>}
+            {(a.solar.month <= 2 || b.solar.month <= 2) && <p className="max-w-[68ch] text-sm text-muted">Tuổi tính theo năm âm lịch, đổi vào Tết. Người sinh tháng 1, tháng 2 dương lịch có thể mang tuổi của năm trước; Kim Tuyền Thanh đã đổi lịch tự động.</p>}
           </Section>
 
           <Section id="cung-phi" title="Cung phi Bát trạch" lead="Mỗi người có một quẻ (cung phi) tính từ năm sinh âm lịch và giới tính. Ghép hai quẻ cho ra một trong tám sao.">

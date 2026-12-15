@@ -4,6 +4,8 @@ import { LogIn, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_GROUPS } from "@/config/navigation";
+import { BrandMark } from "@/components/decorative/brand-mark";
+import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/modules/account/actions";
 import { NavIcon } from "./nav-icon";
@@ -11,14 +13,9 @@ import { useUser } from "./use-user";
 
 export function Brand({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Mệnh An, về Trang chủ">
-      <svg viewBox="0 0 40 40" className="size-9 shrink-0 text-gold" fill="none" stroke="currentColor" aria-hidden="true">
-        <circle cx="20" cy="20" r="18.5" strokeWidth="1.2" />
-        <circle cx="20" cy="20" r="14" strokeWidth=".6" strokeDasharray="1.5 2.5" />
-        <path d="M20 9a11 11 0 0 1 0 22 5.500 5.500 0 0 1 0-11 5.500 5.500 0 0 0 0-11z" fill="currentColor" stroke="none" />
-        <circle cx="20" cy="20" r="11" strokeWidth=".8" />
-      </svg>
-      {!compact && <span className="font-display text-2xl tracking-wide text-ink">Mệnh An</span>}
+    <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name}, về Trang chủ`}>
+      <BrandMark className="size-12 shrink-0 text-gold" />
+      {!compact && <span className="font-brand text-[1.4rem] leading-none whitespace-nowrap text-ink">{SITE.name}</span>}
     </Link>
   );
 }

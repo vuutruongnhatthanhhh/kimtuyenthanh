@@ -128,7 +128,7 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
         </nav>
 
         <div className="min-w-0 space-y-16">
-          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Các con số được tính theo hệ Pythagoras, mỗi số đều mở ra xem được cách tính. Phần diễn giải do Mệnh An biên soạn theo cách hiểu phổ biến, mang tính tham khảo để bạn suy ngẫm về mình.</p>
+          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Các con số được tính theo hệ Pythagoras, mỗi số đều mở ra xem được cách tính. Phần diễn giải do Kim Tuyền Thanh biên soạn theo cách hiểu phổ biến, mang tính tham khảo để bạn suy ngẫm về mình.</p>
 
           <Section id="chu-dao" title={`Số ${chart.lifePath.value}: ${lpTitle}`} lead="Con số chủ đạo (số đường đời) tính từ ngày sinh, là con số quan trọng nhất.">
             <Item title="Bản chất">{lp.essence}</Item>
@@ -149,7 +149,7 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
               <Steps d={chart.lifePath} />
               {chart.lifePathAlt && (
                 <p className="mt-2 max-w-[68ch] text-sm text-muted">
-                  Lưu ý: nếu cộng dồn mọi chữ số thay vì rút gọn ngày, tháng, năm riêng thì ra số {chart.lifePathAlt.value} ({chart.lifePathAlt.steps}). Mệnh An dùng cách rút gọn riêng vì giữ được số chủ đạo ở từng phần; bạn có thể đọc thêm số {chart.lifePathAlt.value} để tham khảo.
+                  Lưu ý: nếu cộng dồn mọi chữ số thay vì rút gọn ngày, tháng, năm riêng thì ra số {chart.lifePathAlt.value} ({chart.lifePathAlt.steps}). Kim Tuyền Thanh dùng cách rút gọn riêng vì giữ được số chủ đạo ở từng phần; bạn có thể đọc thêm số {chart.lifePathAlt.value} để tham khảo.
                 </p>
               )}
             </div>
@@ -310,7 +310,7 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
               <dt className="text-muted">Tên tiếng Việt</dt><dd className="text-soft">Bỏ dấu, Đ tính là D. Mỗi từ trong tên được cộng và rút gọn riêng rồi mới cộng lại.</dd>
               <dt className="text-muted">Nguyên âm</dt><dd className="text-soft">A, E, I, O, U và Y (trong tên tiếng Việt, Y luôn đọc như nguyên âm).</dd>
               <dt className="text-muted">Số chủ đạo</dt><dd className="text-soft">11, 22, 33 được giữ nguyên khi rút gọn ở các con số chính; năm cá nhân, tháng cá nhân và thử thách luôn rút về một chữ số.</dd>
-              <dt className="text-muted">Con số chủ đạo</dt><dd className="text-soft">Rút gọn ngày, tháng, năm riêng rồi cộng. Có trường phái cộng dồn mọi chữ số; khi hai cách cho kết quả khác, Mệnh An ghi cả hai.</dd>
+              <dt className="text-muted">Con số chủ đạo</dt><dd className="text-soft">Rút gọn ngày, tháng, năm riêng rồi cộng. Có trường phái cộng dồn mọi chữ số; khi hai cách cho kết quả khác, Kim Tuyền Thanh ghi cả hai.</dd>
               <dt className="text-muted">Phiên bản</dt><dd className="text-soft">Bộ tính {NUMEROLOGY_ENGINE_VERSION}</dd>
             </dl>
             <p className="max-w-[68ch] text-sm text-muted">Thần số học là hệ thống biểu tượng, chưa được khoa học chứng minh có khả năng mô tả tính cách hay dự đoán tương lai. Hãy dùng như một gợi ý để tự suy ngẫm, đừng dựa vào nó để quyết định chuyện sức khỏe, pháp lý hay tài chính.</p>

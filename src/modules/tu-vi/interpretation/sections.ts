@@ -26,7 +26,7 @@ export const SECTION_DEFS: SectionDef[] = [
   {
     id: "tai-chinh", title: "Tài chính", lead: "Đọc từ cung Tài Bạch, đặt cạnh Quan Lộc và Mệnh.", palaces: ["tai-bach"], related: ["quan-loc", "menh"],
     reflections: ["Khoản chi nào gần đây khiến bạn vui lâu nhất?", "Bạn giữ tiền để thấy an toàn, tự do hay được công nhận?"],
-    note: "Mệnh An không dự đoán thu nhập và không khuyến nghị đầu tư.",
+    note: "Kim Tuyền Thanh không dự đoán thu nhập và không khuyến nghị đầu tư.",
   },
   {
     id: "tinh-cam", title: "Tình yêu và hôn nhân", lead: "Đọc từ cung Phu Thê, đặt cạnh Mệnh và Phúc Đức.", palaces: ["phu-the"], related: ["menh", "phuc-duc"],
@@ -51,7 +51,7 @@ export const SECTION_DEFS: SectionDef[] = [
   {
     id: "tat-ach", title: "Cung Tật Ách", lead: "Chỉ giải thích ở mức biểu tượng văn hóa.", palaces: ["tat-ach"],
     reflections: ["Nhịp sinh hoạt hiện tại có cho bạn đủ thời gian nghỉ không?"],
-    note: "Đây không phải thông tin y tế. Mệnh An không chẩn đoán, không dự đoán bệnh tật hay tuổi thọ. Nếu lo lắng về sức khỏe, hãy gặp bác sĩ.",
+    note: "Đây không phải thông tin y tế. Kim Tuyền Thanh không chẩn đoán, không dự đoán bệnh tật hay tuổi thọ. Nếu lo lắng về sức khỏe, hãy gặp bác sĩ.",
   },
   {
     id: "tong-ket", title: "Tổng kết", lead: "Gom lại những điều đáng suy ngẫm.", palaces: [],

@@ -69,7 +69,7 @@ export default function FengShuiPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Nhà sáng, thoáng, an toàn trước đã</h2>
-        <p className="mt-4 max-w-prose">Phong thủy là quan niệm truyền thống. Mệnh An trình bày để bạn tham khảo, không khuyên đập phá sửa chữa tốn kém, và không bán vật phẩm “hóa giải”. Ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
+        <p className="mt-4 max-w-prose">Phong thủy là quan niệm truyền thống. Kim Tuyền Thanh trình bày để bạn tham khảo, không khuyên đập phá sửa chữa tốn kém, và không bán vật phẩm “hóa giải”. Ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
       </section>
 
       <section className="mt-20">

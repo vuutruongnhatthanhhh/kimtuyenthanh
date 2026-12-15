@@ -20,7 +20,7 @@ export const COMPAT_ARTICLE_BODY: Record<CompatArticleSlug, ReactNode> = {
       ]} />
       <H>Đọc cho đúng tinh thần</H>
       <P>Các phép xem này ra đời trong xã hội mà hôn nhân do gia đình sắp đặt, và việc xem tuổi giúp hai nhà yên tâm. Ngày nay, khi hai người tự tìm hiểu nhau, kết quả xem tuổi hữu ích nhất khi dùng như một cái cớ để trò chuyện: hai người khác nhau ở đâu, cần nhường nhau điều gì.</P>
-      <P>Năm phép xem thường cho tín hiệu trái ngược nhau: tuổi xung mà mệnh sinh, cung phi tốt mà can xung. Điều đó cho thấy không có cặp nào “hoàn hảo” hay “hỏng” theo năm sinh. Mệnh An không chấm điểm để tránh tạo cảm giác như vậy.</P>
+      <P>Năm phép xem thường cho tín hiệu trái ngược nhau: tuổi xung mà mệnh sinh, cung phi tốt mà can xung. Điều đó cho thấy không có cặp nào “hoàn hảo” hay “hỏng” theo năm sinh. Kim Tuyền Thanh không chấm điểm để tránh tạo cảm giác như vậy.</P>
     </>
   ),
   "tam-hop-luc-hop-tu-hanh-xung": (
@@ -72,13 +72,13 @@ export const COMPAT_ARTICLE_BODY: Record<CompatArticleSlug, ReactNode> = {
   ),
   "so-hop-bat-tu": (
     <>
-      <P>So hai lá số Bát Tự (hợp hôn) chi tiết hơn xem tuổi vì dùng cả ngày, giờ sinh. Mệnh An xét ba điểm cơ bản.</P>
+      <P>So hai lá số Bát Tự (hợp hôn) chi tiết hơn xem tuổi vì dùng cả ngày, giờ sinh. Kim Tuyền Thanh xét ba điểm cơ bản.</P>
       <H>Nhật chủ</H>
       <P>Can ngày đại diện cho chính mỗi người. Hai Nhật chủ ngũ hợp (Giáp Kỷ, Ất Canh, Bính Tân, Đinh Nhâm, Mậu Quý) là dấu hiệu gắn bó được nhắc nhiều nhất. Quan hệ sinh khắc giữa hai hành Nhật chủ cho biết ai hay nâng đỡ, ai hay định hướng.</P>
       <H>Cung phối ngẫu</H>
       <P>Địa chi ngày được gọi là cung phối ngẫu, nói về đời sống gần gũi nhất. Hai địa chi ngày hợp nhau gợi ý dễ hòa hợp trong sinh hoạt thường ngày; xung nhau gợi ý cần thỏa thuận rõ về nếp sống chung.</P>
       <H>Ngũ hành bổ trợ</H>
-      <P>Mỗi lá số có hành thừa, hành thiếu. Khi hành nhiều trong lá số người này đúng là hành người kia đang cần, hai người thường cảm thấy dễ chịu, cân bằng khi ở cạnh nhau. Mệnh An dùng đánh giá vượng nhược đơn giản (đắc lệnh, đắc địa, đắc thế) nên phần này chỉ mang tính gợi ý.</P>
+      <P>Mỗi lá số có hành thừa, hành thiếu. Khi hành nhiều trong lá số người này đúng là hành người kia đang cần, hai người thường cảm thấy dễ chịu, cân bằng khi ở cạnh nhau. Kim Tuyền Thanh dùng đánh giá vượng nhược đơn giản (đắc lệnh, đắc địa, đắc thế) nên phần này chỉ mang tính gợi ý.</P>
     </>
   ),
   "kim-lau-tam-tai": (

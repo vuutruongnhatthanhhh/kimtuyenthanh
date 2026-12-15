@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Noto_Serif_Display } from "next/font/google";
+import { Be_Vietnam_Pro, Noto_Serif_Display, Prata } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Footer } from "@/components/layout/footer";
@@ -12,6 +12,8 @@ import { ReadingProvider } from "@/modules/tu-vi/components/reading-context";
 import "./globals.css";
 
 const display = Noto_Serif_Display({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-noto-serif-display", display: "swap" });
+// Chữ thương hiệu: serif cổ điển, nét rõ, đủ dấu tiếng Việt.
+const brand = Prata({ subsets: ["vietnamese", "latin"], weight: "400", variable: "--font-prata", display: "swap" });
 const sans = Be_Vietnam_Pro({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600"], variable: "--font-be-vietnam", display: "swap" });
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#1c120d" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
+    <html lang="vi" className={`${display.variable} ${sans.variable} ${brand.variable}`} data-scroll-behavior="smooth">
       <body>
         <ReadingProvider>
           <BaziProvider>

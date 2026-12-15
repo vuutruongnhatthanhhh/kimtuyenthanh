@@ -5,7 +5,7 @@ import { getSupabaseConfig } from "./config";
 
 /**
  * Client đặc quyền, CHỈ dùng để tạo liên kết xác nhận email và đặt lại mật khẩu
- * (auth.admin.generateLink), để Mệnh An tự gửi email qua SMTP. Không dùng cho
+ * (auth.admin.generateLink), để Kim Tuyền Thanh tự gửi email qua SMTP. Không dùng cho
  * truy vấn dữ liệu người dùng: các thao tác đó luôn đi qua client theo phiên (RLS).
  */
 export function getAdminAuth() {

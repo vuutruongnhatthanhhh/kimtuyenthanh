@@ -16,7 +16,7 @@ export function BaziForm() {
       showLeapRule={false}
       ziNextDayLabel="Tính sang ngày hôm sau (giờ Tý sớm)"
       ziSameDayLabel="Giữ trụ ngày cũ (giờ Tý đêm)"
-      unknownHourNote="Không có giờ sinh thì chỉ lập được ba trụ năm, tháng, ngày. Phần lớn nội dung vẫn đọc được vì Nhật chủ nằm ở trụ ngày; Mệnh An không đoán giờ thay bạn."
+      unknownHourNote="Không có giờ sinh thì chỉ lập được ba trụ năm, tháng, ngày. Phần lớn nội dung vẫn đọc được vì Nhật chủ nằm ở trụ ngày; Kim Tuyền Thanh không đoán giờ thay bạn."
       onValid={async (input) => {
         const result = await createBazi(input);
         if (!result.ok) return result;

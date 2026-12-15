@@ -1,6 +1,6 @@
 import type { TenGod } from "../domain/types";
 
-/** Ý nghĩa thập thần theo quan niệm Tử Bình phổ biến, Ban biên soạn Mệnh An diễn đạt lại. */
+/** Ý nghĩa thập thần theo quan niệm Tử Bình phổ biến, Ban biên soạn Kim Tuyền Thanh diễn đạt lại. */
 export interface TenGodText {
   relation: string;
   keywords: string;

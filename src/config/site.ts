@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE = {
-  name: "Mệnh An",
+  name: "Kim Tuyền Thanh",
   slogan: "Thấu hiểu bản thân – Sống đời an nhiên.",
   description: "Nền tảng tra cứu và lập lá số Tử Vi Đẩu Số trực tuyến, có cơ sở luận giải minh bạch.",
   url: (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, ""),

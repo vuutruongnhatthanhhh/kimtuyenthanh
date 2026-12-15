@@ -28,7 +28,7 @@ export default async function ArticlePage({ params }: Props) {
       <h1 className="text-4xl sm:text-5xl">{a.title}</h1>
       <p className="mt-3 font-display text-xl text-gold-soft italic">{a.summary}</p>
       {NUMEROLOGY_ARTICLE_BODY[a.slug]}
-      <p className="mt-10 text-sm text-muted">Bài do Mệnh An biên soạn theo kiến thức phổ biến.</p>
+      <p className="mt-10 text-sm text-muted">Bài do Kim Tuyền Thanh biên soạn theo kiến thức phổ biến.</p>
       <CloudDivider className="mt-10" />
       <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
         <Link href={`/than-so-hoc/kien-thuc/${next.slug}`} className="text-lg hover:text-gold-soft"><span className="block text-sm text-muted">Bài tiếp theo</span>{next.title}</Link>

@@ -36,7 +36,7 @@ export default function TinhDuyenPage() {
       </ul>
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Một tấm gương, không phải bản án</h2>
-        <p className="mt-4 max-w-prose">Các phép xem thường cho tín hiệu trái ngược nhau, vì chúng đến từ những truyền thống khác nhau. Hãy dùng kết quả như cái cớ để hai người hiểu nhau hơn. Mệnh An không lưu ngày sinh và không đưa vào đường dẫn.</p>
+        <p className="mt-4 max-w-prose">Các phép xem thường cho tín hiệu trái ngược nhau, vì chúng đến từ những truyền thống khác nhau. Hãy dùng kết quả như cái cớ để hai người hiểu nhau hơn. Kim Tuyền Thanh không lưu ngày sinh và không đưa vào đường dẫn.</p>
       </section>
       <section className="mt-20">
         <CloudDivider />

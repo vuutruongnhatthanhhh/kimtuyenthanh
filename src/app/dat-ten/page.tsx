@@ -11,7 +11,7 @@ export const metadata = pageMeta("Đặt tên", "Gợi ý tên cho bé theo ý n
 
 const TEXT: Record<Element, string> = { kim: "text-kim", moc: "text-moc", thuy: "text-thuy", hoa: "text-hoa", tho: "text-tho" };
 const FEATURES = [
-  { name: "Gợi ý tên cho bé", text: "Chọn điều gia đình mong cho con, thêm ngày sinh dự kiến: Mệnh An ghép chữ đệm và tên, ưu tiên ý nghĩa, hành hợp mệnh và âm điệu." },
+  { name: "Gợi ý tên cho bé", text: "Chọn điều gia đình mong cho con, thêm ngày sinh dự kiến: Kim Tuyền Thanh ghép chữ đệm và tên, ưu tiên ý nghĩa, hành hợp mệnh và âm điệu." },
   { name: "Phân tích họ tên", text: "Nghĩa Hán Việt từng chữ, thanh bằng trắc, so hành với mệnh và các con số Thần số học của tên." },
   { name: "Từ điển tên", text: `${NAME_WORDS.length} chữ thường dùng, có chữ Hán, ý nghĩa, hành theo bộ thủ; lọc theo giới tính, hành, ý nghĩa.` },
   { name: "Phong tục và pháp luật", text: "Tục kiêng húy, tên ở nhà, quy định của Bộ luật Dân sự về họ tên." },
@@ -71,7 +71,7 @@ export default function NamingPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Tên đẹp nhất là tên được gọi bằng yêu thương</h2>
-        <p className="mt-4 max-w-prose">Ngũ hành và con số chỉ là quan niệm để tham khảo. Mệnh An không bán dịch vụ “đặt tên cải vận”, và không có cái tên nào “khắc” cha mẹ. Họ tên và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
+        <p className="mt-4 max-w-prose">Ngũ hành và con số chỉ là quan niệm để tham khảo. Kim Tuyền Thanh không bán dịch vụ “đặt tên cải vận”, và không có cái tên nào “khắc” cha mẹ. Họ tên và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
       </section>
 
       <section className="mt-20">

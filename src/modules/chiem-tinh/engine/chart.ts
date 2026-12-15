@@ -130,7 +130,7 @@ export function computeNatal(input: AstroInput): NatalChart {
   else if (!place) warnings.push("Không rõ nơi sinh nên chưa tính được cung mọc và các nhà; giờ sinh được hiểu theo giờ Việt Nam.");
   const offset = localOffsetMinutes({ year: input.year, month: input.month, day: input.day, hour: h, minute: min }, tz);
   if (tz === "Asia/Ho_Chi_Minh" && offset !== 420 && timeKnown) {
-    warnings.push(`Theo dữ liệu múi giờ lịch sử, đồng hồ ở Việt Nam (theo miền Nam) khi đó chạy theo UTC+${offset / 60}, Mệnh An đã quy đổi theo mốc này. Nếu sinh ở miền Bắc trước năm 1975, giờ đồng hồ có thể là UTC+7 và cung mọc sẽ lệch khoảng 15°.`);
+    warnings.push(`Theo dữ liệu múi giờ lịch sử, đồng hồ ở Việt Nam (theo miền Nam) khi đó chạy theo UTC+${offset / 60}, Kim Tuyền Thanh đã quy đổi theo mốc này. Nếu sinh ở miền Bắc trước năm 1975, giờ đồng hồ có thể là UTC+7 và cung mọc sẽ lệch khoảng 15°.`);
   }
 
   const iso = new Date(Math.round((jd - 2440587.5) * 1440) * 60000).toISOString().slice(0, 16).replace("T", " ");

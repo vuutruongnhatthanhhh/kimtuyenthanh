@@ -29,7 +29,7 @@ export default function ProvincePage() {
           ))}
         </dl>
       </section>
-      <p className="mt-10 text-sm text-muted">Mã 80 dùng cho xe của một số cơ quan trung ương. Danh sách do Mệnh An tổng hợp để tra cứu nhanh; thông tin chính thức thuộc về cơ quan đăng ký xe. Đọc thêm: <Link href="/bien-so-xe/kien-thuc/cau-tao-bien-so" className="text-gold-soft underline-offset-4 hover:underline">Cấu tạo biển số xe</Link>.</p>
+      <p className="mt-10 text-sm text-muted">Mã 80 dùng cho xe của một số cơ quan trung ương. Danh sách do Kim Tuyền Thanh tổng hợp để tra cứu nhanh; thông tin chính thức thuộc về cơ quan đăng ký xe. Đọc thêm: <Link href="/bien-so-xe/kien-thuc/cau-tao-bien-so" className="text-gold-soft underline-offset-4 hover:underline">Cấu tạo biển số xe</Link>.</p>
     </Page>
   );
 }

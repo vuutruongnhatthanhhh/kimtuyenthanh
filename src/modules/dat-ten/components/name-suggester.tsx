@@ -93,7 +93,7 @@ export function NameSuggester() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Gợi ý tên</Button>
-          <p className="text-sm text-muted">Gợi ý được lọc từ từ điển của Mệnh An ngay trên máy bạn, không gửi đi đâu.</p>
+          <p className="text-sm text-muted">Gợi ý được lọc từ từ điển của Kim Tuyền Thanh ngay trên máy bạn, không gửi đi đâu.</p>
         </div>
       </form>
 

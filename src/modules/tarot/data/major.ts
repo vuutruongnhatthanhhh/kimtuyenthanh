@@ -1,5 +1,5 @@
 /**
- * 22 lá Ẩn chính (Major Arcana). Ban biên soạn Mệnh An diễn đạt lại ý nghĩa phổ biến trong truyền thống tarot hiện đại;
+ * 22 lá Ẩn chính (Major Arcana). Ban biên soạn Kim Tuyền Thanh diễn đạt lại ý nghĩa phổ biến trong truyền thống tarot hiện đại;
  * dùng như gợi ý để tự đặt câu hỏi, không phải lời tiên đoán.
  */
 export interface MajorText {

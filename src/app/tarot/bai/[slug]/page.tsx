@@ -49,7 +49,7 @@ export default async function CardPage({ params }: Props) {
         {c.advice && <><dt className="text-ink">Lời khuyên</dt><dd className="text-soft">{c.advice}</dd></>}
       </dl>
       {suit && <p className="mt-6 max-w-[68ch] text-soft">{suit.about}</p>}
-      <p className="mt-10 text-sm text-muted">Ý nghĩa do Mệnh An biên soạn theo cách hiểu phổ biến của tarot hiện đại. Hình lá bài do Mệnh An tự thiết kế.</p>
+      <p className="mt-10 text-sm text-muted">Ý nghĩa do Kim Tuyền Thanh biên soạn theo cách hiểu phổ biến của tarot hiện đại. Hình lá bài do Kim Tuyền Thanh tự thiết kế.</p>
       <CloudDivider className="mt-10" />
       <nav aria-label="Lá trước và lá sau" className="mt-8 flex flex-wrap items-center justify-between gap-5">
         <Link href={`/tarot/bai/${prev.slug}`} className="hover:text-gold-soft"><span className="block text-sm text-muted">Lá trước</span>{prev.name}</Link>

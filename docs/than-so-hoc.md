@@ -28,4 +28,4 @@ Mỗi con số trả về `steps` để người dùng tự kiểm lại phép t
 
 ## Nội dung
 
-`knowledge/life-path.ts` (12 con số chủ đạo, đặc điểm cho các số từ tên), `knowledge/cycles.ts` (năm cá nhân, đỉnh cao, thử thách, bài học, ô và trục), `knowledge/articles*.ts(x)` (7 bài kiến thức). Do Mệnh An biên soạn theo cách hiểu phổ biến, mang tính tham khảo.
+`knowledge/life-path.ts` (12 con số chủ đạo, đặc điểm cho các số từ tên), `knowledge/cycles.ts` (năm cá nhân, đỉnh cao, thử thách, bài học, ô và trục), `knowledge/articles*.ts(x)` (7 bài kiến thức). Do Kim Tuyền Thanh biên soạn theo cách hiểu phổ biến, mang tính tham khảo.

@@ -1,5 +1,5 @@
 /**
- * 56 lá Ẩn phụ (Minor Arcana): bốn bộ, mỗi bộ 14 lá. Ban biên soạn Mệnh An diễn đạt lại ý nghĩa phổ biến.
+ * 56 lá Ẩn phụ (Minor Arcana): bốn bộ, mỗi bộ 14 lá. Ban biên soạn Kim Tuyền Thanh diễn đạt lại ý nghĩa phổ biến.
  * Mỗi lá: [từ khóa xuôi, từ khóa ngược, ý nghĩa xuôi, ý nghĩa ngược].
  */
 export type SuitId = "gay" | "coc" | "kiem" | "tien";

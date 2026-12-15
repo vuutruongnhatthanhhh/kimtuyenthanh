@@ -1,5 +1,5 @@
 /**
- * Mười Nhật chủ (can ngày). Ban biên soạn Mệnh An diễn đạt lại hình tượng truyền thống phổ biến
+ * Mười Nhật chủ (can ngày). Ban biên soạn Kim Tuyền Thanh diễn đạt lại hình tượng truyền thống phổ biến
  * trong sách Tử Bình; chưa trích dẫn ấn bản cụ thể.
  */
 export interface DayMasterText {

@@ -12,7 +12,7 @@ Trường phái: Tử Vi Việt Nam, Nam phái (lệ Dương Nam – Âm Nữ). 
 
 ## Chọn cách an khi có dị bản
 
-| Điểm | Mệnh An chọn | Ghi chú |
+| Điểm | Kim Tuyền Thanh chọn | Ghi chú |
 | --- | --- | --- |
 | Sinh 23:00–23:59 | Tính sang ngày mới | Người dùng đổi được |
 | Tháng nhuận | Theo chính số tháng | Đổi được: từ ngày 16 tính sang tháng sau |

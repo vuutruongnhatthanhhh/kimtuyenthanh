@@ -13,8 +13,8 @@ export const TAROT_ARTICLE_BODY: Record<TarotArticleSlug, ReactNode> = {
       <P>Nhiều người dùng tarot không phải để biết trước tương lai, mà như một tấm gương: lá bài gợi ra hình ảnh, câu chuyện, và chính bạn là người kết nối chúng với hoàn cảnh của mình. Khi đó tarot giống một bộ câu hỏi gợi mở hơn là lời phán.</P>
       <H>Giới hạn</H>
       <P>Việc rút bài là ngẫu nhiên. Không có bằng chứng khoa học cho thấy lá bài dự đoán được sự kiện. Hãy dùng tarot để tự suy ngẫm, và đừng để nó quyết định thay bạn những chuyện quan trọng về sức khỏe, pháp lý, tiền bạc hay các mối quan hệ.</P>
-      <H>Ở Mệnh An</H>
-      <P>Bộ bài được xáo bằng nguồn ngẫu nhiên mã hóa của trình duyệt, ngay trên máy bạn. Câu hỏi và kết quả không được gửi đi hay lưu lại. Hình lá bài do Mệnh An tự thiết kế.</P>
+      <H>Ở Kim Tuyền Thanh</H>
+      <P>Bộ bài được xáo bằng nguồn ngẫu nhiên mã hóa của trình duyệt, ngay trên máy bạn. Câu hỏi và kết quả không được gửi đi hay lưu lại. Hình lá bài do Kim Tuyền Thanh tự thiết kế.</P>
     </>
   ),
   "cau-truc-bo-bai": (
@@ -54,7 +54,7 @@ export const TAROT_ARTICLE_BODY: Record<TarotArticleSlug, ReactNode> = {
   ),
   "la-nguoc": (
     <>
-      <P>Khi rút, một lá có thể nằm ngược đầu. Có người đọc lá ngược, có người không; Mệnh An cho bạn tự chọn.</P>
+      <P>Khi rút, một lá có thể nằm ngược đầu. Có người đọc lá ngược, có người không; Kim Tuyền Thanh cho bạn tự chọn.</P>
       <H>Ngược không có nghĩa là xấu</H>
       <P>Lá ngược thường được hiểu là năng lượng của lá đang bị chặn, chưa phát huy, hướng vào trong hoặc biểu hiện thái quá. Ví dụ Ngôi Sao ngược không phải là “mất hết hy vọng” mà là hy vọng đang cần được nuôi lại. Một số lá vốn nặng nề như Tòa Tháp, khi ngược lại có nghĩa là thay đổi đang diễn ra nhẹ nhàng hơn.</P>
       <H>Khi nào nên bỏ lá ngược</H>

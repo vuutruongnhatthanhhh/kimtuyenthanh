@@ -77,7 +77,7 @@ export default function SimPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Một con số không đổi được vận</h2>
-        <p className="mt-4 max-w-prose">Ý nghĩa con số là văn hóa dân gian, thú vị để tìm hiểu nhưng không có cơ sở khoa học. Mệnh An không chấm điểm, không bán sim, không khuyên đổi số. Số điện thoại và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
+        <p className="mt-4 max-w-prose">Ý nghĩa con số là văn hóa dân gian, thú vị để tìm hiểu nhưng không có cơ sở khoa học. Kim Tuyền Thanh không chấm điểm, không bán sim, không khuyên đổi số. Số điện thoại và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
       </section>
 
       <section className="mt-20">

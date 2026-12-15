@@ -19,8 +19,8 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       <H>Vì sao lịch Việt khác lịch Trung Quốc</H>
       <P>Cách tính giống nhau, nhưng “ngày” được xác định theo giờ địa phương. Việt Nam dùng múi giờ UTC+7, Trung Quốc dùng UTC+8. Nếu trăng mới rơi vào khoảng 23 giờ đến nửa đêm giờ Hà Nội, ở Bắc Kinh đã là ngày hôm sau, nên mồng một hai nước có thể lệch nhau một ngày.</P>
       <P>Năm 1967 miền Bắc chính thức chuyển sang tính lịch theo UTC+7. Ngay Tết Mậu Thân 1968, miền Bắc đón Tết ngày 29/01 trong khi miền Nam, còn theo lịch cũ, đón Tết ngày 30/01. Năm 1985 còn lệch hẳn một tháng: Việt Nam ăn Tết Ất Sửu ngày 21/01/1985, Trung Quốc ngày 20/02/1985, vì tháng nhuận rơi khác nhau.</P>
-      <H>Lịch trên Mệnh An</H>
-      <P>Mệnh An tính trăng mới và vị trí Mặt Trời bằng công thức thiên văn (Jean Meeus, “Astronomical Algorithms”), theo giờ Việt Nam, cho các năm 1900 đến 2100. Kết quả được đối chiếu từng ngày với một thư viện lịch độc lập, và với các ngày Tết đã biết.</P>
+      <H>Lịch trên Kim Tuyền Thanh</H>
+      <P>Kim Tuyền Thanh tính trăng mới và vị trí Mặt Trời bằng công thức thiên văn (Jean Meeus, “Astronomical Algorithms”), theo giờ Việt Nam, cho các năm 1900 đến 2100. Kết quả được đối chiếu từng ngày với một thư viện lịch độc lập, và với các ngày Tết đã biết.</P>
     </>
   ),
   "can-chi": (
@@ -48,7 +48,7 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       <Table head={["Tiết khí", "Kinh độ", "Mùa", "Ý nghĩa"]} rows={TERMS.map((t) => [`${t.name} (${t.han})`, `${t.longitude}°`, t.season, t.meaning])} />
       <H>Tiết khí trong đời sống</H>
       <P>Ca dao còn giữ nhiều kinh nghiệm theo tiết: “Thanh minh trong tiết tháng Ba” là mùa tảo mộ; mưa ngâu đến quanh tiết Xử thử. Trong Bát Tự, tháng sinh tính theo tiết chứ không theo mồng một, nên người sinh ngày 3/2 có thể vẫn thuộc tháng Sửu của năm trước.</P>
-      <P>Trên Mệnh An, giờ bắt đầu của mỗi tiết được tính theo giờ Việt Nam, sai số khoảng một hai phút. Tiết bắt đầu lúc nào trong ngày thì cả ngày đó được tính vào tiết mới.</P>
+      <P>Trên Kim Tuyền Thanh, giờ bắt đầu của mỗi tiết được tính theo giờ Việt Nam, sai số khoảng một hai phút. Tiết bắt đầu lúc nào trong ngày thì cả ngày đó được tính vào tiết mới.</P>
     </>
   ),
   "hoang-dao-hac-dao": (
@@ -57,7 +57,7 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       <Table head={["Thứ tự", "Thần", "Loại"]} rows={THAN.map((t, i) => [String(i + 1), `${t.name} (${t.han})`, t.hoangDao ? "Hoàng đạo" : "Hắc đạo"])} />
       <H>Tính ngày hoàng đạo</H>
       <P>Vị trí của Thanh Long phụ thuộc chi của tháng. Người xưa có câu: “Dần Thân gia Tý, Mão Dậu gia Dần, Thìn Tuất gia Thìn, Tỵ Hợi gia Ngọ, Tý Ngọ gia Thân, Sửu Mùi gia Tuất”. Nghĩa là tháng Dần (tháng Giêng) và tháng Thân (tháng Bảy), Thanh Long đóng ở ngày Tý; các thần sau xếp tiếp theo ngày Sửu, Dần… Như vậy ngày hoàng đạo của tháng Giêng là Tý, Sửu, Thìn, Tỵ, Mùi, Tuất.</P>
-      <P>Mệnh An tính theo tháng âm lịch, như lịch vạn niên phổ biến ở Việt Nam. Một số sách Trung Hoa tính theo tháng tiết khí, nên ngày đầu hoặc cuối tháng có thể khác.</P>
+      <P>Kim Tuyền Thanh tính theo tháng âm lịch, như lịch vạn niên phổ biến ở Việt Nam. Một số sách Trung Hoa tính theo tháng tiết khí, nên ngày đầu hoặc cuối tháng có thể khác.</P>
       <H>Giờ hoàng đạo</H>
       <P>Cũng câu thơ ấy áp dụng cho giờ, chỉ thay chi tháng bằng chi ngày. Ngày Tý hoặc Ngọ, Thanh Long đóng ở giờ Thân, nên giờ hoàng đạo là Tý, Sửu, Mão, Ngọ, Thân, Dậu. Ngày nào cũng có sáu giờ hoàng đạo.</P>
       <H>Nên hiểu thế nào</H>
@@ -71,7 +71,7 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       <H>Tháng của trực là tháng tiết khí</H>
       <P>Khác với ngày hoàng đạo, trực tính theo tháng tiết khí: tháng Dần bắt đầu từ Lập xuân, tháng Mão từ Kinh trập… Vì thế trực không đổi vào mồng một âm lịch mà đổi vào ngày giao tiết.</P>
       <H>Trực trong việc chọn ngày</H>
-      <P>Trong công cụ chọn ngày của Mệnh An, mỗi việc gắn với vài trực hợp: cưới hỏi chọn Định, Thành, Khai; khai trương chọn Mãn, Định, Thành, Khai… Đó là gợi ý phổ biến trong lịch vạn sự, không phải quy tắc bắt buộc.</P>
+      <P>Trong công cụ chọn ngày của Kim Tuyền Thanh, mỗi việc gắn với vài trực hợp: cưới hỏi chọn Định, Thành, Khai; khai trương chọn Mãn, Định, Thành, Khai… Đó là gợi ý phổ biến trong lịch vạn sự, không phải quy tắc bắt buộc.</P>
     </>
   ),
   "nhi-thap-bat-tu": (
@@ -85,7 +85,7 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       ))}
       <H>Tên gọi</H>
       <P>Mỗi sao có tên ba chữ, như Giác Mộc Giao: Giác là tên chòm, Mộc là một trong “thất diệu” (Nhật, Nguyệt, Hỏa, Thủy, Mộc, Kim, Thổ, cũng là tên bảy ngày trong tuần ở phương Đông), Giao là con vật tượng trưng. Theo lịch cũ có 14 sao tốt và 14 sao xấu.</P>
-      <P>Mốc tính trên Mệnh An: ngày 01/01/2000 là sao Vị. Vòng sao chạy đều, không phụ thuộc tháng hay năm.</P>
+      <P>Mốc tính trên Kim Tuyền Thanh: ngày 01/01/2000 là sao Vị. Vòng sao chạy đều, không phụ thuộc tháng hay năm.</P>
     </>
   ),
   "ngay-kieng-dan-gian": (
@@ -98,12 +98,12 @@ export const CALENDAR_ARTICLE_BODY: Record<CalendarArticleSlug, ReactNode> = {
       ]} />
       <H>Nên hiểu thế nào</H>
       <P>Cộng lại, các ngày kiêng chiếm khoảng một phần ba số ngày trong tháng. Nếu tránh hết, cùng với ngày hắc đạo và các trực xấu, gần như không còn ngày nào. Vì thế các nhà soạn lịch xưa cũng chỉ dùng chúng cho việc thật lớn như cưới hỏi, làm nhà, và xem xét cùng nhiều yếu tố khác.</P>
-      <P>Mệnh An đánh dấu các ngày này trong lịch và bỏ chúng khỏi gợi ý chọn ngày, để gia đình nào coi trọng thì yên tâm. Ngoài ra, một ngày bất kỳ vẫn là ngày bình thường để học tập, làm việc, gặp gỡ.</P>
+      <P>Kim Tuyền Thanh đánh dấu các ngày này trong lịch và bỏ chúng khỏi gợi ý chọn ngày, để gia đình nào coi trọng thì yên tâm. Ngoài ra, một ngày bất kỳ vẫn là ngày bình thường để học tập, làm việc, gặp gỡ.</P>
     </>
   ),
   "le-tet-co-truyen": (
     <>
-      <P>Phần lớn lễ tết cổ truyền của người Việt tính theo âm lịch, nên mỗi năm rơi vào một ngày dương lịch khác. Trang Ngày lễ của Mệnh An đổi sẵn từng ngày cho năm bạn chọn.</P>
+      <P>Phần lớn lễ tết cổ truyền của người Việt tính theo âm lịch, nên mỗi năm rơi vào một ngày dương lịch khác. Trang Ngày lễ của Kim Tuyền Thanh đổi sẵn từng ngày cho năm bạn chọn.</P>
       <Table head={["Ngày âm", "Lễ tết"]} rows={LUNAR_HOLIDAYS.map((h) => [`${h.day}/${h.month}`, h.note ? `${h.name}. ${h.note}` : h.name])} />
       <H>Tết Nguyên Đán</H>
       <P>Tết bắt đầu từ đêm Giao thừa, ngày cuối tháng Chạp. Tháng Chạp thiếu thì Giao thừa là ngày 29, như đêm 28/01/2025 trước Tết Ất Tỵ. Theo Bộ luật Lao động 2019, người lao động được nghỉ Tết 5 ngày; lịch nghỉ cụ thể do Chính phủ công bố mỗi năm.</P>

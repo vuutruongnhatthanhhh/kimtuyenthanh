@@ -1,5 +1,5 @@
 /**
- * Xáo và rút bài. Tarot vốn là phép rút ngẫu nhiên nên đây là phần duy nhất của Mệnh An dùng số ngẫu nhiên;
+ * Xáo và rút bài. Tarot vốn là phép rút ngẫu nhiên nên đây là phần duy nhất của Kim Tuyền Thanh dùng số ngẫu nhiên;
  * nguồn ngẫu nhiên là crypto.getRandomValues (không dùng Math.random), có thể thay bằng hàm khác khi kiểm thử.
  */
 export type RandomInt = (n: number) => number;

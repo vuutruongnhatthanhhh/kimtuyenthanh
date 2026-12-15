@@ -49,4 +49,4 @@ Test nằm ở `src/modules/bien-so-xe/tests/plate.test.ts` và kiểm tra:
 - Không chấm điểm, không gọi biển nào là "xấu".
 - Không bán biển hay dịch vụ "bấm biển".
 - Bài "Bình an trên đường" mô tả tục cúng xe mới như một nét văn hóa, kèm các việc thực sự giữ an toàn.
-- Bảng mã tỉnh và quy định về biển định danh, đấu giá do Mệnh An tổng hợp. Cần cập nhật khi quy định thay đổi.
+- Bảng mã tỉnh và quy định về biển định danh, đấu giá do Kim Tuyền Thanh tổng hợp. Cần cập nhật khi quy định thay đổi.

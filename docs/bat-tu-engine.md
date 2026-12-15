@@ -15,7 +15,7 @@ Mã nguồn: `src/modules/bat-tu`. Engine là hàm thuần `computeBazi(input)`,
 
 ## Quy ước
 
-| Điểm | Mệnh An chọn | Ghi chú |
+| Điểm | Kim Tuyền Thanh chọn | Ghi chú |
 | --- | --- | --- |
 | Sinh 23:00–23:59 | Trụ ngày sang hôm sau | Có thể chọn giữ ngày cũ (giờ Tý đêm); can giờ luôn theo ngày mới |
 | Tàng can Tỵ | Bính, Canh, Mậu | Có sách xếp Mậu trước Canh |

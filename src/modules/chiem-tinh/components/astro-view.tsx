@@ -97,7 +97,7 @@ export function AstroView({ chart }: { chart: NatalChart }) {
         </nav>
 
         <div className="min-w-0 space-y-16">
-          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các hành tinh được tính theo thiên văn, có thể kiểm lại trong bảng bên dưới. Phần diễn giải do Mệnh An biên soạn theo cách hiểu phổ biến của chiêm tinh phương Tây, mang tính tham khảo để bạn suy ngẫm về mình.</p>
+          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các hành tinh được tính theo thiên văn, có thể kiểm lại trong bảng bên dưới. Phần diễn giải do Kim Tuyền Thanh biên soạn theo cách hiểu phổ biến của chiêm tinh phương Tây, mang tính tham khảo để bạn suy ngẫm về mình.</p>
 
           <Section id="bo-ba" title="Bộ ba chính" lead="Mặt Trời, Mặt Trăng và cung mọc là ba điểm người ta đọc đầu tiên: con người cốt lõi, thế giới cảm xúc và phong thái bên ngoài.">
             <Item title={`Mặt Trời ở ${SIGNS[sun.sign].name}`} tone="support">
@@ -169,7 +169,7 @@ export function AstroView({ chart }: { chart: NatalChart }) {
             })}
           </Section>
 
-          <Section id="cac-nha" title="Mười hai nhà" lead="Các nhà chia bầu trời lúc bạn sinh thành mười hai lĩnh vực đời sống. Mệnh An dùng hệ nhà trọn cung (Whole Sign): cung mọc là nhà 1, các cung tiếp theo là nhà 2, 3…">
+          <Section id="cac-nha" title="Mười hai nhà" lead="Các nhà chia bầu trời lúc bạn sinh thành mười hai lĩnh vực đời sống. Kim Tuyền Thanh dùng hệ nhà trọn cung (Whole Sign): cung mọc là nhà 1, các cung tiếp theo là nhà 2, 3…">
             {!chart.angles && <p className="max-w-[68ch] text-soft">Cần giờ sinh và nơi sinh để xác định các nhà.</p>}
             {chart.angles && (
               <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2">

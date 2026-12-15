@@ -18,7 +18,7 @@ export default function TuViPage() {
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Tử Vi Đẩu Số</h1>
-      <p className="mt-5 max-w-prose text-lg text-soft">Một lá số là tấm bản đồ mười hai cung, vẽ từ giờ khắc bạn chào đời. Mệnh An tính lá số theo quy tắc truyền thống và giải thích từng bước.</p>
+      <p className="mt-5 max-w-prose text-lg text-soft">Một lá số là tấm bản đồ mười hai cung, vẽ từ giờ khắc bạn chào đời. Kim Tuyền Thanh tính lá số theo quy tắc truyền thống và giải thích từng bước.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild size="lg"><Link href="/tu-vi/lap-la-so">Khởi lập lá số</Link></Button>
         <Button asChild size="lg" variant="outline"><Link href="/tu-vi/kien-thuc">Đọc kiến thức</Link></Button>

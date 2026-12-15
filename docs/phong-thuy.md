@@ -29,7 +29,7 @@ Test (`tests/phong-thuy.test.ts`): số độ và 24 sơn, cảnh báo ranh gi�
 
 Viết theo giọng tham khảo. Tên các sao và cung Hoang Ốc được giữ nguyên, nhưng phần giải thích không đoán bệnh tật, tai nạn, tuổi thọ hay con cái. Không khuyên mua vật phẩm “hóa giải”. Năm làm nhà ghi rõ là tục lệ.
 
-Một số điểm có nhiều cách hiểu giữa các trường phái (cách xác định hướng bếp, hướng của căn hộ chung cư, giờ Tý thuộc ngày nào, cách đếm Hoang Ốc); bài viết ghi rõ cách Mệnh An chọn. Nên nhờ người am hiểu phong thủy đối chiếu trước khi coi là chuẩn.
+Một số điểm có nhiều cách hiểu giữa các trường phái (cách xác định hướng bếp, hướng của căn hộ chung cư, giờ Tý thuộc ngày nào, cách đếm Hoang Ốc); bài viết ghi rõ cách Kim Tuyền Thanh chọn. Nên nhờ người am hiểu phong thủy đối chiếu trước khi coi là chuẩn.
 
 ## Riêng tư
 

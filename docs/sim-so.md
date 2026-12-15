@@ -55,4 +55,4 @@ Viết theo giọng tham khảo:
 - Không bán sim, không khuyên đổi số.
 - Cảnh báo các lời hứa "sim cải vận".
 
-Danh sách đầu số do Mệnh An tổng hợp. Cần cập nhật khi nhà mạng có đầu số mới.
+Danh sách đầu số do Kim Tuyền Thanh tổng hợp. Cần cập nhật khi nhà mạng có đầu số mới.

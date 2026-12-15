@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
+import { SITE } from "@/config/site";
 
 /** Cấu hình SMTP từ biến môi trường, hoặc null khi chưa có. Không bao giờ đưa ra trình duyệt. */
 function smtpConfig() {
@@ -15,7 +16,7 @@ export const isMailConfigured = () => smtpConfig() !== null;
 
 let transporter: Transporter | null = null;
 
-/** Mọi email của Mệnh An đều gửi qua đây (không dùng email mặc định của Supabase). */
+/** Mọi email của Kim Tuyền Thanh đều gửi qua đây (không dùng email mặc định của Supabase). */
 export async function sendMail({ to, subject, html, text }: { to: string; subject: string; html: string; text: string }) {
   const c = smtpConfig();
   if (!c) throw new Error("SMTP chưa được cấu hình.");
@@ -26,5 +27,5 @@ export async function sendMail({ to, subject, html, text }: { to: string; subjec
     secure: c.port === 465,
     auth: { user: c.user, pass: c.pass },
   });
-  await transporter.sendMail({ from: `"Mệnh An" <${c.user}>`, to, subject, html, text });
+  await transporter.sendMail({ from: { name: SITE.name, address: c.user }, to, subject, html, text });
 }

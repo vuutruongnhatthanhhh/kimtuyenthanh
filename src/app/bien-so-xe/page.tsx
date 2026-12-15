@@ -63,7 +63,7 @@ export default function PlatePage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Biển đẹp, lái cẩn thận</h2>
-        <p className="mt-4 max-w-prose">Ý nghĩa biển số là văn hóa dân gian, không có cơ sở khoa học. Mệnh An không chấm điểm, không bán biển hay dịch vụ “bấm biển”. Biển số và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
+        <p className="mt-4 max-w-prose">Ý nghĩa biển số là văn hóa dân gian, không có cơ sở khoa học. Kim Tuyền Thanh không chấm điểm, không bán biển hay dịch vụ “bấm biển”. Biển số và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
       </section>
 
       <section className="mt-20">

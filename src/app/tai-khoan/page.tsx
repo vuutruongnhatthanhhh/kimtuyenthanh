@@ -4,7 +4,7 @@ import { pageMeta } from "@/config/site";
 import { requireSession } from "@/lib/supabase/server";
 import { AccountSettings } from "@/modules/account/components/account-settings";
 
-export const metadata = pageMeta("Cài đặt tài khoản", "Quản lý tài khoản Mệnh An.", "/tai-khoan", false);
+export const metadata = pageMeta("Cài đặt tài khoản", "Quản lý tài khoản Kim Tuyền Thanh.", "/tai-khoan", false);
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {

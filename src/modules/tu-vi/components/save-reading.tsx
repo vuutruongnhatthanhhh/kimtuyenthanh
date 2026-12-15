@@ -47,7 +47,7 @@ export function SaveReading({ reading }: { reading: Reading }) {
               <TextField label="Tên hồ sơ" value={label} maxLength={60} placeholder="Ví dụ: Bản thân, Mẹ" onChange={(e) => setLabel(e.target.value)} error={error} />
               <label className="flex gap-3 text-sm text-soft">
                 <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-gold" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                <span>Tôi đồng ý để Mệnh An lưu ngày giờ sinh và lá số này. Nếu là thông tin của người khác, tôi đã được họ cho phép. Tôi có thể xóa bất cứ lúc nào. <Link href="/chinh-sach-bao-mat" className="underline underline-offset-2">Chính sách bảo mật</Link></span>
+                <span>Tôi đồng ý để Kim Tuyền Thanh lưu ngày giờ sinh và lá số này. Nếu là thông tin của người khác, tôi đã được họ cho phép. Tôi có thể xóa bất cứ lúc nào. <Link href="/chinh-sach-bao-mat" className="underline underline-offset-2">Chính sách bảo mật</Link></span>
               </label>
               <Button type="submit" disabled={pending || !consent}>{pending ? "Đang lưu…" : "Lưu lá số"}</Button>
             </form>

@@ -37,7 +37,7 @@ export const SOURCES: Record<string, { title: string; note: string; url?: string
   hoctuvi: { title: "Học Tử Vi: Cách an sao Hỏa Tinh và Linh Tinh", note: "Tổng hợp các cách an khác nhau.", url: "http://hoctuvi.blogspot.com/2014/02/cach-sao-hoa-tinh-va-linh-tinh.html" },
   "tu-hoa-web": { title: "Bảng Tứ Hóa theo thiên can", note: "Dùng để nhận diện dị bản ở can Canh và Nhâm.", url: "https://amlichvietnam.vn/kien-thuc/tu-vi/bang-tu-hoa-thien-can" },
   "tu-vi-web": { title: "Quy ước phổ biến trong Tử Vi Việt Nam", note: "Kiến thức phổ thông, chưa trích dẫn ấn bản cụ thể." },
-  "bien-soan": { title: "Ban biên soạn Mệnh An", note: "Diễn đạt lại ý nghĩa truyền thống phổ biến. Đang chờ chuyên gia đối chiếu với sách gốc." },
+  "bien-soan": { title: "Ban biên soạn Kim Tuyền Thanh", note: "Diễn đạt lại ý nghĩa truyền thống phổ biến. Đang chờ chuyên gia đối chiếu với sách gốc." },
 };
 
 export const UNIMPLEMENTED = [

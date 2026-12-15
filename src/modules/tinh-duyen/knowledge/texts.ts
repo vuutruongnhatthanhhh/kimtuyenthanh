@@ -1,5 +1,5 @@
 /**
- * Nội dung diễn giải cho phần so tình duyên. Ban biên soạn Mệnh An diễn đạt lại quan niệm phổ biến,
+ * Nội dung diễn giải cho phần so tình duyên. Ban biên soạn Kim Tuyền Thanh diễn đạt lại quan niệm phổ biến,
  * mang tính gợi ý để hai người trò chuyện với nhau, không phải lời phán hợp hay không hợp.
  */
 import type { ElementRelation } from "@/modules/lich/can-chi";
@@ -108,12 +108,12 @@ export function personalYearPairText(a: number, b: number): string {
 }
 
 export const WEDDING_TEXT = {
-  "kim-lau": { name: "Kim Lâu", text: "Theo tục lệ, tuổi mụ chia 9 dư 1, 3, 6 hoặc 8 là phạm Kim Lâu. Tục này xét tuổi cô dâu nên Mệnh An chỉ tính cho người nữ." },
+  "kim-lau": { name: "Kim Lâu", text: "Theo tục lệ, tuổi mụ chia 9 dư 1, 3, 6 hoặc 8 là phạm Kim Lâu. Tục này xét tuổi cô dâu nên Kim Tuyền Thanh chỉ tính cho người nữ." },
   "tam-tai": { name: "Tam tai", text: "Ba năm liên tiếp mỗi tuổi được cho là nên thận trọng với việc lớn." },
   "xung-tuoi": { name: "Năm xung tuổi", text: "Năm có địa chi đối xung với tuổi." },
 };
 
-export const WEDDING_NOTE = "Đây là các kiêng kỵ dân gian, mỗi vùng mỗi nhà áp dụng khác nhau. Nhiều gia đình vẫn tổ chức cưới bình thường, hoặc chọn ngày tháng phù hợp trong năm. Mệnh An liệt kê để bạn biết khi trao đổi với gia đình, không khuyên tránh hay không tránh.";
+export const WEDDING_NOTE = "Đây là các kiêng kỵ dân gian, mỗi vùng mỗi nhà áp dụng khác nhau. Nhiều gia đình vẫn tổ chức cưới bình thường, hoặc chọn ngày tháng phù hợp trong năm. Kim Tuyền Thanh liệt kê để bạn biết khi trao đổi với gia đình, không khuyên tránh hay không tránh.";
 
 /** Câu hỏi gợi ý để hai người trò chuyện, chọn theo những điểm khác biệt tìm được. */
 export const TALK_PROMPTS = {

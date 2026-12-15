@@ -80,7 +80,7 @@ function Report({ reading }: { reading: Reading }) {
       </nav>
       <div className="min-w-0 space-y-16">
         {report.policy === "preview" && (
-          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các sao đã được kiểm thử tự động. Phần diễn giải do Mệnh An biên soạn theo ý nghĩa truyền thống, mang tính tham khảo.</p>
+          <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Vị trí các sao đã được kiểm thử tự động. Phần diễn giải do Kim Tuyền Thanh biên soạn theo ý nghĩa truyền thống, mang tính tham khảo.</p>
         )}
         {report.sections.map((s) => (
           <section key={s.id} id={s.id}>

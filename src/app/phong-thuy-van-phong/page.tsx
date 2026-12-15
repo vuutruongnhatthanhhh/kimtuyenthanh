@@ -51,7 +51,7 @@ export default function OfficePage() {
 
       <section className="mt-20">
         <h2 className="text-3xl">Hướng ngồi theo mục tiêu</h2>
-        <p className="mt-2 max-w-prose text-soft">Bốn hướng tốt của mỗi người mang bốn sắc thái. Chọn mục tiêu, Mệnh An xếp hướng phù hợp lên trước.</p>
+        <p className="mt-2 max-w-prose text-soft">Bốn hướng tốt của mỗi người mang bốn sắc thái. Chọn mục tiêu, Kim Tuyền Thanh xếp hướng phù hợp lên trước.</p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {GOALS.map((g) => (
             <li key={g.id} className="rounded-sm border border-line/70 bg-umber/50 p-4">
@@ -73,7 +73,7 @@ export default function OfficePage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Ngồi thoải mái trước, hướng sau</h2>
-        <p className="mt-4 max-w-prose">Phong thủy là quan niệm truyền thống. Ánh sáng, tư thế ngồi và sự yên tĩnh ảnh hưởng đến công việc rõ hơn mọi phương hướng. Mệnh An không bán vật phẩm “hóa giải”, và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
+        <p className="mt-4 max-w-prose">Phong thủy là quan niệm truyền thống. Ánh sáng, tư thế ngồi và sự yên tĩnh ảnh hưởng đến công việc rõ hơn mọi phương hướng. Kim Tuyền Thanh không bán vật phẩm “hóa giải”, và ngày sinh bạn nhập chỉ được tính trên máy bạn.</p>
       </section>
 
       <section className="mt-20">

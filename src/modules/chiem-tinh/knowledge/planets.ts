@@ -1,6 +1,6 @@
 /**
  * Ý nghĩa hành tinh, nhà và góc chiếu theo cách hiểu phổ biến của chiêm tinh phương Tây hiện đại.
- * Ban biên soạn Mệnh An diễn đạt lại; mang tính gợi ý, không phải lời tiên đoán.
+ * Ban biên soạn Kim Tuyền Thanh diễn đạt lại; mang tính gợi ý, không phải lời tiên đoán.
  */
 import type { AspectType, Dignity } from "../engine/chart";
 import type { PlanetId } from "../engine/ephemeris";

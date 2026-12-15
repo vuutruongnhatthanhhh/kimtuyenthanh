@@ -11,7 +11,7 @@ export const metadata = pageMeta("Kinh Dịch", "Gieo quẻ Kinh Dịch trực t
 
 const WAYS = [
   { name: "Gieo xu trực tuyến", text: "Ba đồng xu, sáu lần gieo, đúng xác suất như xu thật. Quẻ được gieo ngay trên máy bạn." },
-  { name: "Tự gieo, nhập kết quả", text: "Bạn có đồng xu riêng và muốn tự tay gieo? Nhập tổng điểm sáu lần, Mệnh An lập quẻ và đọc giúp." },
+  { name: "Tự gieo, nhập kết quả", text: "Bạn có đồng xu riêng và muốn tự tay gieo? Nhập tổng điểm sáu lần, Kim Tuyền Thanh lập quẻ và đọc giúp." },
   { name: "Theo thời gian", text: "Phép Mai Hoa Dịch Số: lập quẻ từ năm, tháng, ngày âm lịch và giờ, có ghi rõ từng bước tính." },
 ];
 const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Gieo quẻ Kinh Dịch", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/kinh-dich` };
@@ -70,7 +70,7 @@ export default function IchingPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Hỏi để hiểu, không để biết trước</h2>
-        <p className="mt-4 max-w-prose">Người xưa dùng Kinh Dịch để xét thời thế và tự sửa mình. Mệnh An trình bày lời quẻ như một góc nhìn để suy ngẫm, không như lời phán định. Câu hỏi của bạn chỉ nằm trên màn hình, không được gửi đi hay lưu lại.</p>
+        <p className="mt-4 max-w-prose">Người xưa dùng Kinh Dịch để xét thời thế và tự sửa mình. Kim Tuyền Thanh trình bày lời quẻ như một góc nhìn để suy ngẫm, không như lời phán định. Câu hỏi của bạn chỉ nằm trên màn hình, không được gửi đi hay lưu lại.</p>
       </section>
 
       <section className="mt-20">

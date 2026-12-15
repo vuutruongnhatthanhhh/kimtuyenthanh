@@ -7,7 +7,7 @@ export function SimView({ r }: { r: SimResult }) {
       <section aria-labelledby="sim-so" className="space-y-5">
         <div>
           <h3 id="sim-so" className="font-display text-4xl tracking-wide text-gold-soft">{formatPhone(r.number)}</h3>
-          <p className="mt-1 text-sm text-muted">{r.carrier ? `Đầu số gốc của ${r.carrier}. Thuê bao có thể đã chuyển mạng giữ số.` : "Đầu số chưa có trong danh sách nhà mạng của Mệnh An."}</p>
+          <p className="mt-1 text-sm text-muted">{r.carrier ? `Đầu số gốc của ${r.carrier}. Thuê bao có thể đã chuyển mạng giữ số.` : "Đầu số chưa có trong danh sách nhà mạng của Kim Tuyền Thanh."}</p>
         </div>
         <DigitRow digits={r.number} />
       </section>

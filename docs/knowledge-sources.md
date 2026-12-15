@@ -4,7 +4,7 @@ Nguồn của từng quy tắc tính nằm ở `RULES` và `SOURCES` trong `src/
 
 ## Tình trạng hiện tại
 
-**Toàn bộ nội dung diễn giải đang chờ thẩm định.** Chúng do Mệnh An biên soạn từ ý nghĩa phổ biến, chưa được đối chiếu với sách gốc. Không có tên sách hay tác giả nào được dẫn làm nguồn khi chưa kiểm chứng.
+**Toàn bộ nội dung diễn giải đang chờ thẩm định.** Chúng do Kim Tuyền Thanh biên soạn từ ý nghĩa phổ biến, chưa được đối chiếu với sách gốc. Không có tên sách hay tác giả nào được dẫn làm nguồn khi chưa kiểm chứng.
 
 | `KNOWLEDGE_POLICY` | Hiển thị |
 | --- | --- |

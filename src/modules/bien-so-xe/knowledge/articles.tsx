@@ -20,7 +20,7 @@ export const PLATE_ARTICLE_BODY: Record<PlateArticleSlug, ReactNode> = {
       <H>Màu nền biển</H>
       <Table head={["Màu", "Dùng cho"]} rows={PLATE_COLORS.map((c) => [c.name, c.use])} />
       <H>Mã tỉnh</H>
-      <P>Mỗi tỉnh, thành được cấp một hoặc vài mã hai số. Hà Nội và TP. Hồ Chí Minh có nhiều mã vì số lượng xe lớn. Bảng mã đầy đủ có ở trang Mã tỉnh của Mệnh An. Sau đợt sắp xếp đơn vị hành chính năm 2025, biển đã cấp vẫn giữ nguyên giá trị.</P>
+      <P>Mỗi tỉnh, thành được cấp một hoặc vài mã hai số. Hà Nội và TP. Hồ Chí Minh có nhiều mã vì số lượng xe lớn. Bảng mã đầy đủ có ở trang Mã tỉnh của Kim Tuyền Thanh. Sau đợt sắp xếp đơn vị hành chính năm 2025, biển đã cấp vẫn giữ nguyên giá trị.</P>
       <H>Chữ cái có ý nghĩa gì</H>
       <P>Chữ cái trong sê-ri dùng để phân loại và đánh số đăng ký, không mang ý nghĩa trong quan niệm dân gian. Khi xem biển số, người ta chủ yếu để ý đến các chữ số.</P>
     </>
@@ -29,7 +29,7 @@ export const PLATE_ARTICLE_BODY: Record<PlateArticleSlug, ReactNode> = {
     <>
       <P>Cách xem biển số trong dân gian khá giống xem sim: dựa vào cách đọc Hán Việt của con số, tổng nút và những cặp số quen thuộc. Phần được chú ý nhất là dãy số thứ tự (4 hoặc 5 số cuối).</P>
       <H>Số nút</H>
-      <P>Cộng các chữ số của dãy số thứ tự, lấy hàng đơn vị. Ví dụ 123.45 có tổng 15, tức 5 nút; tổng 20 là 10 nút. Người chơi biển thường thích 9 và 10 nút. Một số nơi tính nút trên cả mã tỉnh; Mệnh An tính trên dãy số thứ tự vì đây là cách phổ biến hơn.</P>
+      <P>Cộng các chữ số của dãy số thứ tự, lấy hàng đơn vị. Ví dụ 123.45 có tổng 15, tức 5 nút; tổng 20 là 10 nút. Người chơi biển thường thích 9 và 10 nút. Một số nơi tính nút trên cả mã tỉnh; Kim Tuyền Thanh tính trên dãy số thứ tự vì đây là cách phổ biến hơn.</P>
       <H>Cặp số quen thuộc</H>
       <Table head={["Cặp", "Tên gọi"]} rows={COMBOS.filter((c) => c.code.length === 2).map((c) => [c.code, c.name])} />
       <H>Âm dương và ngũ hành</H>
@@ -54,7 +54,7 @@ export const PLATE_ARTICLE_BODY: Record<PlateArticleSlug, ReactNode> = {
         ["Năm sinh", "x19.90", "Bốn số cuối là một năm"],
       ]} />
       <H>Giá trị thật của biển đẹp</H>
-      <P>Một biển dễ nhớ giúp tìm xe trong bãi, giúp khách nhận ra xe của doanh nghiệp. Phần còn lại là sở thích và niềm vui riêng. Mệnh An không chấm điểm biển số và không xếp loại biển nào là “xấu”.</P>
+      <P>Một biển dễ nhớ giúp tìm xe trong bãi, giúp khách nhận ra xe của doanh nghiệp. Phần còn lại là sở thích và niềm vui riêng. Kim Tuyền Thanh không chấm điểm biển số và không xếp loại biển nào là “xấu”.</P>
     </>
   ),
   "que-kinh-dich-bien-so": (

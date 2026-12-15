@@ -23,7 +23,7 @@ export const NUMEROLOGY_ARTICLE_BODY: Record<NumerologyArticleSlug, ReactNode> =
       <P>Con số chủ đạo, còn gọi là số đường đời, là con số quan trọng nhất. Nó tính từ ngày sinh dương lịch đầy đủ.</P>
       <H>Cách tính</H>
       <P>Rút gọn ngày, tháng, năm riêng rẽ, rồi cộng ba kết quả và rút gọn lần nữa. Ví dụ 20/05/1990: ngày 20 → 2, tháng 5, năm 1990 → 19 → 10 → 1. Cộng 2 + 5 + 1 = 8. Con số chủ đạo là 8.</P>
-      <P>Một số sách cộng dồn mọi chữ số (2+0+0+5+1+9+9+0). Phần lớn trường hợp hai cách ra cùng kết quả; khi khác nhau, thường là cách rút gọn riêng làm lộ ra số 11, 22 hoặc 33. Mệnh An dùng cách rút gọn riêng và ghi thêm kết quả của cách kia để bạn tham khảo.</P>
+      <P>Một số sách cộng dồn mọi chữ số (2+0+0+5+1+9+9+0). Phần lớn trường hợp hai cách ra cùng kết quả; khi khác nhau, thường là cách rút gọn riêng làm lộ ra số 11, 22 hoặc 33. Kim Tuyền Thanh dùng cách rút gọn riêng và ghi thêm kết quả của cách kia để bạn tham khảo.</P>
       <H>Mười hai con số</H>
       <Table head={["Số", "Hình mẫu", "Từ khóa"]} rows={LP_NUMBERS.map((n) => [String(n), LIFE_PATH[n].title, LIFE_PATH[n].keywords])} />
     </>
@@ -35,7 +35,7 @@ export const NUMEROLOGY_ARTICLE_BODY: Record<NumerologyArticleSlug, ReactNode> =
       <H>Không phải là “cao cấp hơn”</H>
       <P>Số Master không có nghĩa là người đó giỏi hơn hay đặc biệt hơn. Cách hiểu phổ biến là tiềm năng lớn đi kèm áp lực lớn: người mang số 11 nhạy cảm mạnh, số 22 dễ bị đè nặng bởi tham vọng của chính mình. Nhiều người sống ở tần số của số gốc trong phần lớn cuộc đời, điều đó hoàn toàn bình thường.</P>
       <H>Ở đâu giữ, ở đâu không</H>
-      <P>Mệnh An giữ số Master ở các con số chính (chủ đạo, sứ mệnh, linh hồn, nhân cách, ngày sinh, trưởng thành, đỉnh cao). Năm cá nhân, tháng cá nhân, thái độ và thử thách luôn rút về một chữ số.</P>
+      <P>Kim Tuyền Thanh giữ số Master ở các con số chính (chủ đạo, sứ mệnh, linh hồn, nhân cách, ngày sinh, trưởng thành, đỉnh cao). Năm cá nhân, tháng cá nhân, thái độ và thử thách luôn rút về một chữ số.</P>
     </>
   ),
   "con-so-tu-ten": (
@@ -46,7 +46,7 @@ export const NUMEROLOGY_ARTICLE_BODY: Record<NumerologyArticleSlug, ReactNode> =
       <P><strong className="text-ink">Sứ mệnh</strong> (Expression) cộng mọi chữ cái, cho biết năng lực và cách bạn thể hiện mình. <strong className="text-ink">Linh hồn</strong> (Soul Urge) chỉ cộng nguyên âm, nói về khao khát bên trong. <strong className="text-ink">Nhân cách</strong> (Personality) cộng phụ âm, là ấn tượng đầu tiên người khác nhận được.</P>
       <P>Thêm hai con số phụ: <strong className="text-ink">Trưởng thành</strong> bằng chủ đạo cộng sứ mệnh, và <strong className="text-ink">Đam mê tiềm ẩn</strong> là chữ số xuất hiện nhiều nhất trong tên. Những chữ số không có mặt trong tên gọi là bài học cần học thêm.</P>
       <H>Tên tiếng Việt</H>
-      <P>Bảng chữ được thiết kế cho tiếng Anh nên tên tiếng Việt cần vài quy ước. Mệnh An bỏ dấu, tính Đ là D, và coi Y luôn là nguyên âm vì trong tiếng Việt Y đọc như I. Mỗi từ trong tên được cộng và rút gọn riêng rồi mới cộng lại. Dùng tên khai sinh, không dùng tên gọi ở nhà hay tên sau khi đổi.</P>
+      <P>Bảng chữ được thiết kế cho tiếng Anh nên tên tiếng Việt cần vài quy ước. Kim Tuyền Thanh bỏ dấu, tính Đ là D, và coi Y luôn là nguyên âm vì trong tiếng Việt Y đọc như I. Mỗi từ trong tên được cộng và rút gọn riêng rồi mới cộng lại. Dùng tên khai sinh, không dùng tên gọi ở nhà hay tên sau khi đổi.</P>
       <P>Ví dụ “Trần An”: TRAN = 2+9+1+5 = 17 → 8; AN = 1+5 = 6. Sứ mệnh 8 + 6 = 14 → 5.</P>
     </>
   ),
@@ -78,7 +78,7 @@ export const NUMEROLOGY_ARTICLE_BODY: Record<NumerologyArticleSlug, ReactNode> =
       <H>Tháng cá nhân</H>
       <P>Cộng năm cá nhân với số tháng dương lịch rồi rút gọn. Tháng cá nhân là nhịp nhỏ trong nhịp lớn của năm.</P>
       <H>Năm bắt đầu khi nào?</H>
-      <P>Có trường phái tính năm cá nhân từ ngày sinh nhật thay vì từ 1/1. Mệnh An dùng năm dương lịch, cách phổ biến nhất, và coi khoảng giữa đầu năm với sinh nhật là giai đoạn chuyển tiếp.</P>
+      <P>Có trường phái tính năm cá nhân từ ngày sinh nhật thay vì từ 1/1. Kim Tuyền Thanh dùng năm dương lịch, cách phổ biến nhất, và coi khoảng giữa đầu năm với sinh nhật là giai đoạn chuyển tiếp.</P>
     </>
   ),
 };

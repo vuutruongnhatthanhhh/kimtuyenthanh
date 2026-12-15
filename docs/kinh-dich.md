@@ -20,7 +20,7 @@ Không có trang `ket-qua`: kết quả mất khi tải lại trang.
 - `data/hexagrams.ts`: cấu trúc 64 quẻ (thượng quái, hạ quái, chữ Hán), tên đầy đủ tự ghép từ tượng (ví dụ Địa Thiên Thái), slug `<số>-<tên>`. Sáu hào lưu thành 6 bit, bit 0 là hào Sơ.
 - `data/texts-1.ts`, `data/texts-2.ts`: lời quẻ, lời tượng, diễn giải và sáu lời hào, mỗi hào gồm lời hào diễn ý và một câu gợi ý.
 
-Lời quẻ, lời hào được Mệnh An diễn ý sang tiếng Việt hiện đại và rút gọn theo cách hiểu phổ biến, không phải bản dịch nguyên văn. Nên nhờ người am hiểu đối chiếu với một bản dịch Việt có uy tín trước khi coi là chuẩn. Giọng văn gợi mở: không đoán bệnh tật, tuổi thọ, con cái, ly hôn hay tiền bạc.
+Lời quẻ, lời hào được Kim Tuyền Thanh diễn ý sang tiếng Việt hiện đại và rút gọn theo cách hiểu phổ biến, không phải bản dịch nguyên văn. Nên nhờ người am hiểu đối chiếu với một bản dịch Việt có uy tín trước khi coi là chuẩn. Giọng văn gợi mở: không đoán bệnh tật, tuổi thọ, con cái, ly hôn hay tiền bạc.
 
 ## Engine
 

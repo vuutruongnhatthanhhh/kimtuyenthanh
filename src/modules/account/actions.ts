@@ -24,7 +24,7 @@ const confirmLink = (tokenHash: string, type: "signup" | "recovery", next: strin
 /** Ghi lỗi gửi mail mà không lộ cấu hình hay mật khẩu SMTP. */
 const logMailError = (what: string, e: unknown) => console.error(`Không gửi được email ${what}:`, (e as { code?: string })?.code ?? "unknown");
 
-/** Client đặc quyền chỉ để tạo liên kết; email do Mệnh An tự gửi qua SMTP. */
+/** Client đặc quyền chỉ để tạo liên kết; email do Kim Tuyền Thanh tự gửi qua SMTP. */
 async function mailAuth() {
   if (!(await rateLimit("auth", 10, 60_000))) return { error: TOO_MANY } as const;
   const admin = getAdminAuth();

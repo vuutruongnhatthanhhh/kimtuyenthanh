@@ -1,7 +1,7 @@
 import type { Element } from "@/modules/lich/can-chi";
 import type { LifeStage, PillarKey, RelationKind, SeasonState, ShenShaId, StrengthVerdict } from "../domain/types";
 
-/** Ban biên soạn Mệnh An diễn đạt lại quan niệm Tử Bình phổ biến; không phải lời tiên đoán. */
+/** Ban biên soạn Kim Tuyền Thanh diễn đạt lại quan niệm Tử Bình phổ biến; không phải lời tiên đoán. */
 
 export const ELEMENT_TEXT: Record<Element, { nature: string; many: string; few: string; nourish: string }> = {
   moc: {

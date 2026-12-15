@@ -14,7 +14,7 @@ export const FENGSHUI_ARTICLE_BODY: Record<FengShuiArticleSlug, ReactNode> = {
       <H>Hai nhánh lớn</H>
       <P>Phái Hình thế xem hình dáng núi sông, đường sá, nhà cửa xung quanh: sau lưng có chỗ dựa, trước mặt thoáng đãng, hai bên có che chắn. Phái Lý khí dùng la bàn, bát quái, ngũ hành để tính phương hướng; Bát Trạch và Huyền Không Phi Tinh thuộc nhánh này.</P>
       <H>Bát Trạch ở Việt Nam</H>
-      <P>Bát Trạch là trường phái phổ biến nhất ở Việt Nam vì dễ áp dụng: mỗi người có một cung phi theo năm sinh và giới tính, từ đó có bốn hướng tốt, bốn hướng kém. Mệnh An dùng Bát Trạch cho phần xem hướng nhà.</P>
+      <P>Bát Trạch là trường phái phổ biến nhất ở Việt Nam vì dễ áp dụng: mỗi người có một cung phi theo năm sinh và giới tính, từ đó có bốn hướng tốt, bốn hướng kém. Kim Tuyền Thanh dùng Bát Trạch cho phần xem hướng nhà.</P>
       <H>Nên hiểu thế nào</H>
       <P>Nhiều lời khuyên phong thủy trùng với kinh nghiệm xây dựng: nhà có chỗ dựa vững, đón nắng gió hợp lý, lối đi thông thoáng. Phần tính hướng theo tuổi là quan niệm truyền thống, chưa được khoa học kiểm chứng. Hãy dùng phong thủy như một lăng kính để cân nhắc, không phải nỗi lo khiến mình phải đập phá, sửa chữa tốn kém.</P>
     </>
@@ -42,7 +42,7 @@ export const FENGSHUI_ARTICLE_BODY: Record<FengShuiArticleSlug, ReactNode> = {
       <H>Cách tính</H>
       <P>Cung phi đi theo chu kỳ 9 năm. Với nam, số quẻ giảm dần mỗi năm; với nữ, tăng dần. Lấy mốc năm 1990: nam là Khảm (1), nữ là số 5. Số 5 không có quẻ ở Bát Trạch: nam quy về Khôn, nữ quy về Cấn. Số quẻ đổi ra cung theo Lạc Thư: 1 Khảm, 2 Khôn, 3 Chấn, 4 Tốn, 6 Càn, 7 Đoài, 8 Cấn, 9 Ly.</P>
       <H>Năm âm lịch</H>
-      <P>Năm sinh dùng để tính là năm âm lịch. Người sinh tháng 1 hoặc đầu tháng 2 dương lịch, trước Tết, thuộc năm âm lịch trước. Mệnh An tự đổi ngày sinh dương lịch ra năm âm theo múi giờ Việt Nam.</P>
+      <P>Năm sinh dùng để tính là năm âm lịch. Người sinh tháng 1 hoặc đầu tháng 2 dương lịch, trước Tết, thuộc năm âm lịch trước. Kim Tuyền Thanh tự đổi ngày sinh dương lịch ra năm âm theo múi giờ Việt Nam.</P>
       <H>Cung phi khác mệnh nạp âm</H>
       <P>Hay có nhầm lẫn: “mệnh Thổ” người ta nói khi chọn màu là mệnh nạp âm (như Lộ Bàng Thổ), tính từ can chi năm sinh, giống nhau cho nam và nữ. Cung phi là quẻ Bát Trạch, khác nhau giữa nam và nữ cùng năm. Hướng nhà dùng cung phi; màu sắc thường dùng nạp âm.</P>
       <P>Xem bảng cung mệnh theo từng năm sinh ở trang Tra cung mệnh.</P>
@@ -58,7 +58,7 @@ export const FENGSHUI_ARTICLE_BODY: Record<FengShuiArticleSlug, ReactNode> = {
       <P>Mỗi cung rộng 45°. Bắc là 337,5°–22,5°, Đông Bắc 22,5°–67,5°, và cứ thế theo chiều kim đồng hồ. Mỗi cung lại chia ba sơn, mỗi sơn 15°, tổng cộng 24 sơn:</P>
       <Table head={["Cung", "Ba sơn", "Khoảng độ"]} rows={DIRECTIONS.map((d, i) => [d.name, MOUNTAINS.slice(i * 3, i * 3 + 3).join(", "), `${((d.angle - 22.5 + 360) % 360).toString().replace(".", ",")}° – ${(d.angle + 22.5).toString().replace(".", ",")}°`])} />
       <H>Ranh giới</H>
-      <P>Hướng nằm sát ranh giới hai cung (trong vòng vài độ) được gọi là phạm không vong và thường được khuyên tránh. Lý do thực tế: chỉ cần đo lệch một chút là đã sang cung khác, nên kết luận không chắc chắn. Mệnh An sẽ nhắc khi số độ bạn nhập cách ranh giới dưới 3°.</P>
+      <P>Hướng nằm sát ranh giới hai cung (trong vòng vài độ) được gọi là phạm không vong và thường được khuyên tránh. Lý do thực tế: chỉ cần đo lệch một chút là đã sang cung khác, nên kết luận không chắc chắn. Kim Tuyền Thanh sẽ nhắc khi số độ bạn nhập cách ranh giới dưới 3°.</P>
     </>
   ),
   "tuoi-lam-nha": (

@@ -42,11 +42,11 @@ export const NAMING_ARTICLE_BODY: Record<NamingArticleSlug, ReactNode> = {
       <P>Một cách đặt tên theo phong thủy là chọn chữ mang hành hợp với mệnh của con. Mệnh ở đây là mệnh nạp âm theo năm sinh âm lịch.</P>
       <H>Hành của chữ</H>
       <P>Hành của một chữ Hán thường được xét theo bộ thủ hoặc nghĩa: bộ Thủy (氵), bộ Vũ (雨) là Thủy; bộ Mộc (木), bộ Thảo (艹) là Mộc; bộ Hỏa (火, 灬), bộ Nhật (日) là Hỏa; bộ Thổ (土), bộ Sơn (山), bộ Thạch (石) là Thổ; bộ Kim (金) là Kim.</P>
-      <Table head={["Hành", "Ví dụ trong từ điển Mệnh An"]} rows={ELEMENTS.map((e) => [ELEMENT_NAMES[e], examples(e)])} />
+      <Table head={["Hành", "Ví dụ trong từ điển Kim Tuyền Thanh"]} rows={ELEMENTS.map((e) => [ELEMENT_NAMES[e], examples(e)])} />
       <H>So với mệnh</H>
       <Table head={["Mệnh con", "Chữ nên chọn (bản mệnh, tương sinh)", "Chữ nên tránh (khắc mệnh)"]} rows={ELEMENTS.map((e) => [ELEMENT_NAMES[e], `${ELEMENT_NAMES[e]}, ${ELEMENT_NAMES[GENERATED_BY[e]]}`, ELEMENT_NAMES[CONTROLLED_BY[e]]])} />
       <H>Giới hạn</H>
-      <P>Nhiều chữ đẹp như An, Bảo, Ngọc, Tâm không có bộ thủ chỉ rõ hành, và các sách gán hành khác nhau. Mệnh An chỉ gán hành khi bộ thủ hoặc nghĩa đủ rõ, còn lại để “chưa rõ”. Ngũ hành nên là một tiêu chí phụ, sau ý nghĩa và âm điệu.</P>
+      <P>Nhiều chữ đẹp như An, Bảo, Ngọc, Tâm không có bộ thủ chỉ rõ hành, và các sách gán hành khác nhau. Kim Tuyền Thanh chỉ gán hành khi bộ thủ hoặc nghĩa đủ rõ, còn lại để “chưa rõ”. Ngũ hành nên là một tiêu chí phụ, sau ý nghĩa và âm điệu.</P>
     </>
   ),
   "am-dieu-cua-ten": (

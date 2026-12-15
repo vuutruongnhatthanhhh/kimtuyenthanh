@@ -91,7 +91,7 @@ export default async function HexagramPage({ params }: Props) {
         ))}
       </ul>
 
-      <p className="mt-10 text-sm text-muted">Lời quẻ, lời tượng và lời hào do Mệnh An diễn ý sang tiếng Việt hiện đại và rút gọn; phần gợi ý là cách hiểu để tham khảo.</p>
+      <p className="mt-10 text-sm text-muted">Lời quẻ, lời tượng và lời hào do Kim Tuyền Thanh diễn ý sang tiếng Việt hiện đại và rút gọn; phần gợi ý là cách hiểu để tham khảo.</p>
       <CloudDivider className="mt-10" />
       <nav aria-label="Quẻ trước và quẻ sau" className="mt-8 flex flex-wrap items-center justify-between gap-5">
         <Link href={`/kinh-dich/que/${prev.slug}`} className="hover:text-gold-soft"><span className="block text-sm text-muted">Quẻ trước</span>{prev.n}. {prev.name}</Link>

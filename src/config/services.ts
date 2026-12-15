@@ -28,13 +28,13 @@ export const SERVICES: Service[] = [
   { slug: "kinh-dich", name: "Kinh Dịch", category: "huyen-hoc", status: "active", onDashboard: true, short: "Sáu mươi tư quẻ và lời khuyên của người xưa.", about: "" },
   { slug: "tarot", name: "Tarot", category: "huyen-hoc", status: "active", onDashboard: true, short: "Bảy mươi tám lá bài để tự đối thoại.", about: "" },
   soon("tro-ly-ai", "Trợ lý AI", "tien-ich", "Hỏi đáp dựa trên lá số bạn đã lập.", "Trợ lý chỉ diễn đạt lại dữ liệu lá số đã tính, không tự thêm sao hay tự tạo dự đoán."),
-  soon("cua-hang", "Cửa hàng phong thủy", "cua-hang", "Trầm hương, đá tự nhiên và vật phẩm trang trí.", "Vật phẩm văn hóa và trang trí. Mệnh An không bán vật phẩm như cách ngăn tai họa."),
+  soon("cua-hang", "Cửa hàng phong thủy", "cua-hang", "Trầm hương, đá tự nhiên và vật phẩm trang trí.", "Vật phẩm văn hóa và trang trí. Kim Tuyền Thanh không bán vật phẩm như cách ngăn tai họa."),
   { slug: "phong-thuy-van-phong", name: "Phong thủy văn phòng", category: "phong-thuy", status: "active", onDashboard: false, short: "Bố trí bàn làm việc và văn phòng.", about: "" },
   { slug: "sim-so", name: "Sim số", category: "phong-thuy", status: "active", onDashboard: false, short: "Ý nghĩa dãy số điện thoại.", about: "" },
   { slug: "bien-so-xe", name: "Biển số xe", category: "phong-thuy", status: "active", onDashboard: false, short: "Ý nghĩa biển số xe.", about: "" },
   soon("gio-hang", "Giỏ hàng", "cua-hang", "", "Giỏ hàng mở cùng Cửa hàng phong thủy.", false),
   soon("don-hang", "Đơn hàng của tôi", "cua-hang", "", "Đơn hàng mở cùng Cửa hàng phong thủy.", false),
-  soon("premium", "Thành viên Premium", "tien-ich", "", "Gói thành viên với báo cáo chuyên sâu và nhiều hồ sơ. Hiện mọi nội dung trên Mệnh An đều miễn phí.", false),
+  soon("premium", "Thành viên Premium", "tien-ich", "", "Gói thành viên với báo cáo chuyên sâu và nhiều hồ sơ. Hiện mọi nội dung trên Kim Tuyền Thanh đều miễn phí.", false),
 ];
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
