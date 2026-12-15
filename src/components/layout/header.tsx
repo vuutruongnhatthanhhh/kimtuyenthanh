@@ -20,6 +20,7 @@ import { OFFICE_ARTICLES } from "@/modules/phong-thuy-van-phong/knowledge/articl
 import { SIM_ARTICLES } from "@/modules/sim-so/knowledge/articles-index";
 import { PLATE_ARTICLES } from "@/modules/bien-so-xe/knowledge/articles-index";
 import { NAMING_ARTICLES } from "@/modules/dat-ten/knowledge/articles-index";
+import { CALENDAR_ARTICLES } from "@/modules/lich-van-nien/knowledge/articles-index";
 import { HEXAGRAMS } from "@/modules/kinh-dich/data/hexagrams";
 import { ICHING_ARTICLES } from "@/modules/kinh-dich/knowledge/articles-index";
 import { DECK } from "@/modules/tarot/data/deck";
@@ -29,12 +30,12 @@ import { useUser } from "./use-user";
 
 function Breadcrumb() {
   const segments = usePathname().split("/").filter(Boolean);
-  if (segments.length === 0) return <span className="text-sm text-soft">Dashboard</span>;
+  if (segments.length === 0) return <span className="text-sm text-soft">Trang chủ</span>;
   const label = (s: string) => SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? ARTICLES.find((a) => a.slug === s)?.title ?? HEXAGRAMS.find((h) => h.slug === s)?.name ?? DECK.find((c) => c.slug === s)?.name ?? "Chi tiết";
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex items-center gap-1.5 text-sm">
-        <li className={segments.length > 1 ? "hidden 2xl:block" : "hidden sm:block"}><Link href="/" className="text-muted hover:text-ink">Dashboard</Link></li>
+        <li className={segments.length > 1 ? "hidden 2xl:block" : "hidden sm:block"}><Link href="/" className="text-muted hover:text-ink">Trang chủ</Link></li>
         {segments.map((s, i) => {
           const last = i === segments.length - 1;
           return (
@@ -73,6 +74,11 @@ const TARGETS = [
   { label: "Gợi ý đặt tên cho con hợp mệnh", href: "/dat-ten/goi-y", note: "Đặt tên" },
   { label: "Phân tích ý nghĩa họ tên", href: "/dat-ten/phan-tich", note: "Đặt tên" },
   { label: "Từ điển tên Hán Việt", href: "/dat-ten/tu-dien", note: "Đặt tên" },
+  { label: "Lịch âm hôm nay, lịch tháng", href: "/lich-van-nien", note: "Lịch vạn niên" },
+  { label: "Xem ngày: can chi, hoàng đạo, giờ tốt", href: "/lich-van-nien/xem-ngay", note: "Lịch vạn niên" },
+  { label: "Chọn ngày tốt cưới hỏi, khai trương, động thổ", href: "/lich-van-nien/ngay-tot", note: "Lịch vạn niên" },
+  { label: "24 tiết khí trong năm", href: "/lich-van-nien/tiet-khi", note: "Lịch vạn niên" },
+  { label: "Ngày lễ tết âm lịch và dương lịch", href: "/lich-van-nien/ngay-le", note: "Lịch vạn niên" },
   { label: "Đổi ngày âm lịch, dương lịch", href: "/tra-cuu", note: "Tra cứu" },
   { label: "Tra can chi và nạp âm", href: "/tra-cuu", note: "Tra cứu" },
   ...SERVICES.filter((s) => s.onDashboard).map((s) => ({ label: s.name, href: `/${s.slug}`, note: s.status === "active" ? "Dịch vụ" : "Sắp ra mắt" })),
@@ -89,6 +95,7 @@ const TARGETS = [
   ...SIM_ARTICLES.map((a) => ({ label: a.title, href: `/sim-so/kien-thuc/${a.slug}`, note: "Sim số" })),
   ...PLATE_ARTICLES.map((a) => ({ label: a.title, href: `/bien-so-xe/kien-thuc/${a.slug}`, note: "Biển số xe" })),
   ...NAMING_ARTICLES.map((a) => ({ label: a.title, href: `/dat-ten/kien-thuc/${a.slug}`, note: "Đặt tên" })),
+  ...CALENDAR_ARTICLES.map((a) => ({ label: a.title, href: `/lich-van-nien/kien-thuc/${a.slug}`, note: "Lịch vạn niên" })),
   ...HEXAGRAMS.map((h) => ({ label: `Quẻ ${h.n} ${h.fullName}`, href: `/kinh-dich/que/${h.slug}`, note: "Quẻ Kinh Dịch" })),
 ];
 
@@ -135,10 +142,10 @@ function Today() {
   const [year, month, day] = iso.split("-").map(Number);
   const lunar = solarToLunar({ year, month, day });
   return (
-    <div className="hidden shrink-0 text-right text-sm leading-snug xl:block">
+    <Link href="/lich-van-nien" title="Mở lịch vạn niên" className="hidden shrink-0 text-right text-sm leading-snug hover:[&>p]:text-gold-soft xl:block">
       <p className="text-soft">{formatDate({ year, month, day })}</p>
       <p className="text-muted">{lunar.day} tháng {lunar.month}{lunar.isLeapMonth ? " nhuận" : ""} âm, ngày {nameOf(dayStemBranch({ year, month, day }))}</p>
-    </div>
+    </Link>
   );
 }
 

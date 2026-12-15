@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
       <p className="mt-6 text-lg text-soft">{service.about}</p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
         <Button asChild><Link href="/tu-vi/lap-la-so">Lập lá số tử vi</Link></Button>
-        <Button asChild variant="outline"><Link href="/">Về Dashboard</Link></Button>
+        <Button asChild variant="outline"><Link href="/">Về Trang chủ</Link></Button>
       </div>
     </div>
   );

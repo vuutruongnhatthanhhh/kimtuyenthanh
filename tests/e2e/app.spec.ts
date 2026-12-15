@@ -341,6 +341,57 @@ test("Đặt tên: từ điển lọc theo hành và nghĩa", async ({ page }) =
   await expect(page.getByText("Sông lớn")).toHaveCount(0);
 });
 
+test("Lịch vạn niên: lịch tháng, xem ngày và chọn ngày tốt", async ({ page }) => {
+  await page.goto("/lich-van-nien");
+  await expect(page.getByRole("heading", { level: 1, name: "Lịch vạn niên" })).toBeVisible();
+  await page.getByLabel("Năm", { exact: true }).fill("2026");
+  await page.getByLabel("Tháng", { exact: true }).selectOption("2");
+  await expect(page.getByRole("heading", { name: "Tháng 2/2026" })).toBeVisible();
+  await page.getByRole("button", { name: /17\/02\/2026/ }).click();
+  const detail = page.getByRole("region", { name: "Chi tiết ngày đã chọn" });
+  await expect(detail.getByText("Tết Nguyên Đán")).toBeVisible();
+  await expect(detail.getByText(/năm Bính Ngọ$/)).toBeVisible();
+  await page.getByRole("button", { name: "Tháng sau" }).click();
+  await expect(page.getByRole("heading", { name: "Tháng 3/2026" })).toBeVisible();
+
+  await page.goto("/lich-van-nien/xem-ngay");
+  await page.getByText("Âm lịch", { exact: true }).click();
+  await page.getByLabel("Ngày âm").fill("15");
+  await page.getByLabel("Tháng âm").fill("8");
+  await page.getByLabel("Năm âm").fill("2026");
+  await page.getByRole("button", { name: "Xem ngày" }).click();
+  await expect(page.getByRole("article", { name: "Ngày 25/09/2026" })).toBeVisible();
+  await expect(page.getByText("Tết Trung thu")).toBeVisible();
+  await page.getByRole("button", { name: "Ngày sau" }).click();
+  await expect(page.getByRole("article", { name: "Ngày 26/09/2026" })).toBeVisible();
+
+  await page.goto("/lich-van-nien/ngay-tot");
+  await page.getByText("Khai trương, mở hàng").click();
+  await page.getByLabel("Từ tháng").selectOption("1");
+  await page.getByLabel("Năm", { exact: true }).fill("2027");
+  await page.getByLabel("Trong vòng").selectOption("3");
+  await page.getByLabel("Năm sinh").fill("1990");
+  await page.getByRole("button", { name: "Tìm ngày" }).click();
+  await expect(page.getByRole("heading", { name: /^\d+ ngày hợp việc khai trương, mở hàng$/ })).toBeVisible();
+  await expect(page.getByText(/không xung tuổi Ngọ/)).toBeVisible();
+  expect(page.url()).not.toMatch(/1990/);
+});
+
+test("Lịch vạn niên: tiết khí và ngày lễ theo năm", async ({ page }) => {
+  await page.goto("/lich-van-nien/tiet-khi");
+  await page.getByLabel("Năm", { exact: true }).fill("2026");
+  await expect(page.getByRole("row", { name: /Đông chí/ })).toContainText("22/12/2026");
+  await page.getByRole("button", { name: "Năm sau" }).click();
+  await expect(page.getByRole("row", { name: /Lập xuân/ })).toContainText("/02/2027");
+
+  await page.goto("/lich-van-nien/ngay-le");
+  await page.getByLabel("Năm", { exact: true }).fill("2026");
+  await expect(page.getByText(/Tết Nguyên Đán năm Bính Ngọ rơi vào 17\/02\/2026/)).toBeVisible();
+  await page.getByText("Lễ âm lịch").click();
+  await expect(page.getByText("Tết Trung thu")).toBeVisible();
+  await expect(page.getByText("Quốc khánh")).toHaveCount(0);
+});
+
 test("Chiêm tinh: lập bản đồ sao và đọc các phần", async ({ page }) => {
   await page.goto("/chiem-tinh");
   await page.getByRole("link", { name: "Lập bản đồ sao" }).first().click();
@@ -407,7 +458,7 @@ test("Bát Tự: lập tứ trụ và đọc các phần", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Chưa có lá số để xem" })).toBeVisible();
 });
 
-test("Dashboard → Tử Vi → nhập → lá số → chi tiết cung", async ({ page }) => {
+test("Trang chủ → Tử Vi → nhập → lá số → chi tiết cung", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Thấu hiểu bản thân");
   await page.getByRole("link", { name: "Lập lá số tử vi" }).first().click();
@@ -505,18 +556,18 @@ test("tra cứu: đổi lịch", async ({ page }) => {
 });
 
 test("trang cá nhân và sắp ra mắt có noindex; trang công khai thì không", async ({ page }) => {
-  for (const path of ["/tu-vi/ket-qua", "/bat-tu/ket-qua", "/than-so-hoc/ket-qua", "/tinh-duyen/ket-qua", "/chiem-tinh/ket-qua", "/lich-van-nien", "/dang-nhap", "/tai-khoan"]) {
+  for (const path of ["/tu-vi/ket-qua", "/bat-tu/ket-qua", "/than-so-hoc/ket-qua", "/tinh-duyen/ket-qua", "/chiem-tinh/ket-qua", "/tro-ly-ai", "/dang-nhap", "/tai-khoan"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   }
-  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung", "/bat-tu", "/bat-tu/kien-thuc/thap-than", "/than-so-hoc", "/than-so-hoc/kien-thuc/bieu-do-ngay-sinh", "/tinh-duyen", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/kien-thuc/goc-chieu", "/tarot", "/tarot/bai/ngoi-sao", "/tarot/kien-thuc/la-nguoc", "/kinh-dich", "/kinh-dich/que/11-dia-thien-thai", "/kinh-dich/kien-thuc/bat-quai", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/kien-thuc/bat-trach", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/tu-tuong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/kien-thuc/que-kinh-dich-sim", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/kien-thuc/mau-xe-hop-menh", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/kieng-huy", "/kien-thuc"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/kien-thuc/12-cung", "/bat-tu", "/bat-tu/kien-thuc/thap-than", "/than-so-hoc", "/than-so-hoc/kien-thuc/bieu-do-ngay-sinh", "/tinh-duyen", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/kien-thuc/goc-chieu", "/tarot", "/tarot/bai/ngoi-sao", "/tarot/kien-thuc/la-nguoc", "/kinh-dich", "/kinh-dich/que/11-dia-thien-thai", "/kinh-dich/kien-thuc/bat-quai", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/kien-thuc/bat-trach", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/tu-tuong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/kien-thuc/que-kinh-dich-sim", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/kien-thuc/mau-xe-hop-menh", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/kieng-huy", "/lich-van-nien", "/lich-van-nien/ngay-tot", "/lich-van-nien/tiet-khi", "/lich-van-nien/kien-thuc/hoang-dao-hac-dao", "/kien-thuc"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   }
 });
 
-test("mọi liên kết nội bộ trên Dashboard đều mở được", async ({ page, request }) => {
+test("mọi liên kết nội bộ trên Trang chủ đều mở được", async ({ page, request }) => {
   await page.goto("/");
   const hrefs = await page.locator("a[href^='/']").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!.split("#")[0]))]);
   expect(hrefs.length).toBeGreaterThan(15);
@@ -533,7 +584,7 @@ test("không tràn ngang và không có lỗi tiếp cận nghiêm trọng", asy
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${label} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
   };
-  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/bat-tu/lap-la-so", "/bat-tu/kien-thuc/tang-can", "/than-so-hoc", "/than-so-hoc/tinh", "/than-so-hoc/kien-thuc/con-so-chu-dao", "/tinh-duyen", "/tinh-duyen/xem", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/lap-ban-do", "/chiem-tinh/kien-thuc/12-cung-hoang-dao", "/tarot", "/tarot/rut-bai", "/tarot/bai", "/tarot/bai/10-kiem", "/tarot/kien-thuc/cac-trai-bai", "/kinh-dich", "/kinh-dich/gieo-que", "/kinh-dich/que", "/kinh-dich/que/1-thuan-can", "/kinh-dich/kien-thuc/64-que", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/cung-menh", "/phong-thuy/kien-thuc/xac-dinh-huong-nha", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/bo-tri", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/cay-xanh-van-phong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/dau-so", "/sim-so/kien-thuc/dau-so-nha-mang", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/mau-xe", "/bien-so-xe/kien-thuc/cac-dang-bien-dep", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/phan-tich", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/han-viet-trong-ten", "/dieu-khoan", "/dang-nhap"]) {
+  for (const path of ["/", "/tu-vi", "/tu-vi/lap-la-so", "/tu-vi/kien-thuc/ngu-hanh", "/tra-cuu", "/bat-tu", "/bat-tu/lap-la-so", "/bat-tu/kien-thuc/tang-can", "/than-so-hoc", "/than-so-hoc/tinh", "/than-so-hoc/kien-thuc/con-so-chu-dao", "/tinh-duyen", "/tinh-duyen/xem", "/tinh-duyen/kien-thuc/cung-phi-bat-trach", "/chiem-tinh", "/chiem-tinh/lap-ban-do", "/chiem-tinh/kien-thuc/12-cung-hoang-dao", "/tarot", "/tarot/rut-bai", "/tarot/bai", "/tarot/bai/10-kiem", "/tarot/kien-thuc/cac-trai-bai", "/kinh-dich", "/kinh-dich/gieo-que", "/kinh-dich/que", "/kinh-dich/que/1-thuan-can", "/kinh-dich/kien-thuc/64-que", "/phong-thuy", "/phong-thuy/xem-huong", "/phong-thuy/nguyen-tac", "/phong-thuy/cung-menh", "/phong-thuy/kien-thuc/xac-dinh-huong-nha", "/phong-thuy-van-phong", "/phong-thuy-van-phong/ban-lam-viec", "/phong-thuy-van-phong/bo-tri", "/phong-thuy-van-phong/cay-hop-menh", "/phong-thuy-van-phong/kien-thuc/cay-xanh-van-phong", "/sim-so", "/sim-so/xem-sim", "/sim-so/y-nghia", "/sim-so/dau-so", "/sim-so/kien-thuc/dau-so-nha-mang", "/bien-so-xe", "/bien-so-xe/xem-bien", "/bien-so-xe/ma-tinh", "/bien-so-xe/mau-xe", "/bien-so-xe/kien-thuc/cac-dang-bien-dep", "/dat-ten", "/dat-ten/goi-y", "/dat-ten/phan-tich", "/dat-ten/tu-dien", "/dat-ten/kien-thuc/han-viet-trong-ten", "/lich-van-nien", "/lich-van-nien/xem-ngay", "/lich-van-nien/ngay-tot", "/lich-van-nien/tiet-khi", "/lich-van-nien/ngay-le", "/lich-van-nien/kien-thuc/nhi-thap-bat-tu", "/dieu-khoan", "/dang-nhap"]) {
     await page.goto(path);
     await check(path);
   }
@@ -605,6 +656,15 @@ test("không tràn ngang và không có lỗi tiếp cận nghiêm trọng", asy
   await page.getByRole("button", { name: "Phân tích tên" }).click();
   await expect(page.getByRole("heading", { name: "Âm điệu" })).toBeVisible();
   await check("/dat-ten/phan-tich (kết quả)");
+  await page.goto("/lich-van-nien/xem-ngay");
+  await page.getByLabel("Ngày dương lịch").fill("17/02/2026");
+  await page.getByRole("button", { name: "Xem ngày" }).click();
+  await expect(page.getByRole("article", { name: "Ngày 17/02/2026" })).toBeVisible();
+  await check("/lich-van-nien/xem-ngay (kết quả)");
+  await page.goto("/lich-van-nien/ngay-tot");
+  await page.getByRole("button", { name: "Tìm ngày" }).click();
+  await expect(page.getByRole("heading", { name: /ngày hợp việc/ })).toBeVisible();
+  await check("/lich-van-nien/ngay-tot (kết quả)");
 });
 
 test("điều hướng trên di động và thu gọn trên desktop", async ({ page, isMobile }) => {

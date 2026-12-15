@@ -11,10 +11,11 @@ import { OFFICE_ARTICLES } from "@/modules/phong-thuy-van-phong/knowledge/articl
 import { SIM_ARTICLES } from "@/modules/sim-so/knowledge/articles-index";
 import { PLATE_ARTICLES } from "@/modules/bien-so-xe/knowledge/articles-index";
 import { NAMING_ARTICLES } from "@/modules/dat-ten/knowledge/articles-index";
+import { CALENDAR_ARTICLES } from "@/modules/lich-van-nien/knowledge/articles-index";
 import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
 
-export const metadata = pageMeta("Kiến thức huyền học", "Bài viết nền tảng về Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, xem tuổi vợ chồng, chiêm tinh phương Tây, tarot, Kinh Dịch, phong thủy nhà cửa, văn phòng, ý nghĩa sim số, biển số xe và cách đặt tên.", "/kien-thuc");
+export const metadata = pageMeta("Kiến thức huyền học", "Bài viết nền tảng về Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, xem tuổi vợ chồng, chiêm tinh phương Tây, tarot, Kinh Dịch, phong thủy nhà cửa, văn phòng, ý nghĩa sim số, biển số xe, cách đặt tên và lịch vạn niên.", "/kien-thuc");
 
 const TOPICS = [
   { title: "Tử Vi Đẩu Số", href: "/tu-vi/kien-thuc", base: "/tu-vi/kien-thuc", list: ARTICLES },
@@ -29,6 +30,7 @@ const TOPICS = [
   { title: "Sim số", href: "/sim-so/kien-thuc", base: "/sim-so/kien-thuc", list: SIM_ARTICLES },
   { title: "Biển số xe", href: "/bien-so-xe/kien-thuc", base: "/bien-so-xe/kien-thuc", list: PLATE_ARTICLES },
   { title: "Đặt tên", href: "/dat-ten/kien-thuc", base: "/dat-ten/kien-thuc", list: NAMING_ARTICLES },
+  { title: "Lịch vạn niên", href: "/lich-van-nien/kien-thuc", base: "/lich-van-nien/kien-thuc", list: CALENDAR_ARTICLES },
 ];
 
 export default function KnowledgeHub() {

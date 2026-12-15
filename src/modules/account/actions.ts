@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { SITE } from "@/config/site";
+import { sendConfirmEmail, sendPasswordResetEmail } from "@/lib/mail/templates";
+import { isMailConfigured } from "@/lib/mail/mailer";
 import { TOO_MANY, rateLimit } from "@/lib/security/rate-limit";
+import { getAdminAuth } from "@/lib/supabase/admin";
 import { getServerClient, getSession } from "@/lib/supabase/server";
 import { safePath } from "./safe-path";
 
@@ -14,7 +17,21 @@ const NOT_CONFIGURED = "Chức năng tài khoản chưa được cấu hình tr�
 const email = z.email("Email chưa đúng định dạng.").max(254);
 const password = z.string().min(8, "Mật khẩu cần ít nhất 8 ký tự.").max(72, "Mật khẩu tối đa 72 ký tự.");
 const firstError = (e: z.ZodError): FormState => ({ error: e.issues[0].message });
-const callback = (next: string) => `${SITE.url}/auth/confirm?tiep=${encodeURIComponent(next)}`;
+const MAIL_NOT_CONFIGURED = "Chức năng gửi email chưa được cấu hình trên website này.";
+/** Liên kết trong email: /auth/confirm kiểm tra token_hash rồi chuyển tới trang `next`. */
+const confirmLink = (tokenHash: string, type: "signup" | "recovery", next: string) =>
+  `${SITE.url}/auth/confirm?${new URLSearchParams({ token_hash: tokenHash, type, tiep: next })}`;
+/** Ghi lỗi gửi mail mà không lộ cấu hình hay mật khẩu SMTP. */
+const logMailError = (what: string, e: unknown) => console.error(`Không gửi được email ${what}:`, (e as { code?: string })?.code ?? "unknown");
+
+/** Client đặc quyền chỉ để tạo liên kết; email do Mệnh An tự gửi qua SMTP. */
+async function mailAuth() {
+  if (!(await rateLimit("auth", 10, 60_000))) return { error: TOO_MANY } as const;
+  const admin = getAdminAuth();
+  if (!admin) return { error: NOT_CONFIGURED } as const;
+  if (!isMailConfigured()) return { error: MAIL_NOT_CONFIGURED } as const;
+  return { admin } as const;
+}
 
 async function authClient(): Promise<{ error: string } | { supabase: NonNullable<Awaited<ReturnType<typeof getServerClient>>> }> {
   if (!(await rateLimit("auth", 10, 60_000))) return { error: TOO_MANY };
@@ -32,30 +49,53 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   redirect(safePath(form.get("tiep")));
 }
 
+const SIGNED_UP = "Hãy mở email để xác minh tài khoản. Nếu email này đã đăng ký trước đó, bạn có thể đăng nhập ngay.";
+
 export async function signUp(_prev: FormState, form: FormData): Promise<FormState> {
   const parsed = z.object({ email, password }).safeParse(Object.fromEntries(form));
   if (!parsed.success) return firstError(parsed.error);
+  if (form.get("password_confirm") !== parsed.data.password) return { error: "Hai lần nhập mật khẩu chưa khớp." };
   if (form.get("consent") !== "on") return { error: "Bạn cần đồng ý với điều khoản và chính sách bảo mật để tạo tài khoản." };
-  const c = await authClient();
-  if ("error" in c) return c;
-  const { error } = await c.supabase.auth.signUp({ ...parsed.data, options: { emailRedirectTo: callback("/ho-so-cua-toi") } });
-  if (error) return { error: error.code === "weak_password" ? "Mật khẩu này dễ đoán, hãy chọn mật khẩu mạnh hơn." : "Chưa tạo được tài khoản. Vui lòng thử lại sau." };
-  // Không tiết lộ email đã tồn tại hay chưa.
-  return { success: "Hãy mở email để xác minh tài khoản. Nếu email này đã đăng ký trước đó, bạn có thể đăng nhập ngay." };
+  const c = await mailAuth();
+  if ("error" in c) return { error: c.error };
+  const { data, error } = await c.admin.generateLink({ type: "signup", email: parsed.data.email, password: parsed.data.password });
+  if (error) {
+    if (error.code === "weak_password") return { error: "Mật khẩu này dễ đoán, hãy chọn mật khẩu mạnh hơn." };
+    // Email đã có tài khoản: trả cùng thông báo để không tiết lộ email nào đã đăng ký.
+    if (error.code === "email_exists" || error.code === "user_already_exists" || /already/i.test(error.message)) return { success: SIGNED_UP };
+    return { error: "Chưa tạo được tài khoản. Vui lòng thử lại sau." };
+  }
+  try {
+    await sendConfirmEmail(parsed.data.email, confirmLink(data.properties.hashed_token, "signup", "/ho-so-cua-toi"));
+  } catch (e) {
+    logMailError("xác nhận", e);
+    return { error: "Chưa gửi được email xác nhận. Vui lòng thử lại sau ít phút." };
+  }
+  return { success: SIGNED_UP };
 }
 
 export async function requestPasswordReset(_prev: FormState, form: FormData): Promise<FormState> {
   const parsed = email.safeParse(form.get("email"));
   if (!parsed.success) return firstError(parsed.error);
-  const c = await authClient();
-  if ("error" in c) return c;
-  await c.supabase.auth.resetPasswordForEmail(parsed.data, { redirectTo: callback("/dat-lai-mat-khau") });
+  const c = await mailAuth();
+  if ("error" in c) return { error: c.error };
+  // Email không tồn tại thì generateLink báo lỗi; vẫn trả cùng thông báo để không lộ tài khoản.
+  const { data, error } = await c.admin.generateLink({ type: "recovery", email: parsed.data });
+  if (!error) {
+    try {
+      await sendPasswordResetEmail(parsed.data, confirmLink(data.properties.hashed_token, "recovery", "/dat-lai-mat-khau"));
+    } catch (e) {
+      logMailError("đặt lại mật khẩu", e);
+      return { error: "Chưa gửi được email. Vui lòng thử lại sau ít phút." };
+    }
+  }
   return { success: "Nếu email này có tài khoản, bạn sẽ nhận được liên kết đặt lại mật khẩu." };
 }
 
 export async function updatePassword(_prev: FormState, form: FormData): Promise<FormState> {
   const parsed = password.safeParse(form.get("password"));
   if (!parsed.success) return firstError(parsed.error);
+  if (form.get("password_confirm") !== parsed.data) return { error: "Hai lần nhập mật khẩu chưa khớp." };
   const { supabase, user } = await getSession();
   if (!supabase) return { error: NOT_CONFIGURED };
   if (!user) return { error: "Liên kết đã hết hạn. Hãy yêu cầu đặt lại mật khẩu lần nữa." };

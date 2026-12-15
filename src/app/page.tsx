@@ -112,7 +112,7 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <section id="dich-vu" className="pt-16">
           <h2 className="text-3xl sm:text-4xl">Mười hai danh mục</h2>
-          <p className="mt-2 max-w-prose text-soft">Tử Vi Đẩu Số, Bát Tự, Thần số học, Tình duyên, Chiêm tinh, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe và Đặt tên đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
+          <p className="mt-2 max-w-prose text-soft">Tử Vi Đẩu Số, Bát Tự, Thần số học, Tình duyên, Chiêm tinh, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe, Đặt tên và Lịch vạn niên đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <li className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
               <div className="parchment old-frame group relative flex h-full flex-col gap-6 overflow-hidden rounded-sm p-7 shadow-lift sm:flex-row sm:items-center sm:p-9">

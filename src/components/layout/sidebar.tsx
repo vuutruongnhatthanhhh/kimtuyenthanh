@@ -11,7 +11,7 @@ import { useUser } from "./use-user";
 
 export function Brand({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Mệnh An, về Dashboard">
+    <Link href="/" className="flex items-center gap-3" aria-label="Mệnh An, về Trang chủ">
       <svg viewBox="0 0 40 40" className="size-9 shrink-0 text-gold" fill="none" stroke="currentColor" aria-hidden="true">
         <circle cx="20" cy="20" r="18.5" strokeWidth="1.2" />
         <circle cx="20" cy="20" r="14" strokeWidth=".6" strokeDasharray="1.5 2.5" />

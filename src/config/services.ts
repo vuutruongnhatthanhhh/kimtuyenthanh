@@ -22,7 +22,7 @@ export const SERVICES: Service[] = [
   { slug: "than-so-hoc", name: "Thần số học", category: "huyen-hoc", status: "active", onDashboard: true, short: "Ý nghĩa các con số từ ngày sinh và họ tên.", about: "" },
   { slug: "tinh-duyen", name: "Tình duyên – Hôn nhân", category: "huyen-hoc", status: "active", onDashboard: true, short: "Đặt hai lá số cạnh nhau để cùng suy ngẫm.", about: "" },
   { slug: "phong-thuy", name: "Phong thủy", category: "phong-thuy", status: "active", onDashboard: true, short: "Hướng nhà, bố cục và không gian sống.", about: "" },
-  soon("lich-van-nien", "Lịch vạn niên", "tien-ich", "Lịch âm dương và can chi từng ngày.", "Lịch tháng đầy đủ âm dương, kèm tiết khí. Trong lúc chờ, bạn có thể đổi ngày âm dương ở trang Tra cứu nhanh."),
+  { slug: "lich-van-nien", name: "Lịch vạn niên", category: "tien-ich", status: "active", onDashboard: true, short: "Lịch âm dương, can chi, ngày giờ hoàng đạo và chọn ngày tốt.", about: "" },
   { slug: "dat-ten", name: "Đặt tên", category: "phong-thuy", status: "active", onDashboard: true, short: "Gợi ý tên theo ngũ hành và nghĩa Hán Việt.", about: "" },
   { slug: "chiem-tinh", name: "Chiêm tinh học", category: "huyen-hoc", status: "active", onDashboard: true, short: "Bản đồ sao phương Tây lúc bạn chào đời.", about: "" },
   { slug: "kinh-dich", name: "Kinh Dịch", category: "huyen-hoc", status: "active", onDashboard: true, short: "Sáu mươi tư quẻ và lời khuyên của người xưa.", about: "" },

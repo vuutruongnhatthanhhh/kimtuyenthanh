@@ -6,7 +6,7 @@ insert into public.services (slug, name, category, description, status, display_
   ('than-so-hoc', 'Thần số học', 'huyen-hoc', 'Ý nghĩa các con số từ ngày sinh và họ tên.', 'active', 20, true),
   ('tinh-duyen', 'Tình duyên – Hôn nhân', 'huyen-hoc', 'Đặt hai lá số cạnh nhau để cùng suy ngẫm.', 'active', 30, true),
   ('phong-thuy', 'Phong thủy', 'phong-thuy', 'Hướng nhà, bố cục và không gian sống.', 'active', 40, true),
-  ('lich-van-nien', 'Lịch vạn niên', 'tien-ich', 'Lịch âm dương và can chi từng ngày.', 'coming_soon', 50, true),
+  ('lich-van-nien', 'Lịch vạn niên', 'tien-ich', 'Lịch âm dương, can chi, ngày giờ hoàng đạo và chọn ngày tốt.', 'active', 50, true),
   ('dat-ten', 'Đặt tên', 'phong-thuy', 'Gợi ý tên theo ngũ hành và nghĩa Hán Việt.', 'active', 60, true),
   ('chiem-tinh', 'Chiêm tinh học', 'huyen-hoc', 'Bản đồ sao phương Tây lúc bạn chào đời.', 'active', 70, true),
   ('kinh-dich', 'Kinh Dịch', 'huyen-hoc', 'Sáu mươi tư quẻ và lời khuyên của người xưa.', 'active', 80, true),

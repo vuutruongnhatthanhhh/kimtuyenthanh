@@ -1,6 +1,6 @@
 # Mệnh An
 
-Thấu hiểu bản thân – Sống đời an nhiên. Nền tảng huyền học tự phục vụ; hiện có Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, Tình duyên – Hôn nhân, Chiêm tinh học, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe và Đặt tên.
+Thấu hiểu bản thân – Sống đời an nhiên. Nền tảng huyền học tự phục vụ; hiện có Tử Vi Đẩu Số, Bát Tự – Tứ Trụ, Thần số học, Tình duyên – Hôn nhân, Chiêm tinh học, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe, Đặt tên và Lịch vạn niên.
 
 ```bash
 npm install
@@ -25,5 +25,6 @@ Chạy được ngay không cần cấu hình. Để bật tài khoản và lưu
 - [Sim số](docs/sim-so.md)
 - [Biển số xe](docs/bien-so-xe.md)
 - [Đặt tên](docs/dat-ten.md)
+- [Lịch vạn niên](docs/lich-van-nien.md)
 - [Nguồn và thẩm định nội dung](docs/knowledge-sources.md)
 - [Lộ trình](docs/roadmap.md)

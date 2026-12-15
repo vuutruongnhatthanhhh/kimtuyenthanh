@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
+import { PasswordField } from "@/components/ui/password-field";
 import { requestPasswordReset, signIn, signUp, updatePassword, type FormState } from "../actions";
 
 type Mode = "sign-in" | "sign-up" | "forgot" | "reset";
@@ -23,7 +24,10 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       {next && <input type="hidden" name="tiep" value={next} />}
       {mode !== "reset" && <TextField label="Email" name="email" type="email" autoComplete="email" required />}
       {mode !== "forgot" && (
-        <TextField label={mode === "reset" ? "Mật khẩu mới" : "Mật khẩu"} name="password" type="password" required minLength={mode === "sign-in" ? 1 : 8} maxLength={72} autoComplete={mode === "sign-in" ? "current-password" : "new-password"} hint={mode === "sign-in" ? undefined : "Ít nhất 8 ký tự."} />
+        <PasswordField label={mode === "reset" ? "Mật khẩu mới" : "Mật khẩu"} name="password" required minLength={mode === "sign-in" ? 1 : 8} maxLength={72} autoComplete={mode === "sign-in" ? "current-password" : "new-password"} hint={mode === "sign-in" ? undefined : "Ít nhất 8 ký tự."} />
+      )}
+      {(mode === "sign-up" || mode === "reset") && (
+        <PasswordField label={mode === "reset" ? "Nhập lại mật khẩu mới" : "Nhập lại mật khẩu"} name="password_confirm" required minLength={8} maxLength={72} autoComplete="new-password" />
       )}
       {mode === "sign-up" && (
         <label className="flex gap-3 text-sm text-soft">

@@ -31,10 +31,12 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
 
 12. *Authentication → URL Configuration*: đặt **Site URL** là địa chỉ website, thêm vào **Redirect URLs** `http://localhost:3000/**` và `https://<tên-miền>/**`.
 13. *Authentication → Sign In / Providers → Email*: bật **Confirm email**; độ dài mật khẩu tối thiểu 8. Nên bật bảo vệ mật khẩu bị lộ nếu gói cước có.
-14. Cấu hình SMTP riêng trước khi mở cho khách, vì dịch vụ thư mặc định của Supabase bị giới hạn rất thấp và chỉ để thử nghiệm.
-    Nếu muốn liên kết mở được trên thiết bị khác thiết bị đăng ký, sửa mẫu thư:
-    - Confirm signup: `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email`
-    - Reset password: `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery`
+14. Email do website tự gửi bằng nodemailer, **không dùng email của Supabase** (giống dự án TJDiscipline):
+    - Server gọi `auth.admin.generateLink` (type `signup` hoặc `recovery`) để lấy `hashed_token`. Supabase không gửi thư nào.
+    - Website gửi thư (mẫu ở `src/lib/mail/templates.ts`) với liên kết `/auth/confirm?token_hash=…&type=…&tiep=…`. Trang này gọi `verifyOtp` rồi chuyển tới hồ sơ hoặc trang đặt lại mật khẩu. Liên kết mở được trên mọi thiết bị.
+    - Cần trong `.env` (chỉ phía server, không đặt tiền tố NEXT_PUBLIC): `SUPABASE_SECRET_KEY` hoặc `SUPABASE_SERVICE_ROLE_KEY`, và `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`. Thiếu một trong hai nhóm này thì đăng ký và quên mật khẩu báo "chưa được cấu hình", website vẫn build và chạy.
+    - Key đặc quyền chỉ dùng cho `generateLink` (`src/lib/supabase/admin.ts`). Mọi truy vấn dữ liệu vẫn đi qua phiên người dùng và RLS.
+    - Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_PASS` là App Password (mật khẩu ứng dụng), không phải mật khẩu đăng nhập Gmail.
 
 ## Kiểm tra và đưa lên production
 

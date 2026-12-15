@@ -16,6 +16,7 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 | `src/modules/sim-so` | Sim số, xem [sim-so.md](sim-so.md). Chạy trên trình duyệt; dùng lại quẻ của `kinh-dich`, nạp âm của `lich`. |
 | `src/modules/bien-so-xe` | Biển số xe, xem [bien-so-xe.md](bien-so-xe.md). Chạy trên trình duyệt; dùng lại engine và component của `sim-so`. |
 | `src/modules/dat-ten` | Đặt tên, xem [dat-ten.md](dat-ten.md). Chạy trên trình duyệt; dùng nạp âm của `lich`, quan hệ ngũ hành của `sim-so`, con số tên của `than-so-hoc`. |
+| `src/modules/lich-van-nien` | Lịch vạn niên, xem [lich-van-nien.md](lich-van-nien.md). Lịch tháng, trực, sao, hoàng đạo, tiết khí, ngày lễ, chọn ngày; dựng trên `lich`. |
 | `src/modules/tinh-duyen` | So hai người, xem [tinh-duyen.md](tinh-duyen.md). Dùng lại bộ tính Bát Tự và Thần số học. |
 | `src/modules/than-so-hoc` | Thần số học, xem [than-so-hoc.md](than-so-hoc.md). Tính trên trình duyệt, không có server action. |
 | `src/modules/account` | Đăng nhập, đăng ký, tài khoản. |
@@ -33,7 +34,7 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 
 ## Quyết định chính
 
-- **Không dùng key đặc quyền.** Mọi truy vấn mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
+- **Key đặc quyền chỉ để tạo liên kết email.** `src/lib/supabase/admin.ts` chỉ mở `auth.admin` cho `generateLink` (xác nhận đăng ký, đặt lại mật khẩu); thư do `src/lib/mail` gửi qua SMTP bằng nodemailer. Mọi truy vấn dữ liệu mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
 - **Cách ly bằng database.** Ngoài RLS còn có khóa ngoại kép `(id, user_id)`, vì kiểm tra khóa ngoại của PostgreSQL bỏ qua RLS.
 - **Danh mục dịch vụ** đọc từ `src/config/services.ts`. Bảng `services` đã sẵn sàng nhưng giao diện chưa đọc từ đó; test bảo đảm hai bên khớp nhau.
 
