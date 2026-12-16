@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { BackToTop } from "./back-to-top";
 import { Header } from "./header";
 import { Brand, Sidebar, SidebarContent } from "./sidebar";
 
@@ -35,9 +36,10 @@ export function AppShell({ children, footer }: { children: ReactNode; footer: Re
             </Dialog.Root>
           }
         />
-        <main id="noi-dung" className="flex-1">{children}</main>
+        <main id="noi-dung" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         {footer}
       </div>
+      <BackToTop />
     </>
   );
 }

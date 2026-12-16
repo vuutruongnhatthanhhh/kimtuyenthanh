@@ -392,6 +392,17 @@ test("Lịch vạn niên: tiết khí và ngày lễ theo năm", async ({ page }
   await expect(page.getByText("Quốc khánh")).toHaveCount(0);
 });
 
+test("nút về đầu trang hiện khi cuộn xuống và đưa về đầu", async ({ page }) => {
+  await page.goto("/lich-van-nien/kien-thuc/can-chi");
+  const btn = page.getByRole("button", { name: "Về đầu trang" });
+  await expect(btn).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(btn).toBeHidden();
+});
+
 test("Chiêm tinh: lập bản đồ sao và đọc các phần", async ({ page }) => {
   await page.goto("/chiem-tinh");
   await page.getByRole("link", { name: "Lập bản đồ sao" }).first().click();
