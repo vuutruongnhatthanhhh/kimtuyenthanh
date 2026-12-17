@@ -27,4 +27,4 @@ Chạy được ngay không cần cấu hình. Để bật tài khoản và lưu
 - [Đặt tên](docs/dat-ten.md)
 - [Lịch vạn niên](docs/lich-van-nien.md)
 - [Nguồn và thẩm định nội dung](docs/knowledge-sources.md)
-- [Lộ trình](docs/roadmap.md)
+- [Lộ trình](docs/roadmap.md).
