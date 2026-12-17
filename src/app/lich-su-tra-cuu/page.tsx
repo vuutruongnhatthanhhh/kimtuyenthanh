@@ -1,6 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 
-/** Lịch sử tra cứu đã gộp vào Hồ sơ của tôi: lá số đã lưu hiện trong trang của từng người. */
+/** Lịch sử tra cứu đã bỏ: mọi thứ nằm ở Hồ sơ của tôi. */
 export default function Moved() {
   permanentRedirect("/ho-so-cua-toi");
 }

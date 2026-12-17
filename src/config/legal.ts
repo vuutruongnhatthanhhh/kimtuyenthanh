@@ -19,7 +19,6 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       { h: "Tài khoản", p: ["Bạn không cần tài khoản để lập lá số. Nếu tạo tài khoản, hãy giữ mật khẩu an toàn và dùng email của chính bạn."] },
       { h: "Thông tin của người khác", p: ["Chỉ nhập và lưu ngày giờ sinh của người khác khi họ đồng ý."] },
       { h: "Sử dụng hợp lý", p: ["Không dùng công cụ tự động để gửi yêu cầu ồ ạt, không tìm cách truy cập dữ liệu của người khác, không dùng nội dung để đe dọa hay trục lợi."] },
-      { h: "Thay đổi", p: ["Khi bộ quy tắc tính được nâng cấp, các lá số đã lưu vẫn giữ nguyên như lúc lưu."] },
     ],
   },
   "chinh-sach-bao-mat": {
@@ -28,10 +27,10 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     sections: [
       { h: "Khi bạn lập lá số mà không đăng nhập", p: ["Ngày giờ sinh được gửi tới máy chủ để tính rồi trả kết quả về. Chúng tôi không lưu lại, không ghi vào nhật ký, không đưa vào đường dẫn và không ghi vào bộ nhớ lâu dài của trình duyệt. Tải lại trang là mất."] },
       { h: "Công cụ tính trên trình duyệt", p: ["Một số công cụ (Thần số học, Tarot, Kinh Dịch, Phong thủy, Sim số, Biển số xe, Đặt tên, Lịch vạn niên…) tính hoàn toàn trên máy bạn. Ngày sinh, năm sinh, câu hỏi, họ tên, số điện thoại và biển số bạn nhập vào các công cụ này không được gửi tới máy chủ, không đưa vào đường dẫn và không lưu lại."] },
-      { h: "Khi bạn chọn lưu", p: ["Chúng tôi chỉ lưu sau khi bạn bấm đồng ý. Dữ liệu gồm họ tên trong hồ sơ, quan hệ với bạn (bản thân, con, bố mẹ…), ngày giờ sinh, nơi sinh nếu bạn nhập, giới tính dùng để tính, cùng các lá số và báo cáo bạn chọn lưu. Mục đích duy nhất là để bạn mở lại các công cụ mà không phải nhập lại. Kết quả xem từ hồ sơ được tính lại mỗi lần mở và không được lưu thêm.", "Mỗi tài khoản chỉ đọc được dữ liệu của chính mình; quy tắc này được thực thi ngay trong cơ sở dữ liệu."] },
+      { h: "Khi bạn chọn lưu", p: ["Chúng tôi chỉ lưu sau khi bạn bấm đồng ý. Dữ liệu gồm họ tên trong hồ sơ, quan hệ với bạn (bản thân, con, bố mẹ…), ngày giờ sinh, nơi sinh nếu bạn nhập, giới tính dùng để tính. Mục đích duy nhất là để bạn mở lại các công cụ mà không phải nhập lại. Kết quả xem từ hồ sơ (lá số, các con số, hướng nhà…) được tính lại mỗi lần mở và không được lưu.", "Mỗi tài khoản chỉ đọc được dữ liệu của chính mình; quy tắc này được thực thi ngay trong cơ sở dữ liệu."] },
       { h: "Tài khoản", p: ["Chúng tôi lưu email để đăng nhập. Mật khẩu do dịch vụ xác thực Supabase xử lý và chúng tôi không đọc được. Email xác nhận đăng ký và đặt lại mật khẩu được gửi từ hộp thư của Kim Tuyền Thanh qua máy chủ thư (SMTP); địa chỉ email của bạn chỉ được dùng để gửi những thư đó. Trình duyệt giữ cookie phiên đăng nhập, không có cookie quảng cáo."] },
       { h: "Chia sẻ", p: ["Chúng tôi không bán dữ liệu và không gửi ngày giờ sinh cho dịch vụ AI bên thứ ba. Khi bật lưu trữ, dữ liệu nằm trên hạ tầng của Supabase."] },
-      { h: "Quyền của bạn", p: ["Bạn sửa hoặc xóa được từng hồ sơ, từng lá số bất cứ lúc nào; xóa một hồ sơ sẽ xóa luôn các lá số đã lưu của người đó. Trong phần Cài đặt tài khoản, bạn có thể xóa toàn bộ dữ liệu và yêu cầu xóa tài khoản."] },
+      { h: "Quyền của bạn", p: ["Bạn sửa hoặc xóa được từng hồ sơ bất cứ lúc nào. Trong phần Cài đặt tài khoản, bạn có thể xóa toàn bộ dữ liệu và yêu cầu xóa tài khoản."] },
     ],
   },
   "chinh-sach-thanh-toan": {

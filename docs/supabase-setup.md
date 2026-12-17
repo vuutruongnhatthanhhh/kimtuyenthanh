@@ -42,7 +42,7 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
 
 15. Kiểm tra trên project thật:
     - *Advisors → Security* không báo bảng thiếu RLS.
-    - Đăng ký hai tài khoản A và B. A lưu một lá số. B mở `/bao-cao-cua-toi/<id của A>` phải nhận trang không tìm thấy.
+    - Đăng ký hai tài khoản A và B. A tạo một hồ sơ. B mở `/ho-so-cua-toi/<id hồ sơ của A>` phải nhận trang không tìm thấy.
     - Xóa lá số, đặt lại mật khẩu, yêu cầu xóa tài khoản đều hoạt động.
     - Sinh lại kiểu dữ liệu: `npx supabase gen types typescript --linked > src/types/database.types.ts`, rồi chạy `npm run typecheck`.
 16. Trên dịch vụ hosting, điền cùng các biến ở bước 6 và `NEXT_PUBLIC_APP_URL=https://<tên-miền>`, **sau đó build lại**.

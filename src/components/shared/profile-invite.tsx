@@ -14,9 +14,9 @@ export function ProfileInvite() {
   return (
     <section className="candle mt-20 grid gap-8 border-y border-gold/30 bg-umber/70 px-6 py-10 [--candle-x:15%] sm:px-10 md:grid-cols-[1.3fr_1fr] md:items-center">
       <div>
-        <h2 className="text-3xl">{user ? "Chào bạn trở lại" : "Giữ lá số cho lần đọc sau"}</h2>
+        <h2 className="text-3xl">{user ? "Chào bạn trở lại" : "Lưu hồ sơ cho cả nhà"}</h2>
         <p className="mt-3 max-w-prose text-soft">
-          {user ? "Các hồ sơ và báo cáo của bạn được lưu riêng tư, chỉ tài khoản này xem được." : "Tạo hồ sơ để lưu lá số của bạn và người thân, mở lại bất cứ lúc nào. Không đăng nhập vẫn lập lá số được bình thường."}
+          {user ? "Hồ sơ của bạn và người thân được lưu riêng tư, chỉ tài khoản này xem được." : "Lưu ngày sinh của bạn và người thân một lần, rồi mở mọi công cụ cho từng người mà không phải nhập lại. Không đăng nhập vẫn dùng được bình thường."}
         </p>
       </div>
       {user ? (

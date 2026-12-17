@@ -7,7 +7,6 @@ import { formatDate } from "@/lib/utils";
 import type { DateOnlyReading } from "../services/reading";
 import { useReading } from "./reading-context";
 import { ReadingView } from "./reading-view";
-import { SaveReading } from "./save-reading";
 
 function DateOnly({ reading }: { reading: DateOnlyReading }) {
   const { info } = reading;
@@ -42,5 +41,5 @@ export function ResultPage() {
     );
   }
   if (reading.kind === "date-only") return <DateOnly reading={reading} />;
-  return <ReadingView reading={reading} actions={<SaveReading reading={reading} />} />;
+  return <ReadingView reading={reading} />;
 }

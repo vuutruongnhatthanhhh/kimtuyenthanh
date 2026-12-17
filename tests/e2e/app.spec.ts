@@ -550,9 +550,6 @@ test("chưa kết nối Supabase: báo rõ, không giả lập", async ({ page }
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Tài khoản chưa được cấu hình" })).toBeVisible();
   }
-  await castChart(page);
-  await page.getByRole("button", { name: "Lưu lá số" }).click();
-  await expect(page.getByRole("dialog").getByText("chưa được cấu hình")).toBeVisible();
 });
 
 test("tra cứu: đổi lịch", async ({ page }) => {

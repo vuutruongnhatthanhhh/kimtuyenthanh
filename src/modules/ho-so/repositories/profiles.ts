@@ -1,12 +1,12 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { placeById } from "@/modules/chiem-tinh/engine/places";
-import { PRIVACY_POLICY_VERSION } from "@/modules/tu-vi/repositories/charts";
 import type { Database, Json } from "@/types/database.types";
 import { solarOf, toProfile, type Profile } from "../domain/profile";
 import { splitDmy, splitTime, type ProfileInput } from "../schemas/profile";
 
 type Db = SupabaseClient<Database>;
+export const PRIVACY_POLICY_VERSION = "2026-12";
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /** Chuyển dữ liệu form (đã kiểm tra) thành các cột của birth_profiles. Quan hệ và nơi sinh nằm trong calculation_options. */
@@ -62,15 +62,8 @@ export async function updateProfile(db: Db, id: string, v: ProfileInput): Promis
   return !error;
 }
 
-/** Xóa hồ sơ cùng các lá số đã lưu của người đó (báo cáo đi theo lá số). */
+/** Xóa hồ sơ. Lá số Tử Vi còn sót từ chức năng lưu cũ (nếu có) của người đó cũng được xóa theo. */
 export async function deleteProfile(db: Db, id: string) {
   await db.from("astrology_charts").delete().eq("birth_profile_id", id);
   await db.from("birth_profiles").delete().eq("id", id);
-}
-
-export async function listChartsOf(db: Db, profileId: string | null) {
-  const q = db.from("astrology_charts").select("id, created_at, input_snapshot").order("created_at", { ascending: false }).limit(50);
-  const { data, error } = await (profileId ? q.eq("birth_profile_id", profileId) : q.is("birth_profile_id", null));
-  if (error) throw new Error("Không đọc được danh sách lá số.");
-  return data;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useBazi } from "@/modules/bat-tu/components/bazi-context";
 import { createBazi } from "@/modules/bat-tu/services/actions";
@@ -15,6 +15,9 @@ import { useReading } from "@/modules/tu-vi/components/reading-context";
 import { readingFromProfile } from "@/modules/tu-vi/services/actions";
 import { dmy, relationshipLabel, toBirthInput, type Profile } from "../domain/profile";
 import { useSetPrefill, type Prefill } from "./prefill-context";
+
+/** Tải trước các trang đích để bấm là chuyển ngay. */
+const TARGETS = ["/tu-vi/ket-qua", "/bat-tu/ket-qua", "/than-so-hoc/ket-qua", "/chiem-tinh/ket-qua", "/tinh-duyen/ket-qua", "/tra-cuu", "/dat-ten/phan-tich", "/dat-ten/goi-y", "/phong-thuy/xem-huong", "/phong-thuy-van-phong/ban-lam-viec", "/sim-so/xem-sim", "/bien-so-xe/xem-bien", "/lich-van-nien/ngay-tot"];
 
 const OFFLINE = "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.";
 
@@ -46,6 +49,9 @@ export function ProfileTools({ profile, others, lunarYear }: { profile: Profile;
   const { setChart: setAstro } = useAstro();
   const { setResult: setCompat } = useCompat();
   const setPrefill = useSetPrefill();
+  useEffect(() => {
+    for (const href of TARGETS) router.prefetch(href);
+  }, [router]);
 
   const run = (key: string, job: () => Promise<string | null>) => {
     setError(undefined);

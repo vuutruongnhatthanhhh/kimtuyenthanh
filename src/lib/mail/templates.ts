@@ -27,7 +27,7 @@ function layout({ preheader, title, intro, button, url, note }: { preheader: str
 
 export async function sendConfirmEmail(to: string, url: string) {
   const subject = `Xác nhận tài khoản ${SITE.name}`;
-  const intro = "Cảm ơn bạn đã tạo tài khoản. Bấm nút dưới đây để xác nhận email và bắt đầu lưu lá số.";
+  const intro = "Cảm ơn bạn đã tạo tài khoản. Bấm nút dưới đây để xác nhận email và bắt đầu lưu hồ sơ.";
   const note = "Liên kết chỉ dùng được một lần và sẽ hết hạn sau một thời gian. Nếu bạn không đăng ký, hãy bỏ qua email này.";
   await sendMail({
     to, subject,

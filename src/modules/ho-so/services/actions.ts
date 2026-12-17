@@ -38,7 +38,7 @@ export async function saveProfile(raw: unknown, id: string | null, consent: bool
   return { ok: true, id };
 }
 
-/** Xóa hồ sơ và các lá số đã lưu của người đó. */
+/** Xóa hồ sơ. */
 export async function removeProfile(form: FormData) {
   const id = uuid.safeParse(form.get("id"));
   const { supabase } = await getSession();

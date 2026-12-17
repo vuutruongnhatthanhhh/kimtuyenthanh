@@ -19,7 +19,7 @@ export default async function EditProfilePage({ params }: { params: Promise<{ id
   const p = await getProfile(session.supabase, id);
   if (!p) notFound();
   return (
-    <Page title="Sửa hồ sơ" lead="Thay đổi được áp dụng cho mọi lần xem sau. Lá số đã lưu trước đó giữ nguyên như lúc lưu.">
+    <Page title="Sửa hồ sơ" lead="Thay đổi được áp dụng cho mọi lần xem sau.">
       <ProfileForm
         id={p.id}
         initial={{ name: p.name, relationship: p.relationship ?? "", gender: p.gender, calendar: p.calendar, date: dmy(p.input), isLeapMonth: p.input.isLeapMonth, time: timeText(p) ?? "", placeId: p.placeId ?? "" }}
