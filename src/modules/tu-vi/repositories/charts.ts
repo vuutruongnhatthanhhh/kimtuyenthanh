@@ -19,7 +19,21 @@ export async function saveChart(db: Db, userId: string, label: string, reading: 
   const consent = await db.from("user_consents").insert({ user_id: userId, consent_type: "store_birth_data", policy_version: PRIVACY_POLICY_VERSION, granted: true });
   if (consent.error) return null;
 
-  const profile = await db
+  // Hồ sơ cùng ngày giờ sinh và giới tính đã có thì gắn lá số vào đó, không tạo người trùng.
+  const birthTime = input.hour === undefined ? null : `${pad2(input.hour)}:${pad2(input.minute ?? 0)}`;
+  const match = db
+    .from("birth_profiles")
+    .select("id")
+    .eq("calendar_type", input.calendar)
+    .eq("input_year", input.year)
+    .eq("input_month", input.month)
+    .eq("input_day", input.day)
+    .eq("is_leap_month", input.isLeapMonth)
+    .eq("gender_for_calculation", input.gender);
+  const found = await (birthTime ? match.eq("birth_time", birthTime) : match.is("birth_time", null)).limit(1).maybeSingle();
+  const reused = found.data?.id ?? null;
+
+  const profile = reused ? { data: { id: reused }, error: null } : await db
     .from("birth_profiles")
     .insert({
       user_id: userId,
@@ -30,7 +44,7 @@ export async function saveChart(db: Db, userId: string, label: string, reading: 
       input_day: input.day,
       is_leap_month: input.isLeapMonth,
       birth_date: `${solar.year}-${pad2(solar.month)}-${pad2(solar.day)}`,
-      birth_time: input.hour === undefined ? null : `${pad2(input.hour)}:${pad2(input.minute ?? 0)}`,
+      birth_time: birthTime,
       birth_place: input.birthPlace || null,
       timezone: input.timezone,
       gender_for_calculation: input.gender,
@@ -57,7 +71,7 @@ export async function saveChart(db: Db, userId: string, label: string, reading: 
     .select("id")
     .single();
   if (chart.error) {
-    await deleteBirthProfile(db, profile.data.id);
+    if (!reused) await deleteBirthProfile(db, profile.data.id);
     return null;
   }
 
@@ -73,7 +87,7 @@ export async function saveChart(db: Db, userId: string, label: string, reading: 
   if (saved.error) {
     // Gỡ phần dở dang để không còn dữ liệu mồ côi.
     await deleteChart(db, chart.data.id);
-    await deleteBirthProfile(db, profile.data.id);
+    if (!reused) await deleteBirthProfile(db, profile.data.id);
     return null;
   }
   return chart.data.id;
@@ -86,12 +100,6 @@ export async function listCharts(db: Db) {
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw new Error("Không đọc được danh sách lá số.");
-  return data;
-}
-
-export async function listBirthProfiles(db: Db) {
-  const { data, error } = await db.from("birth_profiles").select("*").order("created_at", { ascending: false }).limit(100);
-  if (error) throw new Error("Không đọc được danh sách hồ sơ.");
   return data;
 }
 

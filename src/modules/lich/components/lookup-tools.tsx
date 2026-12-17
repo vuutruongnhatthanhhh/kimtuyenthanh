@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { SegmentField, TextField } from "@/components/ui/field";
 import { formatDate, pad2 } from "@/lib/utils";
 import { ELEMENT_NAMES, dayStemBranch, monthStemBranch, nameOf, napAmOf, polarityOf, yearStemBranch } from "../can-chi";
@@ -32,9 +33,13 @@ const ErrorNote = ({ message }: { message: string }) => <p role="alert" classNam
 
 export function LookupTools() {
   const [cal, setCal] = useState<"solar" | "lunar">("solar");
-  const [date, setDate] = useState({ day: "", month: "", year: "" });
+  const pre = usePrefill();
+  const [date, setDate] = useState(() => {
+    const [day = "", month = "", year = ""] = pre?.date.split("/") ?? [];
+    return { day, month, year };
+  });
   const [leap, setLeap] = useState(false);
-  const [year, setYear] = useState("");
+  const [year, setYear] = useState(pre ? String(pre.lunarYear) : "");
 
   const given = date.day !== "" || date.month !== "" || date.year !== "";
   const d: SolarDate = given ? { day: Number(date.day), month: Number(date.month), year: Number(date.year) } : todayVn();
@@ -68,6 +73,7 @@ export function LookupTools() {
 
   return (
     <div>
+      {pre && <div className="mb-8"><PrefillNote prefill={pre} /></div>}
       <Tool
         id="doi-lich"
         title="Đổi ngày âm dương"

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { TOO_MANY, rateLimit } from "@/lib/security/rate-limit";
 import { getSession } from "@/lib/supabase/server";
-import { deleteBirthProfile, deleteChart, getBirthProfileInput, saveChart } from "../repositories/charts";
+import { deleteChart, getBirthProfileInput, saveChart } from "../repositories/charts";
 import { birthInputSchema } from "../schemas/birth-input";
 import { buildReading, knowledgePolicy, type DateOnlyReading, type Reading } from "./reading";
 
@@ -58,17 +58,14 @@ export async function saveReading(raw: unknown, label: string, consent: boolean)
   const inputHash = createHash("sha256").update(JSON.stringify([parsed.data, chart.engineVersion, report.knowledgeVersion, report.policy])).digest("hex");
   const chartId = await saveChart(supabase, user.id, name.data, reading, inputHash);
   if (!chartId) return { ok: false, error: "Chưa lưu được lá số. Vui lòng thử lại." };
-  revalidatePath("/bao-cao-cua-toi");
-  revalidatePath("/ho-so-cua-toi");
+  revalidatePath("/ho-so-cua-toi", "layout");
   return { ok: true, chartId };
 }
 
-async function remove(form: FormData, fn: typeof deleteChart) {
+export async function removeChart(form: FormData) {
   const id = uuid.safeParse(form.get("id"));
   const { supabase } = await getSession();
   if (!id.success || !supabase) return;
-  await fn(supabase, id.data);
-  for (const p of ["/bao-cao-cua-toi", "/ho-so-cua-toi", "/lich-su-tra-cuu"]) revalidatePath(p);
+  await deleteChart(supabase, id.data);
+  revalidatePath("/ho-so-cua-toi", "layout");
 }
-export async function removeChart(form: FormData) { await remove(form, deleteChart); }
-export async function removeBirthProfile(form: FormData) { await remove(form, deleteBirthProfile); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { Button } from "@/components/ui/button";
 import { cn, formatDate } from "@/lib/utils";
 import { BRANCHES, nameOf, yearStemBranch } from "@/modules/lich/can-chi";
@@ -18,7 +19,8 @@ export function GoodDayFinder({ today }: { today: SolarDate }) {
   const [taskId, setTaskId] = useState(TASKS[0].id);
   const [start, setStart] = useState({ month: String(today.month), year: String(today.year) });
   const [months, setMonths] = useState(2);
-  const [birth, setBirth] = useState("");
+  const pre = usePrefill();
+  const [birth, setBirth] = useState(pre ? String(pre.lunarYear) : "");
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -48,6 +50,7 @@ export function GoodDayFinder({ today }: { today: SolarDate }) {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="space-y-6">
+        <PrefillNote prefill={pre} />
         <fieldset>
           <legend className="mb-3 font-display text-2xl">Bạn định làm việc gì?</legend>
           <div className="flex flex-wrap gap-2">

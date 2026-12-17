@@ -8,9 +8,8 @@ import { Button } from "@/components/ui/button";
 export function ProfileInvite() {
   const user = useUser();
   const links = [
-    { href: "/ho-so-cua-toi", label: "Hồ sơ ngày sinh" },
-    { href: "/bao-cao-cua-toi", label: "Lá số và báo cáo đã lưu" },
-    { href: "/lich-su-tra-cuu", label: "Lịch sử tra cứu" },
+    { href: "/ho-so-cua-toi", label: "Hồ sơ của bạn và người thân" },
+    { href: "/ho-so-cua-toi/them", label: "Thêm hồ sơ mới" },
   ];
   return (
     <section className="candle mt-20 grid gap-8 border-y border-gold/30 bg-umber/70 px-6 py-10 [--candle-x:15%] sm:px-10 md:grid-cols-[1.3fr_1fr] md:items-center">

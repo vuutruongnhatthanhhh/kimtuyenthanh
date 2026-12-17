@@ -2,6 +2,7 @@
 
 import { Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,8 @@ const BALANCE = { hop: "Tương hợp", "can-bang": "Trung hòa", "nghieng-khac"
 
 export function SimBoard() {
   const [numbers, setNumbers] = useState([""]);
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
   const [results, setResults] = useState<SimResult[]>([]);
   const [active, setActive] = useState(0);
@@ -47,6 +49,7 @@ export function SimBoard() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="max-w-2xl space-y-7">
+        <PrefillNote prefill={pre} />
         <div className="space-y-4">
           {numbers.map((v, i) => (
             <div key={i}>

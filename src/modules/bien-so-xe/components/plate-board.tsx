@@ -2,6 +2,7 @@
 
 import { Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,8 @@ const KINDS: { id: VehicleKind; name: string; example: string }[] = [
 export function PlateBoard() {
   const [kind, setKind] = useState<VehicleKind>("o-to");
   const [plates, setPlates] = useState([""]);
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
   const [results, setResults] = useState<PlateResult[]>([]);
   const [active, setActive] = useState(0);
@@ -53,6 +55,7 @@ export function PlateBoard() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="max-w-2xl space-y-7">
+        <PrefillNote prefill={pre} />
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-soft">Loại xe</legend>
           <div className="flex max-w-xs rounded-sm border border-line bg-deep/50 p-1">

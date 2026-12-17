@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -14,8 +15,9 @@ import { DeskView } from "./desk-view";
 const field = "h-10 w-full rounded-sm border border-line bg-deep/50 px-3 text-ink focus:border-gold focus:outline-none";
 
 export function DeskBoard() {
-  const [gender, setGender] = useState<"nam" | "nu">("nam");
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [gender, setGender] = useState<"nam" | "nu">(pre?.gender ?? "nam");
+  const [date, setDate] = useState(pre?.date ?? "");
   const [goal, setGoal] = useState<GoalId>("phat-trien");
   const [facing, setFacing] = useState<DirectionId | "">("");
   const [useDegree, setUseDegree] = useState(false);
@@ -44,6 +46,7 @@ export function DeskBoard() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="space-y-9">
+        <PrefillNote prefill={pre} />
         <div className="grid max-w-2xl gap-5 sm:grid-cols-2">
           <fieldset>
             <legend className="mb-2 text-sm font-medium text-soft">Giới tính</legend>

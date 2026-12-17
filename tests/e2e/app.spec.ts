@@ -546,7 +546,7 @@ test("không biết giờ sinh thì chỉ trả về phần tính được", asy
 
 test("chưa kết nối Supabase: báo rõ, không giả lập", async ({ page }) => {
   test.skip(supabaseConfigured, "Đã cấu hình Supabase trong .env");
-  for (const path of ["/dang-nhap", "/dang-ky", "/ho-so-cua-toi", "/bao-cao-cua-toi", "/lich-su-tra-cuu", "/tai-khoan"]) {
+  for (const path of ["/dang-nhap", "/dang-ky", "/ho-so-cua-toi", "/ho-so-cua-toi/them", "/bao-cao-cua-toi", "/lich-su-tra-cuu", "/tai-khoan"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Tài khoản chưa được cấu hình" })).toBeVisible();
   }

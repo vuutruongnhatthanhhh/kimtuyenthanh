@@ -9,6 +9,7 @@ import { NumerologyProvider } from "@/modules/than-so-hoc/components/numerology-
 import { CompatProvider } from "@/modules/tinh-duyen/components/compat-context";
 import { AstroProvider } from "@/modules/chiem-tinh/components/astro-context";
 import { ReadingProvider } from "@/modules/tu-vi/components/reading-context";
+import { PrefillProvider } from "@/modules/ho-so/components/prefill-context";
 import "./globals.css";
 
 const display = Noto_Serif_Display({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-noto-serif-display", display: "swap" });
@@ -33,7 +34,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <NumerologyProvider>
               <CompatProvider>
                 <AstroProvider>
-                  <AppShell footer={<Footer />}>{children}</AppShell>
+                  <PrefillProvider>
+                    <AppShell footer={<Footer />}>{children}</AppShell>
+                  </PrefillProvider>
                 </AstroProvider>
               </CompatProvider>
             </NumerologyProvider>

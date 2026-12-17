@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { MAX_YEAR, MIN_YEAR } from "@/modules/lich/lunar";
@@ -10,8 +11,9 @@ import { NameAnalysisView } from "./name-analysis";
 const field = "h-10 w-full rounded-sm border border-line bg-deep/50 px-3 text-ink focus:border-gold focus:outline-none";
 
 export function NameAnalyzer() {
-  const [name, setName] = useState("");
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [name, setName] = useState(pre?.name ?? "");
+  const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
   const [result, setResult] = useState<NameAnalysis | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -35,6 +37,7 @@ export function NameAnalyzer() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="max-w-2xl space-y-7">
+        <PrefillNote prefill={pre} />
         <div className="grid gap-5 sm:grid-cols-[1fr_12rem]">
           <div>
             <label htmlFor="ten-full" className="mb-2 block text-sm font-medium text-soft">Họ và tên</label>

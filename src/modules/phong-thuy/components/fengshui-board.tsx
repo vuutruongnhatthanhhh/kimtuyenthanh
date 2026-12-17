@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,8 +13,9 @@ import { FengShuiView } from "./fengshui-view";
 const field = "h-10 w-full rounded-sm border border-line bg-deep/50 px-3 text-ink focus:border-gold focus:outline-none";
 
 export function FengShuiBoard() {
-  const [gender, setGender] = useState<"nam" | "nu">("nam");
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [gender, setGender] = useState<"nam" | "nu">(pre?.gender ?? "nam");
+  const [date, setDate] = useState(pre?.date ?? "");
   const [facing, setFacing] = useState<DirectionId | "">("");
   const [useDegree, setUseDegree] = useState(false);
   const [degree, setDegree] = useState("");
@@ -45,6 +47,7 @@ export function FengShuiBoard() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="max-w-2xl space-y-7">
+        <PrefillNote prefill={pre} />
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-soft">Giới tính của gia chủ</legend>
           <div className="flex max-w-xs rounded-sm border border-line bg-deep/50 p-1">

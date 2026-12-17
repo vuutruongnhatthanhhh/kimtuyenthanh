@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,9 +17,10 @@ const PAGE = 12;
 interface Result { list: Suggestion[]; menh: { name: string; element: Element } | null; elements: Element[] }
 
 export function NameSuggester() {
-  const [surname, setSurname] = useState("");
-  const [gender, setGender] = useState<"nam" | "nu">("nu");
-  const [date, setDate] = useState("");
+  const pre = usePrefill();
+  const [surname, setSurname] = useState(pre?.surname ?? "");
+  const [gender, setGender] = useState<"nam" | "nu">(pre?.gender ?? "nu");
+  const [date, setDate] = useState(pre?.date ?? "");
   const [tags, setTags] = useState<Tag[]>([]);
   const [middle, setMiddle] = useState("");
   const [error, setError] = useState("");
@@ -53,6 +55,7 @@ export function NameSuggester() {
   return (
     <div className="space-y-12">
       <form onSubmit={submit} noValidate className="space-y-8">
+        <PrefillNote prefill={pre} />
         <div className="grid max-w-3xl gap-5 sm:grid-cols-3">
           <div>
             <label htmlFor="gy-ho" className="mb-2 block text-sm font-medium text-soft">Họ của bé</label>

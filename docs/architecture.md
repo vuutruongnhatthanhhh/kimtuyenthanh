@@ -53,3 +53,12 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 | `npm run lint`, `npm run typecheck` | Kiểm tra tĩnh |
 
 Test RLS chạy migration thật trên PGlite với schema `auth` giả lập. Nó không kiểm được Supabase Auth, email hay cấu hình của project thật.
+
+## Hồ sơ của tôi (`src/modules/ho-so`)
+
+- Một hồ sơ là một người (bản thân, vợ/chồng, con, bố mẹ…), lưu trong bảng `birth_profiles`. Quan hệ và mã nơi sinh nằm trong cột `calculation_options` (jsonb) nên **không cần migration mới**.
+- `/ho-so-cua-toi`: danh sách, kèm tóm tắt tuổi can chi, mệnh nạp âm, cung phi, con số chủ đạo (tính trực tiếp, không lưu).
+- `/ho-so-cua-toi/them`, `/ho-so-cua-toi/[id]/sua`: form ngày sinh dd/mm/yyyy, dương hoặc âm lịch (có tháng nhuận), giờ hh:mm và nơi sinh không bắt buộc. Server action `saveProfile` kiểm tra lại bằng `profileInputSchema`; tạo mới thì ghi `user_consents`.
+- `/ho-so-cua-toi/[id]`: mở Tử Vi, Bát Tự, Thần số học, Chiêm tinh, Tình duyên (chọn hồ sơ thứ hai) với kết quả đặt vào context trong bộ nhớ như các form gốc. Tra cứu nhanh (đổi lịch, can chi, nạp âm), phân tích tên, phong thủy nhà, bàn làm việc, sim, biển số, chọn ngày tốt, gợi ý tên (chỉ hồ sơ "Con") được điền sẵn qua `PrefillProvider`: chỉ trong bộ nhớ, đọc một lần rồi xóa, không đưa ngày sinh vào URL hay localStorage. URL chỉ chứa id hồ sơ.
+- Lá số Tử Vi đã lưu hiện trong trang của từng người ("Lá số đã lưu"); lưu lá số có cùng ngày giờ sinh và giới tính với một hồ sơ sẵn có thì gắn vào hồ sơ đó thay vì tạo người trùng. Xóa hồ sơ xóa luôn lá số của người đó.
+- `/bao-cao-cua-toi` và `/lich-su-tra-cuu` chuyển hẳn (308) về `/ho-so-cua-toi`; `/bao-cao-cua-toi/[id]` vẫn dùng để đọc lá số đã lưu.
