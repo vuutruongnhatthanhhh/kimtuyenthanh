@@ -104,6 +104,25 @@ export async function updatePassword(_prev: FormState, form: FormData): Promise<
   redirect("/tai-khoan");
 }
 
+/** Đổi mật khẩu khi đang đăng nhập: kiểm tra mật khẩu hiện tại trước khi đặt mật khẩu mới. */
+export async function changePassword(_prev: FormState, form: FormData): Promise<FormState> {
+  if (!(await rateLimit("change-password", 5, 60_000))) return { error: TOO_MANY };
+  const current = z.string().min(1, "Nhập mật khẩu hiện tại.").safeParse(form.get("current_password"));
+  if (!current.success) return firstError(current.error);
+  const next = password.safeParse(form.get("password"));
+  if (!next.success) return firstError(next.error);
+  if (form.get("password_confirm") !== next.data) return { error: "Hai lần nhập mật khẩu mới chưa khớp." };
+  if (next.data === current.data) return { error: "Mật khẩu mới cần khác mật khẩu hiện tại." };
+  const { supabase, user } = await getSession();
+  if (!supabase) return { error: NOT_CONFIGURED };
+  if (!user?.email) return { error: "Bạn cần đăng nhập." };
+  const check = await supabase.auth.signInWithPassword({ email: user.email, password: current.data });
+  if (check.error) return { error: "Mật khẩu hiện tại chưa đúng." };
+  const { error } = await supabase.auth.updateUser({ password: next.data });
+  if (error) return { error: error.code === "same_password" ? "Mật khẩu mới cần khác mật khẩu hiện tại." : "Chưa đổi được mật khẩu. Vui lòng thử lại." };
+  return { success: "Đã đổi mật khẩu. Lần đăng nhập sau hãy dùng mật khẩu mới." };
+}
+
 export async function signOut() {
   const supabase = await getServerClient();
   await supabase?.auth.signOut();
