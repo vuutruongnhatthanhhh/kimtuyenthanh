@@ -4,16 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useBazi } from "@/modules/bat-tu/components/bazi-context";
-import { createBazi } from "@/modules/bat-tu/services/actions";
 import { useAstro } from "@/modules/chiem-tinh/components/astro-context";
-import { computeNatal } from "@/modules/chiem-tinh/engine/chart";
 import { useNumerology } from "@/modules/than-so-hoc/components/numerology-context";
-import { computeNumerology } from "@/modules/than-so-hoc/engine/compute";
 import { useCompat } from "@/modules/tinh-duyen/components/compat-context";
-import { createCompatibility } from "@/modules/tinh-duyen/services/actions";
 import { useReading } from "@/modules/tu-vi/components/reading-context";
-import { readingFromProfile } from "@/modules/tu-vi/services/actions";
-import { dmy, relationshipLabel, toBirthInput, type Profile } from "../domain/profile";
+import { dmy, relationshipLabel, type Profile } from "../domain/profile";
+import { fromProfile, runs } from "./profile-runs";
 import { useSetPrefill, type Prefill } from "./prefill-context";
 
 /** Tải trước các trang đích để bấm là chuyển ngay. */
@@ -32,8 +28,6 @@ function Card({ title, text, children }: { title: string; text: ReactNode; child
     </li>
   );
 }
-
-const person = (p: Profile) => ({ name: p.name, gender: p.gender, ...p.solar, hour: p.hour });
 
 /** Các công cụ dùng được với một hồ sơ. Kết quả chỉ nằm trong bộ nhớ của tab, không đưa ngày sinh vào URL. */
 export function ProfileTools({ profile, others, lunarYear }: { profile: Profile; others: Profile[]; lunarYear: number }) {
@@ -67,28 +61,28 @@ export function ProfileTools({ profile, others, lunarYear }: { profile: Profile;
 
   const openTuVi = () =>
     run("tu-vi", async () => {
-      const r = await readingFromProfile(profile.id);
+      const r = await runs.tuVi(profile.id);
       if (!r.ok) return r.error;
       setReading(r.reading);
-      router.push("/tu-vi/ket-qua");
+      router.push(fromProfile("/tu-vi/ket-qua", profile.id));
       return null;
     });
   const openBazi = () =>
     run("bat-tu", async () => {
-      const r = await createBazi(toBirthInput(profile));
+      const r = await runs.bazi(profile);
       if (!r.ok) return r.error;
       setBazi(r.chart);
-      router.push("/bat-tu/ket-qua");
+      router.push(fromProfile("/bat-tu/ket-qua", profile.id));
       return null;
     });
   const openNumerology = () => {
-    setNumerology(computeNumerology({ fullName: profile.name, ...profile.solar }));
-    router.push("/than-so-hoc/ket-qua");
+    setNumerology(runs.numerology(profile));
+    router.push(fromProfile("/than-so-hoc/ket-qua", profile.id));
   };
   const openAstro = () => {
     try {
-      setAstro(computeNatal({ name: profile.name, ...profile.solar, hour: profile.hour, minute: profile.hour === undefined ? undefined : profile.minute, placeId: profile.placeId }));
-      router.push("/chiem-tinh/ket-qua");
+      setAstro(runs.astro(profile));
+      router.push(fromProfile("/chiem-tinh/ket-qua", profile.id));
     } catch {
       setError({ key: "chiem-tinh", text: "Chưa lập được bản đồ từ dữ liệu này." });
     }
@@ -97,10 +91,10 @@ export function ProfileTools({ profile, others, lunarYear }: { profile: Profile;
     run("tinh-duyen", async () => {
       const partner = others.find((o) => o.id === partnerId);
       if (!partner) return "Chọn người thứ hai.";
-      const r = await createCompatibility({ a: person(profile), b: person(partner) });
+      const r = await runs.compat(profile, partner);
       if (!r.ok) return r.error;
       setCompat(r.result);
-      router.push("/tinh-duyen/ket-qua");
+      router.push(fromProfile("/tinh-duyen/ket-qua", profile.id, partner.id));
       return null;
     });
   const openWith = (href: string) => {

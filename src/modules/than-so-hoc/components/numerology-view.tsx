@@ -3,6 +3,7 @@
 import { Printer } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { Button } from "@/components/ui/button";
 import { cn, formatDate } from "@/lib/utils";
 import { ARROWS, NUMEROLOGY_ENGINE_VERSION, ageInYear, personalMonth, personalYear, type ArrowId, type Derived, type NumerologyChart } from "../engine/compute";
@@ -79,7 +80,7 @@ function BirthGrid({ chart }: { chart: NumerologyChart }) {
   );
 }
 
-export function NumerologyView({ chart }: { chart: NumerologyChart }) {
+export function NumerologyView({ chart, actions }: { chart: NumerologyChart; actions?: ReactNode }) {
   const lp = LIFE_PATH[chart.lifePath.value];
   const lpTitle = lp.title.replace(/ \(số chủ đạo \d+\)/, "");
   const thisYear = new Date().getFullYear();
@@ -98,6 +99,7 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
           <p className="mt-2 text-soft">Sinh ngày {formatDate(chart.input)}{chart.normalizedName ? `, tên tính là ${chart.normalizedName}` : ""}.</p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
+          {actions}
           <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" aria-hidden="true" />In</Button>
           <Button asChild variant="ghost"><Link href="/than-so-hoc/tinh">Tính cho người khác</Link></Button>
         </div>
@@ -155,6 +157,8 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
             </div>
           </Section>
 
+          <Paywall module="than-so-hoc" data={chart.input} what="tất cả các con số còn lại">
+          <div className="space-y-16">
           <Section id="ten" title="Các con số từ tên" lead="Tên đầy đủ cho biết cách bạn thể hiện ra ngoài và điều bạn khao khát bên trong.">
             {!chart.expression && (
               <p className="max-w-[68ch] text-soft">Bạn chưa nhập họ tên nên chưa tính được phần này. <Link href="/than-so-hoc/tinh" className="text-gold-soft underline underline-offset-4">Nhập thêm họ tên</Link>.</p>
@@ -315,6 +319,8 @@ export function NumerologyView({ chart }: { chart: NumerologyChart }) {
             </dl>
             <p className="max-w-[68ch] text-sm text-muted">Thần số học là hệ thống biểu tượng, chưa được khoa học chứng minh có khả năng mô tả tính cách hay dự đoán tương lai. Hãy dùng như một gợi ý để tự suy ngẫm, đừng dựa vào nó để quyết định chuyện sức khỏe, pháp lý hay tài chính.</p>
           </Section>
+          </div>
+          </Paywall>
         </div>
       </div>
     </div>

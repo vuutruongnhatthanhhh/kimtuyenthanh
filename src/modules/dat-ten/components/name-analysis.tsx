@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES, type Element } from "@/modules/lich/can-chi";
 import { TRAITS } from "@/modules/than-so-hoc/knowledge/life-path";
@@ -18,7 +19,7 @@ const MIX = {
   "toan-trac": "Toàn thanh trắc: tên đọc mạnh, gọn; có người thấy hơi gắt. Đây chỉ là cảm nhận về âm, không tốt xấu.",
 } as const;
 
-export function NameAnalysisView({ a }: { a: NameAnalysis }) {
+export function NameAnalysisView({ a, birth }: { a: NameAnalysis; birth?: string }) {
   const n = a.numbers;
   const named = a.words.filter((w) => w.part !== "ho");
   return (
@@ -50,6 +51,8 @@ export function NameAnalysisView({ a }: { a: NameAnalysis }) {
         {named.some((w) => w.entries.length > 1) && <p className="mt-3 text-xs text-muted">Một âm có thể ứng với nhiều chữ Hán. Nghĩa đúng là nghĩa của chữ mà gia đình chọn khi đặt tên.</p>}
       </section>
 
+      <Paywall module="dat-ten-phan-tich" data={{ name: a.words.map((w) => w.word).join(" ").toLowerCase(), birth: birth ?? "" }} what="âm điệu, ngũ hành và con số của tên">
+      <div className="space-y-14">
       <section aria-labelledby="am-dieu">
         <h3 id="am-dieu" className="font-display text-3xl">Âm điệu</h3>
         <ol className="mt-4 flex flex-wrap items-center gap-2" aria-label="Thanh bằng, trắc theo từng chữ">
@@ -95,6 +98,9 @@ export function NameAnalysisView({ a }: { a: NameAnalysis }) {
           <p className="mt-3 text-sm text-soft">Muốn xem đầy đủ cùng ngày sinh? <Link href="/than-so-hoc/tinh" className="text-gold-soft underline-offset-4 hover:underline">Tính Thần số học</Link>.</p>
         </section>
       )}
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] border-t border-line/70 pt-5 text-sm text-muted">Ý nghĩa Hán Việt theo nghĩa phổ biến; hành của chữ gán theo bộ thủ hoặc nghĩa, mỗi sách có thể khác. Ngũ hành và con số là quan niệm để tham khảo. Một cái tên đẹp trước hết là tên gia đình thấy thương và gọi lên thấy vui.</p>
     </div>

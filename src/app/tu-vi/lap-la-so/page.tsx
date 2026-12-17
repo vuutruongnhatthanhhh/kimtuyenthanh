@@ -2,7 +2,7 @@ import { Astrolabe } from "@/components/decorative/astrolabe";
 import { pageMeta } from "@/config/site";
 import { BirthForm } from "@/modules/tu-vi/components/birth-form";
 
-export const metadata = pageMeta("Lập lá số tử vi", "Nhập ngày giờ sinh để lập lá số Tử Vi Đẩu Số 12 cung miễn phí, không cần đăng nhập.", "/tu-vi/lap-la-so");
+export const metadata = pageMeta("Lập lá số tử vi", "Nhập ngày giờ sinh để lập lá số Tử Vi Đẩu Số 12 cung, xem lá số không cần đăng nhập.", "/tu-vi/lap-la-so");
 
 export default function BirthFormPage() {
   return (

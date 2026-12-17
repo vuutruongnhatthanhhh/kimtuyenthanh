@@ -2,6 +2,7 @@
 
 import { Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,8 @@ export function SimBoard() {
   const pre = usePrefill();
   const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
-  const [results, setResults] = useState<SimResult[]>([]);
+  const [saved, setResults] = useSessionResult<SimResult[]>("sim-so");
+  const results = saved ?? [];
   const [active, setActive] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -74,7 +76,7 @@ export function SimBoard() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Xem ý nghĩa sim</Button>
-          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Số điện thoại và ngày sinh không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Số điện thoại và ngày sinh không được gửi đi; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
         </div>
       </form>
 
@@ -111,7 +113,7 @@ export function SimBoard() {
             </>
           )}
 
-          <SimView key={r.number} r={r} />
+          <SimView key={r.number} r={r} gateData={{ numbers: results.map((x) => x.number).sort(), canChi: r.menh?.canChi ?? null }} />
         </section>
       )}
     </div>

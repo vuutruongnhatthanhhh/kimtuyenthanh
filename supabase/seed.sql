@@ -18,6 +18,6 @@ insert into public.services (slug, name, category, description, status, display_
   ('bien-so-xe', 'Biển số xe', 'phong-thuy', 'Ý nghĩa biển số xe.', 'active', 140, false),
   ('gio-hang', 'Giỏ hàng', 'cua-hang', '', 'coming_soon', 150, false),
   ('don-hang', 'Đơn hàng của tôi', 'cua-hang', '', 'coming_soon', 160, false),
-  ('premium', 'Thành viên Premium', 'tien-ich', '', 'coming_soon', 170, false)
+  ('premium', 'Mua lượt xem', 'tien-ich', 'Mua lượt để xem kết quả đầy đủ.', 'active', 170, false)
 on conflict (slug) do update set name = excluded.name, category = excluded.category, description = excluded.description,
   status = excluded.status, display_order = excluded.display_order, is_featured = excluded.is_featured;

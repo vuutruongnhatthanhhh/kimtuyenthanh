@@ -48,7 +48,7 @@ export function NumerologyForm() {
       </fieldset>
       <div>
         <Button type="submit" size="lg" className="w-full sm:w-auto">Xem các con số</Button>
-        <p className="mt-4 max-w-prose text-sm text-muted">Phép tính chạy ngay trên trình duyệt của bạn. Họ tên và ngày sinh không được gửi lên máy chủ, không lưu lại và không đưa vào đường dẫn.</p>
+        <p className="mt-4 max-w-prose text-sm text-muted">Phép tính chạy ngay trên trình duyệt của bạn. Họ tên và ngày sinh không được gửi lên máy chủ và không đưa vào đường dẫn; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </div>
     </form>
   );

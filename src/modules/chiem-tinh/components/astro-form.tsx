@@ -61,7 +61,7 @@ export function AstroForm() {
       <div>
         {error && <p role="alert" className="mb-4 text-hoa">{error}</p>}
         <Button type="submit" size="lg" className="w-full sm:w-auto">Lập bản đồ sao</Button>
-        <p className="mt-4 max-w-prose text-sm text-muted">Phép tính chạy ngay trên trình duyệt của bạn. Ngày giờ và nơi sinh không được gửi lên máy chủ, không lưu lại và không đưa vào đường dẫn.</p>
+        <p className="mt-4 max-w-prose text-sm text-muted">Phép tính chạy ngay trên trình duyệt của bạn. Ngày giờ và nơi sinh không được gửi lên máy chủ và không đưa vào đường dẫn; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </div>
     </form>
   );

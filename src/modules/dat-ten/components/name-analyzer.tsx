@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,8 @@ export function NameAnalyzer() {
   const [name, setName] = useState(pre?.name ?? "");
   const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
-  const [result, setResult] = useState<NameAnalysis | null>(null);
+  const [saved, setSaved] = useSessionResult<{ a: NameAnalysis; birth: string }>("dat-ten-phan-tich");
+  const result = saved?.a ?? null;
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
@@ -30,7 +32,7 @@ export function NameAnalyzer() {
       if (birth.year < MIN_YEAR || birth.year > MAX_YEAR - 1) return setError(`Năm sinh cần trong khoảng ${MIN_YEAR}–${MAX_YEAR - 1}.`);
     }
     setError("");
-    setResult(analyzeName(words, birth));
+    setSaved({ a: analyzeName(words, birth), birth: birth ? `${birth.day}/${birth.month}/${birth.year}` : "" });
     requestAnimationFrame(() => headingRef.current?.focus());
   };
 
@@ -52,14 +54,14 @@ export function NameAnalyzer() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Phân tích tên</Button>
-          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Họ tên và ngày sinh không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Họ tên và ngày sinh không được gửi đi; kết quả chỉ giữ trong thẻ trình duyệt này đến khi bạn đóng thẻ.</p>
         </div>
       </form>
 
       {result && (
         <section aria-labelledby="ten-kq" className="space-y-10 border-t border-gold/40 pt-10">
           <h2 id="ten-kq" ref={headingRef} tabIndex={-1} className="text-4xl focus:outline-none">Phân tích tên</h2>
-          <NameAnalysisView a={result} />
+          <NameAnalysisView a={result} birth={saved?.birth} />
         </section>
       )}
     </div>

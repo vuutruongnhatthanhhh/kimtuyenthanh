@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { TOO_MANY, rateLimit } from "@/lib/security/rate-limit";
 import { getSession } from "@/lib/supabase/server";
-import { deleteProfile, insertProfile, updateProfile } from "../repositories/profiles";
+import type { Profile } from "../domain/profile";
+import { deleteProfile, getProfile, insertProfile, updateProfile } from "../repositories/profiles";
 import { profileInputSchema } from "../schemas/profile";
 
 export type ProfileResult = { ok: true; id: string } | { ok: false; error: string; field?: string; needLogin?: boolean };
@@ -46,4 +47,12 @@ export async function removeProfile(form: FormData) {
   await deleteProfile(supabase, id.data);
   revalidatePath("/ho-so-cua-toi");
   redirect("/ho-so-cua-toi");
+}
+
+/** Đọc một hồ sơ của chính mình (RLS) để lập lại kết quả khi mở trang kết quả từ Hồ sơ. */
+export async function profileForTools(id: string): Promise<Profile | null> {
+  if (!uuid.safeParse(id).success) return null;
+  const { supabase, user } = await getSession();
+  if (!supabase || !user) return null;
+  return getProfile(supabase, id);
 }

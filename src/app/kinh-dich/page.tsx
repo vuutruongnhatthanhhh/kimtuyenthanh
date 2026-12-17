@@ -70,7 +70,7 @@ export default function IchingPage() {
 
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Hỏi để hiểu, không để biết trước</h2>
-        <p className="mt-4 max-w-prose">Người xưa dùng Kinh Dịch để xét thời thế và tự sửa mình. Kim Tuyền Thanh trình bày lời quẻ như một góc nhìn để suy ngẫm, không như lời phán định. Câu hỏi của bạn chỉ nằm trên màn hình, không được gửi đi hay lưu lại.</p>
+        <p className="mt-4 max-w-prose">Người xưa dùng Kinh Dịch để xét thời thế và tự sửa mình. Kim Tuyền Thanh trình bày lời quẻ như một góc nhìn để suy ngẫm, không như lời phán định. Câu hỏi của bạn không được gửi đi; nó chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </section>
 
       <section className="mt-20">

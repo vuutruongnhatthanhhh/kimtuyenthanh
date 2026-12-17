@@ -3,6 +3,7 @@
 import { Printer } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { Button } from "@/components/ui/button";
 import { BRANCHES, ELEMENT_NAMES, STEMS, STEM_ELEMENTS } from "@/modules/lich/can-chi";
 import { cn, formatDate } from "@/lib/utils";
@@ -13,7 +14,7 @@ import { buildFindings, dayMasterText, talkPrompts, type Area, type Finding } fr
 import { WEDDING_NOTE, WEDDING_TEXT } from "../knowledge/texts";
 
 const SECTIONS = [
-  ["tong-quan", "Tổng quan"], ["tuoi", "Xem tuổi"], ["cung-phi", "Cung phi"], ["bat-tu", "Bát Tự"], ["so-hoc", "Thần số học"],
+  ["tuoi", "Xem tuổi"], ["tong-quan", "Tổng quan"], ["cung-phi", "Cung phi"], ["bat-tu", "Bát Tự"], ["so-hoc", "Thần số học"],
   ["nam-cuoi", "Năm cưới theo tục lệ"], ["tro-chuyen", "Gợi ý trò chuyện"], ["cach-doc", "Cách đọc"],
 ] as const;
 const AREA_NAME: Record<Area, string> = { tuoi: "Xem tuổi", "cung-phi": "Cung phi", "bat-tu": "Bát Tự", "so-hoc": "Thần số học" };
@@ -91,6 +92,13 @@ export function CompatView({ result: c }: { result: Compatibility }) {
         </nav>
 
         <div className="min-w-0 space-y-16">
+          <Section id="tuoi" title="Xem tuổi" lead="Phép xem tuổi vợ chồng quen thuộc ở Việt Nam: so mệnh nạp âm, thiên can và địa chi của năm sinh âm lịch.">
+            {by("tuoi").map((f) => <FindingItem key={f.title} f={f} />)}
+            {(a.solar.month <= 2 || b.solar.month <= 2) && <p className="max-w-[68ch] text-sm text-muted">Tuổi tính theo năm âm lịch, đổi vào Tết. Người sinh tháng 1, tháng 2 dương lịch có thể mang tuổi của năm trước; Kim Tuyền Thanh đã đổi lịch tự động.</p>}
+          </Section>
+
+          <Paywall module="tinh-duyen" data={[a.input, b.input].map((i) => ({ ...i, name: undefined }))} what="toàn bộ phần so hai người">
+          <div className="space-y-16">
           <Section id="tong-quan" title="Tổng quan" lead="Kim Tuyền Thanh không chấm điểm và không kết luận hợp hay không hợp. Dưới đây là những điểm thuận và những điểm nên lưu ý tìm được ở từng phép xem.">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-sm border border-line/70 bg-umber/50 p-5">
@@ -107,11 +115,6 @@ export function CompatView({ result: c }: { result: Compatibility }) {
               </div>
             </div>
             <p className="max-w-[68ch] border-l-2 border-gold pl-5 text-sm text-soft">Các phép xem này có từ những truyền thống khác nhau và nhiều khi cho tín hiệu trái ngược nhau. Đó là chuyện bình thường. Điều quyết định một mối quan hệ là cách hai người đối xử với nhau, không phải năm sinh.</p>
-          </Section>
-
-          <Section id="tuoi" title="Xem tuổi" lead="Phép xem tuổi vợ chồng quen thuộc ở Việt Nam: so mệnh nạp âm, thiên can và địa chi của năm sinh âm lịch.">
-            {by("tuoi").map((f) => <FindingItem key={f.title} f={f} />)}
-            {(a.solar.month <= 2 || b.solar.month <= 2) && <p className="max-w-[68ch] text-sm text-muted">Tuổi tính theo năm âm lịch, đổi vào Tết. Người sinh tháng 1, tháng 2 dương lịch có thể mang tuổi của năm trước; Kim Tuyền Thanh đã đổi lịch tự động.</p>}
           </Section>
 
           <Section id="cung-phi" title="Cung phi Bát trạch" lead="Mỗi người có một quẻ (cung phi) tính từ năm sinh âm lịch và giới tính. Ghép hai quẻ cho ra một trong tám sao.">
@@ -186,6 +189,8 @@ export function CompatView({ result: c }: { result: Compatibility }) {
             </dl>
             <p className="max-w-[68ch] text-sm text-muted">Xem tuổi, Bát Tự và Thần số học là các hệ thống quan niệm, chưa được khoa học chứng minh có khả năng dự đoán một mối quan hệ. Đừng dùng kết quả này để quyết định cưới hay chia tay, hay để gây áp lực cho người khác. Khi mối quan hệ gặp khó khăn thật sự, hãy tìm đến chuyên gia tư vấn tâm lý hoặc hôn nhân gia đình.</p>
           </Section>
+          </div>
+          </Paywall>
         </div>
       </div>
     </div>

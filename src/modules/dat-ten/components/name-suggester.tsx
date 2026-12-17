@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,21 @@ const PAGE = 12;
 
 interface Result { list: Suggestion[]; menh: { name: string; element: Element } | null; elements: Element[] }
 
+const FREE_NAMES = 3;
+
+function NameCard({ s }: { s: Suggestion }) {
+  return (
+    <li className="rounded-sm border border-line/70 bg-umber/50 p-4">
+      <span className="block font-display text-2xl text-ink">{s.full}</span>
+      <span className="mt-1 block text-sm text-soft">
+        {s.middle.han && <><span className="font-display text-gold-soft" lang="zh-Hant">{s.middle.han}</span> {s.middle.meaning}{s.middle.element && <span className={cn("text-xs", TEXT[s.middle.element])}> · {ELEMENT_NAMES[s.middle.element]}</span>}<br /></>}
+        <span className="font-display text-gold-soft" lang="zh-Hant">{s.given.han}</span> {s.given.meaning}{s.given.element && <span className={cn("text-xs", TEXT[s.given.element])}> · {ELEMENT_NAMES[s.given.element]}</span>}
+      </span>
+      {s.reasons.length > 0 && <ul className="mt-2 space-y-0.5 text-xs text-muted">{s.reasons.filter((r) => !r.startsWith("Ý nghĩa")).map((r) => <li key={r}>{r}</li>)}</ul>}
+    </li>
+  );
+}
+
 export function NameSuggester() {
   const pre = usePrefill();
   const [surname, setSurname] = useState(pre?.surname ?? "");
@@ -24,7 +41,7 @@ export function NameSuggester() {
   const [tags, setTags] = useState<Tag[]>([]);
   const [middle, setMiddle] = useState("");
   const [error, setError] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
+  const [result, setResult] = useSessionResult<Result>("dat-ten-goi-y");
   const [shown, setShown] = useState(PAGE);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -108,18 +125,16 @@ export function NameSuggester() {
             Xếp theo ý nghĩa gia đình chọn, sau đó đến hành và âm điệu. Mỗi tên chính xuất hiện tối đa hai lần, mỗi chữ đệm tối đa ba lần.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {result.list.slice(0, shown).map((s) => (
-              <li key={s.full} className="rounded-sm border border-line/70 bg-umber/50 p-4">
-                <span className="block font-display text-2xl text-ink">{s.full}</span>
-                <span className="mt-1 block text-sm text-soft">
-                  {s.middle.han && <><span className="font-display text-gold-soft" lang="zh-Hant">{s.middle.han}</span> {s.middle.meaning}{s.middle.element && <span className={cn("text-xs", TEXT[s.middle.element])}> · {ELEMENT_NAMES[s.middle.element]}</span>}<br /></>}
-                  <span className="font-display text-gold-soft" lang="zh-Hant">{s.given.han}</span> {s.given.meaning}{s.given.element && <span className={cn("text-xs", TEXT[s.given.element])}> · {ELEMENT_NAMES[s.given.element]}</span>}
-                </span>
-                {s.reasons.length > 0 && <ul className="mt-2 space-y-0.5 text-xs text-muted">{s.reasons.filter((r) => !r.startsWith("Ý nghĩa")).map((r) => <li key={r}>{r}</li>)}</ul>}
-              </li>
-            ))}
+            {result.list.slice(0, FREE_NAMES).map((s) => <NameCard key={s.full} s={s} />)}
           </ul>
-          {shown < result.list.length && <Button type="button" variant="outline" onClick={() => setShown(shown + PAGE)}>Xem thêm gợi ý</Button>}
+          {result.list.length > FREE_NAMES && (
+            <Paywall module="dat-ten-goi-y" data={result.list.map((x) => x.full)} what={`${result.list.length - FREE_NAMES} gợi ý còn lại`}>
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {result.list.slice(FREE_NAMES, shown).map((s) => <NameCard key={s.full} s={s} />)}
+              </ul>
+              {shown < result.list.length && <Button type="button" variant="outline" onClick={() => setShown(shown + PAGE)}>Xem thêm gợi ý</Button>}
+            </Paywall>
+          )}
           <p className="max-w-[68ch] text-sm text-muted">Trước khi chọn, hãy đọc to cả họ tên vài lần, thử gọi tên ở nhà, và hỏi ý kiến ông bà để tránh trùng tên người lớn trong họ (tục kiêng húy).</p>
         </section>
       )}

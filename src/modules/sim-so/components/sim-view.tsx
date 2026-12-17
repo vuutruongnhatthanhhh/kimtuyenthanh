@@ -1,7 +1,8 @@
+import { Paywall } from "@/modules/billing/components/paywall";
 import { formatPhone, type SimResult } from "../engine/sim";
 import { BalanceSection, CombosList, DigitRow, HexagramSection, MenhSection } from "./number-sections";
 
-export function SimView({ r }: { r: SimResult }) {
+export function SimView({ r, gateData }: { r: SimResult; gateData: unknown }) {
   return (
     <div className="space-y-14">
       <section aria-labelledby="sim-so" className="space-y-5">
@@ -12,6 +13,8 @@ export function SimView({ r }: { r: SimResult }) {
         <DigitRow digits={r.number} />
       </section>
 
+      <Paywall module="sim-so" data={gateData} what="ý nghĩa đầy đủ của dãy số">
+      <div className="space-y-14">
       <section aria-labelledby="duoi-so">
         <h3 id="duoi-so" className="font-display text-3xl">Đuôi số</h3>
         {r.patterns.length > 0 ? (
@@ -31,6 +34,9 @@ export function SimView({ r }: { r: SimResult }) {
       <HexagramSection h={r.hexagram} firstLabel="Năm số đầu" secondLabel="năm số sau" note="Có nhiều cách lập quẻ từ số điện thoại; đây là cách phổ biến nhất." />
       <BalanceSection yinYang={r.yinYang} nut={r.nut} nutOf="tổng mười số, lấy hàng đơn vị" elements={r.elements} total={r.number.length} />
       {r.menh && <MenhSection menh={r.menh} />}
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] border-t border-line/70 pt-5 text-sm text-muted">Ý nghĩa con số là cách đọc theo âm và quan niệm dân gian, không có cơ sở khoa học. Một số điện thoại không làm thay đổi vận may. Hãy chọn số dễ nhớ, đăng ký đúng chính chủ, và đừng trả giá cao cho lời hứa “cải vận”.</p>
     </div>

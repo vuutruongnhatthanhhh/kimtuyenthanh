@@ -1,7 +1,8 @@
 "use client";
 
 import { RotateCcw, Zap } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,14 @@ import { CastResultView } from "./cast-result";
 import { LinesFigure } from "./figure";
 
 type Method = "xu" | "tay" | "thoi-gian";
+/** Quẻ đang xem, giữ trong thẻ trình duyệt để tải lại trang không mất. */
+interface Saved {
+  method: Method;
+  question: string;
+  values: LineValue[];
+  mai: MaiHoaDetail | null;
+  when: { date: string; hour: number } | null;
+}
 const METHODS: { id: Method; name: string; about: string }[] = [
   { id: "xu", name: "Gieo xu trực tuyến", about: "Gieo ba đồng xu sáu lần, mỗi lần ra một hào, từ dưới lên." },
   { id: "tay", name: "Tự gieo, nhập kết quả", about: "Bạn gieo xu thật ở nhà rồi nhập tổng điểm từng lần." },
@@ -45,16 +54,31 @@ export function CastBoard() {
   const [manual, setManual] = useState<(LineValue | 0)[]>([0, 0, 0, 0, 0, 0]);
   const [when, setWhen] = useState<{ date: string; hour: number } | null>(null);
   const [timeError, setTimeError] = useState("");
-  const [cast, setCast] = useState<CastResult | null>(null);
-  const [mai, setMai] = useState<MaiHoaDetail | null>(null);
+  const [saved, setSaved, ready] = useSessionResult<Saved>("kinh-dich");
+  const cast: CastResult | null = useMemo(() => (saved ? buildCast(saved.values) : null), [saved]);
+  const mai = saved?.mai ?? null;
   const resultRef = useRef<HTMLHeadingElement>(null);
+  const restored = useRef(false);
+
+  // Tải lại trang: dựng lại bảng gieo theo quẻ đã lưu trong thẻ.
+  useEffect(() => {
+    if (!ready || restored.current) return;
+    restored.current = true;
+    if (!saved) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setMethod(saved.method);
+    setQuestion(saved.question);
+    if (saved.method === "xu") setTossed(saved.values);
+    if (saved.method === "tay") setManual(saved.values);
+    if (saved.method === "thoi-gian") setWhen(saved.when ?? nowVn());
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [ready, saved]);
 
   const show = (values: LineValue[], m: MaiHoaDetail | null = null) => {
-    setCast(buildCast(values));
-    setMai(m);
+    setSaved({ method, question, values, mai: m, when: method === "thoi-gian" ? when : null });
     requestAnimationFrame(() => resultRef.current?.focus());
   };
-  const reset = () => { setTossed([]); setLast(null); setCast(null); setMai(null); setManual([0, 0, 0, 0, 0, 0]); };
+  const reset = () => { setTossed([]); setLast(null); setSaved(null); setManual([0, 0, 0, 0, 0, 0]); };
   const pickMethod = (m: Method) => {
     setMethod(m); reset();
     if (m === "thoi-gian" && !when) setWhen(nowVn());
@@ -90,7 +114,7 @@ export function CastBoard() {
       <div className="max-w-lg space-y-2">
         <label htmlFor="kd-q" className="block text-sm font-medium text-soft">Điều bạn muốn hỏi (không bắt buộc)</label>
         <textarea id="kd-q" rows={2} maxLength={200} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ví dụ: Mình nên giữ thái độ thế nào với dự án mới?" className="w-full rounded-sm border border-line bg-deep/50 px-3 py-2 text-ink placeholder:text-muted focus:border-gold focus:outline-none" />
-        <p className="text-sm text-muted">Kinh Dịch trả lời tốt nhất cho câu hỏi “nên làm thế nào”, hơn là “có hay không”. Câu hỏi chỉ nằm trên màn hình của bạn, không được gửi đi hay lưu lại.</p>
+        <p className="text-sm text-muted">Kinh Dịch trả lời tốt nhất cho câu hỏi “nên làm thế nào”, hơn là “có hay không”. Câu hỏi chỉ nằm trên máy bạn, không được gửi đi; đóng thẻ trình duyệt là mất.</p>
       </div>
 
       <fieldset>
@@ -170,7 +194,7 @@ export function CastBoard() {
           <p className="text-sm text-muted">Mặc định là lúc bạn mở mục này, theo giờ Việt Nam. Cùng một thời điểm luôn cho cùng một quẻ.</p>
           <div className="flex gap-2">
             <Button size="lg" onClick={submitTime}>Lập quẻ</Button>
-            <Button variant="ghost" onClick={() => { setWhen(nowVn()); setCast(null); }}>Lấy giờ hiện tại</Button>
+            <Button variant="ghost" onClick={() => { setWhen(nowVn()); setSaved(null); }}>Lấy giờ hiện tại</Button>
           </div>
         </section>
       )}
@@ -178,7 +202,7 @@ export function CastBoard() {
       {cast && (
         <div className="border-t border-line/70 pt-10">
           <h2 ref={resultRef} tabIndex={-1} className="mb-8 text-4xl focus:outline-none">Quẻ của bạn</h2>
-          <CastResultView cast={cast} question={question.trim()} mai={mai} />
+          <CastResultView cast={cast} question={(saved?.question ?? question).trim()} mai={mai} />
         </div>
       )}
     </div>

@@ -12,6 +12,7 @@ import { leapMonthOf } from "@/modules/lich/lunar";
 import { RELATIONSHIPS, type Relationship } from "../domain/profile";
 import { profileInputSchema, splitDmy, type ProfileInput } from "../schemas/profile";
 import { saveProfile } from "../services/actions";
+import { usePrefill } from "./prefill-context";
 
 const control = "h-12 w-full rounded-sm border border-line bg-deep/50 px-3.5 text-ink placeholder:text-muted transition-colors hover:border-gold/50 focus:border-gold aria-invalid:border-danger";
 
@@ -25,10 +26,13 @@ export interface ProfileFormValues { name: string; relationship: Relationship | 
 
 const EMPTY: ProfileFormValues = { name: "", relationship: "", gender: "", calendar: "solar", date: "", isLeapMonth: false, time: "", placeId: "" };
 
-export function ProfileForm({ id = null, initial = EMPTY }: { id?: string | null; initial?: ProfileFormValues }) {
+export function ProfileForm({ id = null, initial }: { id?: string | null; initial?: ProfileFormValues }) {
   const router = useRouter();
   const uid = useId();
-  const [v, setV] = useState(initial);
+  const pre = usePrefill();
+  const [v, setV] = useState<ProfileFormValues>(
+    initial ?? (pre ? { ...EMPTY, name: pre.name, gender: pre.gender, date: pre.date, time: pre.time ?? "", placeId: pre.placeId ?? "" } : EMPTY),
+  );
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string>();

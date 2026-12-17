@@ -1,3 +1,4 @@
+import { Paywall } from "@/modules/billing/components/paywall";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES } from "@/modules/lich/can-chi";
@@ -40,6 +41,8 @@ export function FengShuiView({ r }: { r: FengShuiResult }) {
         </div>
       </section>
 
+      <Paywall module="phong-thuy" data={{ person: r.person }} what="hướng nhà, cách bố trí, màu sắc và năm làm nhà">
+      <div className="space-y-14">
       {h && (
         <section aria-labelledby="nha" className={cn("rounded-sm border p-5 sm:p-6", h.facingStar.good ? "border-moc/50 bg-moc/5" : "border-hoa/40 bg-hoa/5")}>
           <h3 id="nha" className="font-display text-3xl">Nhà hướng {h.facing.name}</h3>
@@ -113,6 +116,9 @@ export function FengShuiView({ r }: { r: FengShuiResult }) {
         </div>
         <p className="mt-4 max-w-[68ch] text-sm text-muted">Khi năm định làm nhà không hợp tuổi, nhiều gia đình mượn tuổi một người thân hợp tuổi đứng ra làm lễ động thổ. Đây là tục lệ, không có cơ sở khoa học; tài chính, giấy phép, thời tiết và đội thợ đáng tin mới là những điều quyết định. <Link href="/phong-thuy/kien-thuc/tuoi-lam-nha" className="text-gold-soft underline-offset-4 hover:underline">Tìm hiểu thêm</Link></p>
       </section>
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] text-sm text-muted">Phong thủy là hệ thống quan niệm truyền thống, chưa được khoa học chứng minh. Hãy dùng như một góc nhìn tham khảo khi thiết kế, và ưu tiên sự an toàn, ánh sáng, thông gió và nhu cầu thực tế của gia đình.</p>
     </div>

@@ -34,7 +34,7 @@ export const SERVICES: Service[] = [
   { slug: "bien-so-xe", name: "Biển số xe", category: "phong-thuy", status: "active", onDashboard: false, short: "Ý nghĩa biển số xe.", about: "" },
   soon("gio-hang", "Giỏ hàng", "cua-hang", "", "Giỏ hàng mở cùng Cửa hàng phong thủy.", false),
   soon("don-hang", "Đơn hàng của tôi", "cua-hang", "", "Đơn hàng mở cùng Cửa hàng phong thủy.", false),
-  soon("premium", "Thành viên Premium", "tien-ich", "", "Gói thành viên với báo cáo chuyên sâu và nhiều hồ sơ. Hiện mọi nội dung trên Kim Tuyền Thanh đều miễn phí.", false),
+  { slug: "premium", name: "Mua lượt xem", category: "tien-ich", status: "active", onDashboard: false, short: "Mua lượt để xem kết quả đầy đủ.", about: "" },
 ];
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);

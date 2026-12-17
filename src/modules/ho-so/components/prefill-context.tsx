@@ -3,7 +3,17 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 /** Thông tin điền sẵn khi mở một công cụ từ Hồ sơ của tôi. */
-export interface Prefill { name: string; gender: "nam" | "nu"; /** Ngày sinh dương lịch dd/mm/yyyy. */ date: string; lunarYear: number; surname: string }
+export interface Prefill {
+  name: string;
+  gender: "nam" | "nu";
+  /** Ngày sinh dương lịch dd/mm/yyyy. */
+  date: string;
+  lunarYear: number;
+  surname: string;
+  /** Giờ sinh hh:mm và nơi sinh, nếu có (dùng khi lưu vào Hồ sơ). */
+  time?: string;
+  placeId?: string;
+}
 
 const Ctx = createContext<{ value: Prefill | null; set: (p: Prefill | null) => void } | null>(null);
 

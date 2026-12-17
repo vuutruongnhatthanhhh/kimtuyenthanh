@@ -7,6 +7,11 @@ import { formatDate } from "@/lib/utils";
 import type { DateOnlyReading } from "../services/reading";
 import { useReading } from "./reading-context";
 import { ReadingView } from "./reading-view";
+import { EmptyResult, ResultLoading } from "@/components/shared/result-states";
+import { toDmy } from "@/components/shared/date-input";
+import type { Prefill } from "@/modules/ho-so/components/prefill-context";
+import { runs, useProfileRestore } from "@/modules/ho-so/components/profile-runs";
+import { SaveToProfile } from "@/modules/ho-so/components/save-to-profile";
 
 function DateOnly({ reading }: { reading: DateOnlyReading }) {
   const { info } = reading;
@@ -30,16 +35,19 @@ function DateOnly({ reading }: { reading: DateOnlyReading }) {
 }
 
 export function ResultPage() {
-  const { reading } = useReading();
-  if (!reading) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 pt-20 text-center sm:px-6">
-        <h1 className="text-4xl">Chưa có lá số để xem</h1>
-        <p className="mt-4 text-soft">Để giữ riêng tư, lá số chỉ tồn tại khi trang còn mở và mất khi tải lại. Nhập ngày giờ sinh để lập lại.</p>
-        <Button asChild size="lg" className="mt-8"><Link href="/tu-vi/lap-la-so">Lập lá số</Link></Button>
-      </div>
-    );
-  }
+  const { reading, setReading, ready } = useReading();
+  const restoring = useProfileRestore(ready, !!reading, async ([p]) => {
+    const r = await runs.tuVi(p.id);
+    if (r.ok) setReading(r.reading);
+    return r.ok;
+  });
+  if (!ready || restoring === "loading") return <ResultLoading />;
+  if (!reading) return <EmptyResult title="Chưa có lá số để xem" href="/tu-vi/lap-la-so" label="Lập lá số" failed={restoring === "failed"} />;
   if (reading.kind === "date-only") return <DateOnly reading={reading} />;
-  return <ReadingView reading={reading} />;
+  const { input, solar } = reading.chart;
+  const prefill: Prefill = {
+    name: input.name ?? "", gender: input.gender, date: toDmy(solar), lunarYear: 0, surname: "",
+    time: input.hourMode === "clock" && input.hour !== undefined ? `${String(input.hour).padStart(2, "0")}:${String(input.minute ?? 0).padStart(2, "0")}` : undefined,
+  };
+  return <ReadingView reading={reading} actions={<SaveToProfile prefill={prefill} />} />;
 }

@@ -47,7 +47,7 @@ export default function ChiemTinhPage() {
       </section>
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Tính ngay trên máy bạn</h2>
-        <p className="mt-4 max-w-prose">Vị trí hành tinh được tính bằng công thức thiên văn ngay trên trình duyệt. Ngày giờ và nơi sinh không gửi lên máy chủ, không lưu lại và không đưa vào đường dẫn.</p>
+        <p className="mt-4 max-w-prose">Vị trí hành tinh được tính bằng công thức thiên văn ngay trên trình duyệt. Ngày giờ và nơi sinh không gửi lên máy chủ, không đưa vào đường dẫn; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </section>
       <section className="mt-20">
         <CloudDivider />

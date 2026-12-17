@@ -4,13 +4,24 @@ import { RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useSessionResult } from "@/lib/session-result";
 import { cn } from "@/lib/utils";
+import { useUnlock, PaywallPanel } from "@/modules/billing/components/paywall";
 import { DECK } from "../data/deck";
 import { SUITS } from "../data/minor";
 import { SPREADS, TOPICS, drawAt, shuffle, type DrawnCard, type Topic } from "../engine/draw";
 import { CardBack, CardFace } from "./card-face";
 
-type Step = "setup" | "pick" | "reveal";
+type Step = "setup" | "pick";
+
+/** Lần trải bài đang xem, giữ trong thẻ trình duyệt để tải lại trang không mất. */
+interface Spread {
+  spreadId: string;
+  topic: Topic;
+  question: string;
+  drawn: DrawnCard[];
+  flipped: boolean[];
+}
 
 function topicLine(c: (typeof DECK)[number], topic: Topic): string | null {
   if (topic === "tinh-cam") return c.love;
@@ -43,11 +54,16 @@ export function ReadingBoard() {
   const [allowReversed, setAllowReversed] = useState(true);
   const [order, setOrder] = useState<number[]>([]);
   const [picks, setPicks] = useState<number[]>([]);
-  const [drawn, setDrawn] = useState<DrawnCard[]>([]);
-  const [flipped, setFlipped] = useState<boolean[]>([]);
-  const spread = SPREADS.find((s) => s.id === spreadId)!;
+  const [saved, setSaved, ready] = useSessionResult<Spread>("tarot");
+  const drawn = useMemo(() => saved?.drawn ?? [], [saved]);
+  const flipped = saved?.flipped ?? [];
+  const spread = SPREADS.find((s) => s.id === (saved?.spreadId ?? spreadId)) ?? SPREADS[1];
+  const shownTopic = saved?.topic ?? topic;
+  const shownQuestion = saved?.question ?? question;
   const need = spread.positions.length;
   const notes = useMemo(() => overview(drawn), [drawn]);
+  const gate = useUnlock("tarot", { spread: spread.id, topic: shownTopic, drawn });
+  const setFlipped = (next: boolean[]) => saved && setSaved({ ...saved, flipped: next });
 
   const startShuffle = () => {
     setOrder(shuffle(DECK.length));
@@ -55,9 +71,8 @@ export function ReadingBoard() {
     setStep("pick");
   };
   const finish = (p: number[]) => {
-    setDrawn(drawAt(order, p, allowReversed));
-    setFlipped(Array(p.length).fill(false));
-    setStep("reveal");
+    setSaved({ spreadId, topic, question, drawn: drawAt(order, p, allowReversed), flipped: Array(p.length).fill(false) });
+    setStep("setup");
   };
   const pick = (i: number) => {
     if (picks.includes(i)) return;
@@ -69,9 +84,11 @@ export function ReadingBoard() {
     const rest = shuffle(DECK.length).filter((i) => !picks.includes(i));
     finish([...picks, ...rest.slice(0, need - picks.length)]);
   };
-  const reset = () => { setStep("setup"); setDrawn([]); setPicks([]); };
+  const reset = () => { setStep("setup"); setSaved(null); setPicks([]); };
 
-  if (step === "setup") {
+  if (!ready) return <div role="status" className="h-64 animate-pulse rounded-sm bg-umber/40"><span className="sr-only">Đang tải…</span></div>;
+
+  if (!saved && step === "setup") {
     return (
       <div className="space-y-9">
         <fieldset>
@@ -100,7 +117,7 @@ export function ReadingBoard() {
         <div className="max-w-lg space-y-2">
           <label htmlFor="tarot-q" className="block text-sm font-medium text-soft">Câu hỏi của bạn (không bắt buộc)</label>
           <textarea id="tarot-q" rows={2} maxLength={200} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ví dụ: Mình nên chú ý điều gì trong công việc tháng này?" className="w-full rounded-sm border border-line bg-deep/50 px-3 py-2 text-ink placeholder:text-muted focus:border-gold focus:outline-none" />
-          <p className="text-sm text-muted">Câu hỏi mở (“điều gì”, “làm sao”) thường hữu ích hơn câu hỏi có/không. Câu hỏi chỉ nằm trên màn hình của bạn, không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Câu hỏi mở (“điều gì”, “làm sao”) thường hữu ích hơn câu hỏi có/không. Câu hỏi chỉ nằm trên máy bạn, không được gửi đi; đóng thẻ trình duyệt là mất.</p>
         </div>
         <label className="flex items-center gap-3 text-soft">
           <input type="checkbox" checked={allowReversed} onChange={(e) => setAllowReversed(e.target.checked)} className="size-4 accent-[var(--color-gold)]" />
@@ -111,7 +128,7 @@ export function ReadingBoard() {
     );
   }
 
-  if (step === "pick") {
+  if (!saved) {
     return (
       <div>
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -143,7 +160,7 @@ export function ReadingBoard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl">{spread.name}</h2>
-          {question && <p className="mt-1 max-w-[68ch] text-soft">Câu hỏi: “{question}”</p>}
+          {shownQuestion && <p className="mt-1 max-w-[68ch] text-soft">Câu hỏi: “{shownQuestion}”</p>}
         </div>
         <div className="flex gap-2">
           {!allOpen && <Button variant="outline" onClick={() => setFlipped(flipped.map(() => true))}>Lật tất cả</Button>}
@@ -166,21 +183,24 @@ export function ReadingBoard() {
 
       <div className="mt-12 space-y-8">
         {drawn.map((d, i) => {
-          if (!flipped[i]) return null;
+          if (!flipped[i] || (i > 0 && !gate.unlocked)) return null;
           const c = DECK[d.card];
-          const line = topicLine(c, topic);
+          const line = topicLine(c, shownTopic);
+          // Trải 1 lá: miễn phí tên lá và từ khóa; phần diễn giải cần mở.
+          const full = gate.unlocked || need > 1;
           return (
             <article key={i} className="relative pl-5">
               <span className={cn("absolute top-2 bottom-1 left-0 w-0.5", d.reversed ? "bg-hoa" : "bg-moc")} aria-hidden="true" />
               <p className="text-sm text-muted">{i + 1}. {spread.positions[i].name}: {spread.positions[i].about}</p>
               <h3 className="mt-1 font-display text-2xl text-ink"><Link href={`/tarot/bai/${c.slug}`} className="hover:text-gold-soft">{c.name}</Link>{d.reversed && <span className="text-lg text-hoa"> (ngược)</span>}</h3>
               <p className="text-sm text-gold-soft">{d.reversed ? c.rev : c.up}</p>
-              <p className="mt-2 max-w-[68ch] text-soft">{d.reversed ? c.reversed : c.upright}</p>
-              {line && <p className="mt-2 max-w-[68ch] text-soft"><span className="text-ink">{topic === "chung" ? "Gợi ý" : TOPICS.find((t) => t.id === topic)!.name}:</span> {line}</p>}
+              {full && <p className="mt-2 max-w-[68ch] text-soft">{d.reversed ? c.reversed : c.upright}</p>}
+              {full && line && <p className="mt-2 max-w-[68ch] text-soft"><span className="text-ink">{shownTopic === "chung" ? "Gợi ý" : TOPICS.find((t) => t.id === shownTopic)!.name}:</span> {line}</p>}
             </article>
           );
         })}
-        {allOpen && (
+        {!gate.unlocked && flipped.some((f, i) => f && (need === 1 || i > 0)) && <PaywallPanel gate={gate} what={need === 1 ? "diễn giải lá bài" : "ý nghĩa các lá còn lại và phần nhìn tổng thể"} />}
+        {allOpen && gate.unlocked && (
           <section aria-labelledby="tong-hop" className="rounded-sm border border-line/70 bg-umber/50 p-5">
             <h3 id="tong-hop" className="font-display text-2xl">Nhìn tổng thể</h3>
             <ul className="mt-2 max-w-[68ch] space-y-2 text-soft">

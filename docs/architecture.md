@@ -28,13 +28,13 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 ## Luồng dữ liệu
 
 1. Biểu mẫu gửi ngày sinh tới Server Action `createReading`. Máy chủ kiểm tra bằng zod, tính, trả kết quả và không lưu.
-2. Kết quả nằm trong React context. Tải lại trang là mất, để ngày sinh không vào URL hay localStorage.
+2. Kết quả nằm trong React context và sessionStorage của thẻ đang mở (`src/lib/session-result.ts`): tải lại trang vẫn còn, đóng thẻ hoặc đăng xuất là mất. Ngày sinh không vào URL, localStorage hay cookie. Kết quả mở từ hồ sơ mang `?ho-so=<id>` để tải lại thì tính lại từ hồ sơ.
 3. Khi lưu, trình duyệt chỉ gửi lại **dữ liệu đầu vào**. Máy chủ tự tính lại rồi ghi vào Supabase.
 4. Báo cáo đã lưu là bản chụp: mở lại không tính theo thuật toán mới, và database không cho sửa.
 
 ## Quyết định chính
 
-- **Key đặc quyền chỉ để tạo liên kết email.** `src/lib/supabase/admin.ts` chỉ mở `auth.admin` cho `generateLink` (xác nhận đăng ký, đặt lại mật khẩu); thư do `src/lib/mail` gửi qua SMTP bằng nodemailer. Mọi truy vấn dữ liệu mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
+- **Key đặc quyền chỉ để tạo liên kết email và ghi nhận thanh toán.** `src/lib/supabase/admin.ts` chỉ mở `auth.admin` cho `generateLink` (xác nhận đăng ký, đặt lại mật khẩu) và `getBillingDb()` cho đơn payOS (`src/modules/billing/server`); thư do `src/lib/mail` gửi qua SMTP bằng nodemailer. Mọi truy vấn dữ liệu mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
 - **Cách ly bằng database.** Ngoài RLS còn có khóa ngoại kép `(id, user_id)`, vì kiểm tra khóa ngoại của PostgreSQL bỏ qua RLS.
 - **Danh mục dịch vụ** đọc từ `src/config/services.ts`. Bảng `services` đã sẵn sàng nhưng giao diện chưa đọc từ đó; test bảo đảm hai bên khớp nhau.
 
@@ -42,7 +42,14 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 
 - `rate-limit.ts` đếm trong bộ nhớ từng tiến trình và tin `x-forwarded-for`. Chạy serverless hay nhiều instance thì cần kho chung như Redis và proxy tin cậy.
 - CSP cho phép `unsafe-inline` với script vì các trang được dựng tĩnh. Siết bằng nonce sẽ buộc mọi trang dựng động.
-- Chưa có thanh toán, thông báo, Storage hay trang quản trị.
+- Khóa nội dung trả phí là khóa ở giao diện: phần đầy đủ được tính trên trình duyệt (hoặc trả về cùng phần tóm tắt) và chỉ không được dựng ra khi chưa mở. Người rành kỹ thuật có thể đọc được; số lượt và tiền thì được kiểm soát ở máy chủ.
+- Chưa có thông báo, Storage hay trang quản trị.
+
+## Lượt xem (`src/modules/billing`)
+
+- `plans.ts`: bảng giá (nguồn duy nhất, máy chủ không tin số tiền từ trình duyệt) và mã module.
+- `components/paywall.tsx`: `useUnlock(module, data)` băm SHA-256 dữ liệu đầu vào trên trình duyệt; `Paywall` bọc phần cần mở. Máy chủ (`actions.ts`) băm thêm HMAC với `UNLOCK_SECRET` và mã tài khoản trước khi ghi `unlocks`, nên mở rồi thì xem lại cùng dữ liệu không tốn lượt.
+- `server/orders.ts`: tạo đơn payOS, `confirmOrder` hỏi payOS trạng thái thật rồi gọi `grant_order` (cộng một lần). Dùng chung cho webhook `/api/payos/webhook` và trang `/premium/ket-qua`.
 
 ## Kiểm thử
 

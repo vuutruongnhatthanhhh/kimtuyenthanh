@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { isYang, lineName, type Hexagram } from "../data/hexagrams";
 import { trigramById } from "../data/trigrams";
 import { branchName, readingGuide, type CastResult, type Focus, type MaiHoaDetail } from "../engine/cast";
@@ -55,6 +56,8 @@ export function CastResultView({ cast, question, mai }: { cast: CastResult; ques
         </p>
       )}
 
+      <Paywall module="kinh-dich" data={{ values: cast.values, mai: mai ? [mai.lunar, mai.hourBranch] : null }} what="lời quẻ, hào động, biến quẻ và hỗ quẻ">
+      <div className="space-y-12">
       <section aria-labelledby="trong-tam" className="rounded-sm border border-line/70 bg-umber/50 p-5 sm:p-6">
         <h2 id="trong-tam" className="font-display text-2xl">Đọc quẻ thế nào</h2>
         <p className="mt-1 text-sm text-muted">{moving.length} hào động. {guide.rule}</p>
@@ -104,6 +107,9 @@ export function CastResultView({ cast, question, mai }: { cast: CastResult; ques
           <p className="mt-1 text-soft">Lấy các hào 2–3–4 và 3–4–5 của bản quẻ ghép lại: phần diễn biến bên trong, ít thấy từ bên ngoài. Gợi ý: {nuclear.key.toLowerCase()}.</p>
         </div>
       </section>
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] text-sm text-muted">Kinh Dịch là kho tàng triết lý cổ, không phải công cụ dự đoán đã được kiểm chứng. Hãy đọc lời quẻ như một góc nhìn để tự suy ngẫm; đừng dựa vào quẻ để quyết định chuyện sức khỏe, pháp lý, tài chính hay các mối quan hệ quan trọng.</p>
     </div>

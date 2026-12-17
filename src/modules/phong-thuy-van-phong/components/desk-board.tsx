@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ export function DeskBoard() {
   const [degree, setDegree] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ r: DeskResult; review: ReturnType<typeof reviewChecks> } | null>(null);
+  const [result, setResult] = useSessionResult<{ r: DeskResult; review: ReturnType<typeof reviewChecks> }>("van-phong");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
@@ -124,7 +125,7 @@ export function DeskBoard() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Xem bàn làm việc hợp tuổi</Button>
-          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Ngày sinh và câu trả lời không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Ngày sinh và câu trả lời không được gửi đi; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
         </div>
       </form>
 

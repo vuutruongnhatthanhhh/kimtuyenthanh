@@ -44,7 +44,7 @@ function ServiceTile({ s }: { s: Service }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="text-xl text-ink">{s.name}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-soft">{s.short}</p>
-          <p className={cn("mt-auto pt-3 text-sm transition-colors group-hover:text-gold-soft", active ? "font-medium text-gold-soft" : "text-muted")}>{active ? "Đang mở, miễn phí" : "Sắp ra mắt"}</p>
+          <p className={cn("mt-auto pt-3 text-sm transition-colors group-hover:text-gold-soft", active ? "font-medium text-gold-soft" : "text-muted")}>{active ? "Đang mở" : "Sắp ra mắt"}</p>
         </div>
       </Link>
     </li>
@@ -117,7 +117,7 @@ export default function DashboardPage() {
             <li className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
               <div className="parchment old-frame group relative flex h-full flex-col gap-6 overflow-hidden rounded-sm p-7 shadow-lift sm:flex-row sm:items-center sm:p-9">
                 <div className="relative z-10 flex-1">
-                  <p className="text-sm font-medium text-[#8a3f1d]">Đang mở, miễn phí</p>
+                  <p className="text-sm font-medium text-[#8a3f1d]">Đang mở</p>
                   <h3 className="mt-2 text-4xl sm:text-5xl">Tử Vi Đẩu Số</h3>
                   <p className="mt-4 max-w-sm text-[#553923]">Lá số mười hai cung được tính bằng bộ máy riêng. Mỗi nhận định đều chỉ rõ đến từ cung nào, sao nào, quy tắc nào.</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

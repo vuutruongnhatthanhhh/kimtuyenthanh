@@ -1,20 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { EmptyResult, ResultLoading } from "@/components/shared/result-states";
+import { runs, useProfileRestore } from "@/modules/ho-so/components/profile-runs";
 import { useCompat } from "./compat-context";
 import { CompatView } from "./compat-view";
 
 export function CompatResultPage() {
-  const { result } = useCompat();
-  if (!result) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 pt-20 text-center sm:px-6">
-        <h1 className="text-4xl">Chưa có kết quả để xem</h1>
-        <p className="mt-4 text-soft">Để giữ riêng tư, kết quả chỉ tồn tại khi trang còn mở và mất khi tải lại. Nhập lại ngày sinh hai người để xem.</p>
-        <Button asChild size="lg" className="mt-8"><Link href="/tinh-duyen/xem">Xem tình duyên</Link></Button>
-      </div>
-    );
-  }
+  const { result, setResult, ready } = useCompat();
+  const restoring = useProfileRestore(ready, !!result, async ([a, b]) => {
+    if (!b) return false;
+    const r = await runs.compat(a, b);
+    if (r.ok) setResult(r.result);
+    return r.ok;
+  });
+  if (!ready || restoring === "loading") return <ResultLoading />;
+  if (!result) return <EmptyResult title="Chưa có kết quả để xem" href="/tinh-duyen/xem" label="Xem tình duyên" failed={restoring === "failed"} />;
   return <CompatView result={result} />;
 }

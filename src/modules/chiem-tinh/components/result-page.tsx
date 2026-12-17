@@ -1,20 +1,18 @@
 "use client";
 
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { EmptyResult, ResultLoading } from "@/components/shared/result-states";
+import { runs, useProfileRestore } from "@/modules/ho-so/components/profile-runs";
 import { useAstro } from "./astro-context";
 import { AstroView } from "./astro-view";
 
+/** Chiêm tinh không hỏi giới tính nên không mời lưu vào Hồ sơ từ đây; mở từ Hồ sơ thì vẫn lập lại được. */
 export function AstroResultPage() {
-  const { chart } = useAstro();
-  if (!chart) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 pt-20 text-center sm:px-6">
-        <h1 className="text-4xl">Chưa có bản đồ sao để xem</h1>
-        <p className="mt-4 text-soft">Để giữ riêng tư, bản đồ chỉ tồn tại khi trang còn mở và mất khi tải lại. Nhập lại ngày giờ sinh để lập.</p>
-        <Button asChild size="lg" className="mt-8"><Link href="/chiem-tinh/lap-ban-do">Lập bản đồ sao</Link></Button>
-      </div>
-    );
-  }
+  const { chart, setChart, ready } = useAstro();
+  const restoring = useProfileRestore(ready, !!chart, async ([p]) => {
+    setChart(runs.astro(p));
+    return true;
+  });
+  if (!ready || restoring === "loading") return <ResultLoading />;
+  if (!chart) return <EmptyResult title="Chưa có bản đồ sao để xem" href="/chiem-tinh/lap-ban-do" label="Lập bản đồ sao" failed={restoring === "failed"} />;
   return <AstroView chart={chart} />;
 }

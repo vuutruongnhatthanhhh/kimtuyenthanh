@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { Button } from "@/components/ui/button";
 import { cn, formatDate } from "@/lib/utils";
@@ -15,6 +17,27 @@ const RANGES = [1, 2, 3];
 
 interface Result { list: GoodDay[]; task: (typeof TASKS)[number]; from: SolarDate; months: number; birth: { year: number; branch: number } | null }
 
+const FREE_DAYS = 2;
+
+function DayCard({ info, xiuGood }: GoodDay) {
+  return (
+    <li className="rounded-sm border border-line/70 bg-umber/50 p-4">
+      <p className="flex items-baseline justify-between gap-3">
+        <span className="font-display text-2xl text-ink">{formatDate(info.solar)}</span>
+        <span className="text-sm text-muted">{WEEKDAYS[info.weekday]}</span>
+      </p>
+      <p className="text-sm text-gold-soft">Âm lịch {info.lunar.day}/{info.lunar.month}{info.lunar.isLeapMonth ? " nhuận" : ""} · ngày {nameOf(info.day)}</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
+        <li className="rounded-full border border-gold/50 px-2 py-0.5 text-gold-soft">{THAN[info.than].name}</li>
+        <li className="rounded-full border border-gold/50 px-2 py-0.5 text-gold-soft">Trực {TRUC[info.truc].name}</li>
+        <li className={cn("rounded-full border px-2 py-0.5", xiuGood ? "border-gold/50 text-gold-soft" : "border-line text-muted")}>Sao {XIU[info.xiu].name}{xiuGood ? " (tốt)" : ""}</li>
+      </ul>
+      <p className="mt-3 text-xs text-muted">Giờ hoàng đạo: {info.hours.filter((h) => h.hoangDao).map((h) => BRANCHES[h.branch]).join(", ")}</p>
+      {info.holidays.length > 0 && <p className="mt-1 text-xs text-hoa">{info.holidays.map((h) => h.name).join(", ")}</p>}
+    </li>
+  );
+}
+
 export function GoodDayFinder({ today }: { today: SolarDate }) {
   const [taskId, setTaskId] = useState(TASKS[0].id);
   const [start, setStart] = useState({ month: String(today.month), year: String(today.year) });
@@ -22,7 +45,7 @@ export function GoodDayFinder({ today }: { today: SolarDate }) {
   const pre = usePrefill();
   const [birth, setBirth] = useState(pre ? String(pre.lunarYear) : "");
   const [error, setError] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
+  const [result, setResult] = useSessionResult<Result>("ngay-tot");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
@@ -100,24 +123,18 @@ export function GoodDayFinder({ today }: { today: SolarDate }) {
           {result.list.length === 0 ? (
             <p className="mt-6 text-soft">Chưa có ngày nào đủ cả các tiêu chí. Thử mở rộng thành 2–3 tháng.</p>
           ) : (
+            <>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {result.list.map(({ info, xiuGood }) => (
-                <li key={info.jdn} className="rounded-sm border border-line/70 bg-umber/50 p-4">
-                  <p className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-2xl text-ink">{formatDate(info.solar)}</span>
-                    <span className="text-sm text-muted">{WEEKDAYS[info.weekday]}</span>
-                  </p>
-                  <p className="text-sm text-gold-soft">Âm lịch {info.lunar.day}/{info.lunar.month}{info.lunar.isLeapMonth ? " nhuận" : ""} · ngày {nameOf(info.day)}</p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
-                    <li className="rounded-full border border-gold/50 px-2 py-0.5 text-gold-soft">{THAN[info.than].name}</li>
-                    <li className="rounded-full border border-gold/50 px-2 py-0.5 text-gold-soft">Trực {TRUC[info.truc].name}</li>
-                    <li className={cn("rounded-full border px-2 py-0.5", xiuGood ? "border-gold/50 text-gold-soft" : "border-line text-muted")}>Sao {XIU[info.xiu].name}{xiuGood ? " (tốt)" : ""}</li>
-                  </ul>
-                  <p className="mt-3 text-xs text-muted">Giờ hoàng đạo: {info.hours.filter((h) => h.hoangDao).map((h) => BRANCHES[h.branch]).join(", ")}</p>
-                  {info.holidays.length > 0 && <p className="mt-1 text-xs text-hoa">{info.holidays.map((h) => h.name).join(", ")}</p>}
-                </li>
-              ))}
+              {result.list.slice(0, FREE_DAYS).map((d) => <DayCard key={d.info.jdn} {...d} />)}
             </ul>
+            {result.list.length > FREE_DAYS && (
+              <Paywall module="ngay-tot" data={{ task: result.task.id, days: result.list.map((d) => d.info.jdn) }} what={`${result.list.length - FREE_DAYS} ngày còn lại`}>
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {result.list.slice(FREE_DAYS).map((d) => <DayCard key={d.info.jdn} {...d} />)}
+                </ul>
+              </Paywall>
+            )}
+            </>
           )}
           <p className="mt-8 max-w-prose text-sm text-muted">Danh sách theo quy ước lịch vạn sự cổ, để tham khảo khi gia đình muốn chọn ngày. Thời tiết, sức khỏe và sự sắp xếp của mọi người mới là điều quyết định một ngày “đẹp”.</p>
         </section>

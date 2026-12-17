@@ -8,6 +8,7 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { BRANCHES, ELEMENT_NAMES, STEMS } from "@/modules/lich/can-chi";
 import { cn, formatDate } from "@/lib/utils";
+import { PaywallPanel, useUnlock } from "@/modules/billing/components/paywall";
 import { SCHOOL_NAME } from "../domain/chart";
 import { PALACE_NAMES, type PalaceId } from "../domain/palaces";
 import { starName, type StarGroup } from "../domain/stars";
@@ -174,6 +175,8 @@ export function ReadingView({ reading, actions }: { reading: Reading; actions?: 
   const [selected, setSelected] = useState<PalaceId>("menh");
   const [mode, setMode] = useState<"grid" | "list">("grid");
   const [zoomed, setZoomed] = useState(false);
+  // Tên không ảnh hưởng lá số: đổi tên vẫn là kết quả đã mở.
+  const gate = useUnlock("tu-vi", { ...chart.input, name: undefined });
 
   return (
     <MotionConfig reducedMotion="user">
@@ -226,14 +229,23 @@ export function ReadingView({ reading, actions }: { reading: Reading; actions?: 
             <p className="no-print mt-3 text-sm text-muted">Chọn một cung để xem chi tiết và các cung chiếu về. Chọn tên sao để đọc ý nghĩa.</p>
           </div>
           <div id="chi-tiet-cung" aria-live="polite" className="min-w-0 min-[1400px]:sticky min-[1400px]:top-24 min-[1400px]:max-h-[calc(100dvh-7rem)] min-[1400px]:overflow-y-auto min-[1400px]:pr-2 min-[1400px]:[scrollbar-color:var(--color-line)_transparent] min-[1400px]:[scrollbar-width:thin]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-                <PalaceDetailPanel reading={reading} id={selected} onSelect={setSelected} />
-              </motion.div>
-            </AnimatePresence>
+            {gate.unlocked ? (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <PalaceDetailPanel reading={reading} id={selected} onSelect={setSelected} />
+                </motion.div>
+              </AnimatePresence>
+            ) : (
+              <div className="rounded-sm border border-line/70 bg-umber/40 p-6">
+                <h2 className="font-display text-2xl">{PALACE_NAMES[selected]}</h2>
+                <p className="mt-2 text-soft">Chi tiết từng cung, các sao và các cung chiếu về nằm trong phần luận giải đầy đủ bên dưới.</p>
+              </div>
+            )}
           </div>
         </div>
 
+        {!gate.unlocked && <PaywallPanel gate={gate} what="luận giải đầy đủ lá số" />}
+        {gate.unlocked && (
         <Tabs.Root defaultValue="luan-giai" className="mt-16">
           <Tabs.List aria-label="Nội dung lá số" className="no-print flex gap-6 overflow-x-auto border-b border-line">
             <Tabs.Trigger value="luan-giai" className={tabClass}>Luận giải</Tabs.Trigger>
@@ -244,6 +256,7 @@ export function ReadingView({ reading, actions }: { reading: Reading; actions?: 
           <Tabs.Content value="sao" className="pt-10"><h2 className="sr-only">Danh sách sao</h2><StarList reading={reading} /></Tabs.Content>
           <Tabs.Content value="co-so" className="pt-10"><h2 className="sr-only">Cơ sở và thuật ngữ</h2><Basis reading={reading} /></Tabs.Content>
         </Tabs.Root>
+        )}
       </div>
     </MotionConfig>
   );

@@ -154,7 +154,7 @@ export function BirthForm({ onValid, submitLabel, pendingLabel, personLegend, un
       <div>
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending}>{pending ? pendingLabel : submitLabel}</Button>
         <p className="mt-4 max-w-prose text-sm text-muted">
-          Ngày giờ sinh chỉ dùng để tính lá số, không lưu lại và không đưa vào đường dẫn. Nếu lập cho người khác, hãy hỏi ý họ trước. <Link href="/chinh-sach-bao-mat" className="underline underline-offset-2 hover:text-ink">Chính sách bảo mật</Link>
+          Ngày giờ sinh chỉ dùng để tính lá số, không lưu trên máy chủ và không đưa vào đường dẫn; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất. Nếu lập cho người khác, hãy hỏi ý họ trước. <Link href="/chinh-sach-bao-mat" className="underline underline-offset-2 hover:text-ink">Chính sách bảo mật</Link>
         </p>
       </div>
     </form>

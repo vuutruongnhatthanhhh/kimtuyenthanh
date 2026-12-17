@@ -66,7 +66,7 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     return { error: "Chưa tạo được tài khoản. Vui lòng thử lại sau." };
   }
   try {
-    await sendConfirmEmail(parsed.data.email, confirmLink(data.properties.hashed_token, "signup", "/ho-so-cua-toi"));
+    await sendConfirmEmail(parsed.data.email, confirmLink(data.properties.hashed_token, "signup", safePath(form.get("tiep"))));
   } catch (e) {
     logMailError("xác nhận", e);
     return { error: "Chưa gửi được email xác nhận. Vui lòng thử lại sau ít phút." };

@@ -7,6 +7,7 @@ import { NAV_GROUPS } from "@/config/navigation";
 import { BrandMark } from "@/components/decorative/brand-mark";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { clearSessionResults } from "@/lib/session-result";
 import { signOut } from "@/modules/account/actions";
 import { NavIcon } from "./nav-icon";
 import { useUser } from "./use-user";
@@ -54,7 +55,7 @@ export function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean;
             {group.title === "Tài khoản" && (
               <li>
                 {user ? (
-                  <form action={signOut}>
+                  <form action={signOut} onSubmit={clearSessionResults}>
                     <button className={cn(rowClass, "text-soft hover:bg-raised/70 hover:text-ink", collapsed && "justify-center px-0")} title={collapsed ? "Đăng xuất" : undefined}>
                       <LogOut className="size-[1.15rem] text-muted" strokeWidth={1.5} aria-hidden="true" />
                       <span className={cn(collapsed && "sr-only")}>Đăng xuất</span>

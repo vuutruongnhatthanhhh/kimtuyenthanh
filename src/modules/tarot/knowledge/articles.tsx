@@ -14,7 +14,7 @@ export const TAROT_ARTICLE_BODY: Record<TarotArticleSlug, ReactNode> = {
       <H>Giới hạn</H>
       <P>Việc rút bài là ngẫu nhiên. Không có bằng chứng khoa học cho thấy lá bài dự đoán được sự kiện. Hãy dùng tarot để tự suy ngẫm, và đừng để nó quyết định thay bạn những chuyện quan trọng về sức khỏe, pháp lý, tiền bạc hay các mối quan hệ.</P>
       <H>Ở Kim Tuyền Thanh</H>
-      <P>Bộ bài được xáo bằng nguồn ngẫu nhiên mã hóa của trình duyệt, ngay trên máy bạn. Câu hỏi và kết quả không được gửi đi hay lưu lại. Hình lá bài do Kim Tuyền Thanh tự thiết kế.</P>
+      <P>Bộ bài được xáo bằng nguồn ngẫu nhiên mã hóa của trình duyệt, ngay trên máy bạn. Câu hỏi và lá bài không được gửi đi; lần trải bài chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất. Hình lá bài do Kim Tuyền Thanh tự thiết kế.</P>
     </>
   ),
   "cau-truc-bo-bai": (

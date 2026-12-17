@@ -1,14 +1,15 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import type { BaziChart } from "../domain/types";
 
-const Ctx = createContext<{ chart: BaziChart | null; setChart: (c: BaziChart | null) => void } | null>(null);
+const Ctx = createContext<{ chart: BaziChart | null; setChart: (c: BaziChart | null) => void; ready: boolean } | null>(null);
 
-/** Giữ lá số trong bộ nhớ của tab. Cố ý không ghi localStorage, cookie hay URL. */
+/** Giữ kết quả trong tab đang mở (sessionStorage): tải lại trang vẫn còn, đóng tab là mất. Không ghi localStorage, cookie hay URL. */
 export function BaziProvider({ children }: { children: ReactNode }) {
-  const [chart, setChart] = useState<BaziChart | null>(null);
-  return <Ctx.Provider value={useMemo(() => ({ chart, setChart }), [chart])}>{children}</Ctx.Provider>;
+  const [chart, setChart, ready] = useSessionResult<BaziChart>("bat-tu");
+  return <Ctx.Provider value={useMemo(() => ({ chart, setChart, ready }), [chart, setChart, ready])}>{children}</Ctx.Provider>;
 }
 export function useBazi() {
   const ctx = useContext(Ctx);

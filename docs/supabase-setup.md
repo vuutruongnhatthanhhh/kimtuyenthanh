@@ -24,7 +24,7 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
 9. `npx supabase link --project-ref <mã-project>` (mã nằm trong URL của project).
 10. Xem trước: `npx supabase db push --dry-run`.
 11. Áp dụng: `npx supabase db push --include-seed`.
-    Cách khác không dùng CLI: mở **SQL Editor**, chạy lần lượt `supabase/migrations/20261211000000_init.sql` rồi `supabase/seed.sql`.
+    Cách khác không dùng CLI: mở **SQL Editor**, chạy lần lượt các file trong `supabase/migrations/` theo thứ tự tên (trong đó có `20261217000000_billing.sql` cho lượt xem và thanh toán), rồi `supabase/seed.sql`.
     **Không chạy** `supabase db reset --linked`: lệnh đó xóa sạch database.
 
 ## Đăng nhập
@@ -38,12 +38,22 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
     - Key đặc quyền chỉ dùng cho `generateLink` (`src/lib/supabase/admin.ts`). Mọi truy vấn dữ liệu vẫn đi qua phiên người dùng và RLS.
     - Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_PASS` là App Password (mật khẩu ứng dụng), không phải mật khẩu đăng nhập Gmail.
 
+## Lượt xem và thanh toán payOS
+
+- Migration `20261217000000_billing.sql` tạo `credit_accounts` (số lượt, hạn gói tháng), `billing_orders` (đơn payOS), `unlocks` (kết quả đã mở), trigger tặng 1 lượt cho tài khoản mới và tặng 1 lượt cho các tài khoản đã có. Người dùng chỉ đọc được dòng của mình; không ai tự sửa số lượt từ trình duyệt.
+- Trừ lượt qua hàm `spend_unlock` (security definer, chạy bằng phiên người dùng). Cộng lượt qua hàm `grant_order`, chỉ `service_role` gọi được, và chỉ cộng một lần cho mỗi đơn.
+- Biến môi trường: `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`, `UNLOCK_SECRET`, cùng key đặc quyền Supabase.
+- Webhook payOS: `https://<tên-miền>/api/payos/webhook`. Webhook kiểm tra chữ ký rồi hỏi lại payOS trạng thái thật của đơn trước khi cộng lượt.
+- Dùng một **kênh thanh toán payOS riêng** cho Kim Tuyền Thanh (cùng tài khoản payOS với TJGuard nhưng khác kênh). Ba biến PAYOS_* lấy từ kênh này, không dùng của kênh TJGuard. Webhook của kênh trỏ về `https://<tên-miền>/api/payos/webhook`.
+- Trang `/premium/ket-qua` (nơi payOS chuyển về sau khi thanh toán) cũng hỏi payOS và cộng lượt, phòng khi webhook đến chậm hoặc lỗi. `grant_order` bảo đảm mỗi đơn chỉ cộng một lần dù cả hai cùng chạy.
+
 ## Kiểm tra và đưa lên production
 
 15. Kiểm tra trên project thật:
     - *Advisors → Security* không báo bảng thiếu RLS.
     - Đăng ký hai tài khoản A và B. A tạo một hồ sơ. B mở `/ho-so-cua-toi/<id hồ sơ của A>` phải nhận trang không tìm thấy.
     - Xóa lá số, đặt lại mật khẩu, yêu cầu xóa tài khoản đều hoạt động.
+    - Tài khoản mới có 1 lượt; mở một kết quả trừ 1 lượt, tải lại không trừ thêm; mua gói 1 lượt bằng tiền thật, sau khi thanh toán được đưa về /premium/ket-qua và thấy số lượt tăng.
     - Sinh lại kiểu dữ liệu: `npx supabase gen types typescript --linked > src/types/database.types.ts`, rồi chạy `npm run typecheck`.
 16. Trên dịch vụ hosting, điền cùng các biến ở bước 6 và `NEXT_PUBLIC_APP_URL=https://<tên-miền>`, **sau đó build lại**.
 

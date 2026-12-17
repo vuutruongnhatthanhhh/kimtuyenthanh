@@ -2,6 +2,7 @@
 
 import { Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,8 @@ export function PlateBoard() {
   const pre = usePrefill();
   const [date, setDate] = useState(pre?.date ?? "");
   const [error, setError] = useState("");
-  const [results, setResults] = useState<PlateResult[]>([]);
+  const [saved, setResults] = useSessionResult<PlateResult[]>("bien-so-xe");
+  const results = saved ?? [];
   const [active, setActive] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const example = KINDS.find((k) => k.id === kind)!.example;
@@ -91,7 +93,7 @@ export function PlateBoard() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Xem ý nghĩa biển số</Button>
-          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Biển số và ngày sinh không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Biển số và ngày sinh không được gửi đi; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
         </div>
       </form>
 
@@ -128,7 +130,7 @@ export function PlateBoard() {
             </>
           )}
 
-          <PlateView key={formatPlate(r.plate)} r={r} />
+          <PlateView key={formatPlate(r.plate)} r={r} gateData={{ plates: results.map((x) => formatPlate(x.plate)).sort(), canChi: r.menh?.canChi ?? null }} />
         </section>
       )}
     </div>

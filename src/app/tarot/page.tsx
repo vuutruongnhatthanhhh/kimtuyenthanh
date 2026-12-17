@@ -8,7 +8,7 @@ import { SUITS } from "@/modules/tarot/data/minor";
 import { SPREADS } from "@/modules/tarot/engine/draw";
 import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
 
-export const metadata = pageMeta("Tarot", "Rút bài tarot trực tuyến với năm kiểu trải bài, ý nghĩa đầy đủ 78 lá xuôi và ngược. Bài xáo ngay trên máy bạn, không lưu câu hỏi.", "/tarot");
+export const metadata = pageMeta("Tarot", "Rút bài tarot trực tuyến với năm kiểu trải bài, ý nghĩa đầy đủ 78 lá xuôi và ngược. Bài xáo ngay trên máy bạn, câu hỏi không gửi đi.", "/tarot");
 
 const FEATURED = ["ke-kho", "nu-tu-te", "ngoi-sao", "mat-troi", "at-coc"];
 const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Rút bài tarot", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/tarot` };

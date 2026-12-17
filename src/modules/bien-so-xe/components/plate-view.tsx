@@ -1,3 +1,4 @@
+import { Paywall } from "@/modules/billing/components/paywall";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES } from "@/modules/lich/can-chi";
 import { BalanceSection, CombosList, DigitRow, HexagramSection, MenhSection } from "@/modules/sim-so/components/number-sections";
@@ -16,7 +17,7 @@ export function PlateBadge({ plate, className }: { plate: Plate; className?: str
 
 const RELATION = { "ban-menh": "Màu bản mệnh", "tuong-sinh": "Màu tương sinh", "nen-tranh": "Màu nên hạn chế" } as const;
 
-export function PlateView({ r }: { r: PlateResult }) {
+export function PlateView({ r, gateData }: { r: PlateResult; gateData: unknown }) {
   const half = Math.floor(r.digits.length / 2);
   return (
     <div className="space-y-14">
@@ -32,6 +33,8 @@ export function PlateView({ r }: { r: PlateResult }) {
         <DigitRow digits={r.plate.number} className="max-w-md sm:grid-cols-5" />
       </section>
 
+      <Paywall module="bien-so-xe" data={gateData} what="ý nghĩa đầy đủ của biển số">
+      <div className="space-y-14">
       <section aria-labelledby="dang-bien">
         <h3 id="dang-bien" className="font-display text-3xl">Dãy số thứ tự</h3>
         {r.patterns.length > 0 ? (
@@ -65,6 +68,9 @@ export function PlateView({ r }: { r: PlateResult }) {
           <p className="mt-3 text-xs text-muted">Màu bản mệnh và tương sinh được xem là hợp; màu của hành khắc mệnh thì nên hạn chế. Màu sáng dễ nhận ra trên đường và ít hấp nhiệt hơn màu tối.</p>
         </MenhSection>
       )}
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] border-t border-line/70 pt-5 text-sm text-muted">Ý nghĩa biển số là quan niệm dân gian, không có cơ sở khoa học. Biển số không làm xe an toàn hơn; lái xe cẩn thận, bảo dưỡng định kỳ mới là điều giữ bình an trên đường.</p>
     </div>

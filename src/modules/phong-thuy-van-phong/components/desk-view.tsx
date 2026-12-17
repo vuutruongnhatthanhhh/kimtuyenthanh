@@ -1,3 +1,4 @@
+import { Paywall } from "@/modules/billing/components/paywall";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES } from "@/modules/lich/can-chi";
@@ -42,6 +43,8 @@ export function DeskView({ r, review }: { r: DeskResult; review: { ok: Check[]; 
         </div>
       </section>
 
+      <Paywall module="van-phong" data={{ person: r.base.person, goal: r.goal.id }} what="cách bố trí chỗ ngồi, màu sắc và cây hợp mệnh">
+      <div className="space-y-14">
       {h && (
         <section aria-labelledby="dang-ngoi" className={cn("rounded-sm border p-5 sm:p-6", h.facingStar.good ? "border-moc/50 bg-moc/5" : "border-hoa/40 bg-hoa/5")}>
           <h3 id="dang-ngoi" className="font-display text-3xl">Bạn đang ngồi nhìn về {h.facing.name}</h3>
@@ -91,6 +94,9 @@ export function DeskView({ r, review }: { r: DeskResult; review: { ok: Check[]; 
         {r.plants.careful.length > 0 && <p className="mt-4 max-w-[68ch] text-sm text-muted">Theo quan niệm, các cây chỉ mang hành {ELEMENT_NAMES[r.plants.careful[0].elements[0]]} (khắc mệnh bạn) như {r.plants.careful.map((p) => p.name.toLowerCase()).join(", ")} nên cân nhắc. Nếu bạn thích chúng, đặt cạnh một chậu màu hợp mệnh.</p>}
         <p className="mt-3 text-sm"><Link href="/phong-thuy-van-phong/cay-hop-menh" className="text-gold-soft underline-offset-4 hover:underline">Xem bảng đầy đủ các loại cây văn phòng</Link></p>
       </section>
+
+      </div>
+      </Paywall>
 
       <p className="max-w-[68ch] text-sm text-muted">Phong thủy là quan niệm truyền thống, chưa được khoa học chứng minh. Một chỗ ngồi đủ sáng, yên tĩnh, có chỗ dựa và gọn gàng mới là điều giúp bạn làm việc tốt.</p>
     </div>

@@ -3,6 +3,7 @@
 import { Printer } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { Button } from "@/components/ui/button";
 import { cn, formatDate } from "@/lib/utils";
 import { ASTRO_ENGINE_VERSION, TRADITIONAL_RULER, type Element, type Modality, type NatalChart } from "../engine/chart";
@@ -52,7 +53,7 @@ function Big({ label, sign, sub }: { label: string; sign: number | null; sub: st
   );
 }
 
-export function AstroView({ chart }: { chart: NatalChart }) {
+export function AstroView({ chart, actions }: { chart: NatalChart; actions?: ReactNode }) {
   const sun = chart.bodies[0], moon = chart.bodies[1];
   const name = chart.input.name?.trim();
   const ruler = chart.angles ? chart.bodies.find((b) => b.id === TRADITIONAL_RULER[chart.angles!.ascSign])! : null;
@@ -68,6 +69,7 @@ export function AstroView({ chart }: { chart: NatalChart }) {
           <p className="mt-2 text-soft">Sinh ngày {formatDate(chart.input)}{time}{chart.place ? ` tại ${chart.place.name}` : ""}.</p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
+          {actions}
           <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" aria-hidden="true" />In</Button>
           <Button asChild variant="ghost"><Link href="/chiem-tinh/lap-ban-do">Lập bản đồ khác</Link></Button>
         </div>
@@ -128,6 +130,8 @@ export function AstroView({ chart }: { chart: NatalChart }) {
             )}
           </Section>
 
+          <Paywall module="chiem-tinh" data={{ ...chart.input, name: undefined }} what="toàn bộ bản đồ sao">
+          <div className="space-y-16">
           <Section id="hanh-tinh" title="Các hành tinh" lead="Mỗi hành tinh là một phần trong con người bạn; cung cho biết phần đó biểu hiện theo phong cách nào, nhà cho biết nó hoạt động trong lĩnh vực nào.">
             <div className="overflow-x-auto" role="region" aria-label="Bảng vị trí hành tinh" tabIndex={0}>
               <table className="w-full min-w-[34rem] text-left text-sm">
@@ -257,6 +261,8 @@ export function AstroView({ chart }: { chart: NatalChart }) {
             </dl>
             <p className="max-w-[68ch] text-sm text-muted">Chiêm tinh học là hệ thống biểu tượng, chưa được khoa học chứng minh có khả năng mô tả tính cách hay dự đoán tương lai. Hãy dùng bản đồ sao như một gợi ý để tự suy ngẫm, đừng dựa vào nó để quyết định chuyện sức khỏe, pháp lý hay tài chính.</p>
           </Section>
+          </div>
+          </Paywall>
         </div>
       </div>
     </div>

@@ -1,14 +1,15 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import type { NatalChart } from "../engine/chart";
 
-const Ctx = createContext<{ chart: NatalChart | null; setChart: (c: NatalChart | null) => void } | null>(null);
+const Ctx = createContext<{ chart: NatalChart | null; setChart: (c: NatalChart | null) => void; ready: boolean } | null>(null);
 
-/** Giữ bản đồ sao trong bộ nhớ của tab. Không gửi lên máy chủ, không ghi localStorage, cookie hay URL. */
+/** Giữ kết quả trong tab đang mở (sessionStorage): tải lại trang vẫn còn, đóng tab là mất. Không ghi localStorage, cookie hay URL. */
 export function AstroProvider({ children }: { children: ReactNode }) {
-  const [chart, setChart] = useState<NatalChart | null>(null);
-  return <Ctx.Provider value={useMemo(() => ({ chart, setChart }), [chart])}>{children}</Ctx.Provider>;
+  const [chart, setChart, ready] = useSessionResult<NatalChart>("chiem-tinh");
+  return <Ctx.Provider value={useMemo(() => ({ chart, setChart, ready }), [chart, setChart, ready])}>{children}</Ctx.Provider>;
 }
 export function useAstro() {
   const ctx = useContext(Ctx);

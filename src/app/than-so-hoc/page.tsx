@@ -46,7 +46,7 @@ export default function ThanSoHocPage() {
       </section>
       <section className="parchment old-frame mt-20 rounded-sm p-8 sm:p-12">
         <h2 className="text-3xl">Riêng tư ngay trên máy bạn</h2>
-        <p className="mt-4 max-w-prose">Phép tính chạy trên trình duyệt. Họ tên và ngày sinh không gửi lên máy chủ, không lưu lại và không đưa vào đường dẫn. Tải lại trang là kết quả mất.</p>
+        <p className="mt-4 max-w-prose">Phép tính chạy trên trình duyệt. Họ tên và ngày sinh không gửi lên máy chủ và không đưa vào đường dẫn. Kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </section>
       <section className="mt-20">
         <CloudDivider />

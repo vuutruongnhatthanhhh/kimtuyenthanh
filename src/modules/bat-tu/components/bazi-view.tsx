@@ -3,6 +3,7 @@
 import { Printer } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Paywall } from "@/modules/billing/components/paywall";
 import { Button } from "@/components/ui/button";
 import { BRANCHES, ELEMENT_NAMES, STEMS, STEM_ELEMENTS, type Element } from "@/modules/lich/can-chi";
 import { cn, formatDate, pad2 } from "@/lib/utils";
@@ -99,7 +100,7 @@ function formatTerm(iso: string, timeZone: string) {
   return new Intl.DateTimeFormat("vi-VN", { timeZone, hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric", hourCycle: "h23" }).format(new Date(iso));
 }
 
-export function BaziView({ chart }: { chart: BaziChart }) {
+export function BaziView({ chart, actions }: { chart: BaziChart; actions?: ReactNode }) {
   const dm = DAY_MASTERS[chart.dayMaster];
   const dmEl = STEM_ELEMENTS[chart.dayMaster];
   const ps = presentPillars(chart);
@@ -124,6 +125,7 @@ export function BaziView({ chart }: { chart: BaziChart }) {
           </p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
+          {actions}
           <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" aria-hidden="true" />In</Button>
           <Button asChild variant="ghost"><Link href="/bat-tu/lap-la-so">Lập lá số mới</Link></Button>
         </div>
@@ -169,6 +171,8 @@ export function BaziView({ chart }: { chart: BaziChart }) {
             <Item title="Hướng phát triển">{dm.growth}</Item>
           </Section>
 
+          <Paywall module="bat-tu" data={{ ...chart.input, name: undefined }} what="toàn bộ lá số Bát Tự">
+          <div className="space-y-16">
           <Section id="suc-manh" title="Mùa sinh và sức mạnh" lead={`Sinh tháng ${BRANCHES[chart.pillars.month!.branch]}, hành ${ELEMENT_NAMES[dmEl]} của Nhật chủ ở thế ${SEASON_NAMES[chart.season]}.`}>
             <Item title={`Thế ${SEASON_NAMES[chart.season]}`}>{SEASON_TEXT[chart.season]}</Item>
             <ul className="max-w-[68ch] divide-y divide-line/60 border-y border-line/60">
@@ -344,6 +348,8 @@ export function BaziView({ chart }: { chart: BaziChart }) {
             </div>
             <p className="max-w-[68ch] text-sm text-muted">Bát Tự là hệ thống quan niệm truyền thống, chưa được khoa học chứng minh có khả năng dự đoán. Đừng dựa vào lá số để quyết định chuyện sức khỏe, pháp lý hay tài chính.</p>
           </Section>
+          </div>
+          </Paywall>
         </div>
       </div>
     </div>

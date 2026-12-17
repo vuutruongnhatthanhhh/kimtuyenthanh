@@ -65,7 +65,7 @@ export function CompatForm() {
       <div>
         {serverError && <p role="alert" className="mb-4 text-hoa">{serverError}</p>}
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending}>{pending ? "Đang so…" : "Xem tình duyên"}</Button>
-        <p className="mt-4 max-w-prose text-sm text-muted">Kim Tuyền Thanh không lưu ngày sinh, không ghi log và không đưa vào đường dẫn. Kết quả mất khi tải lại trang.</p>
+        <p className="mt-4 max-w-prose text-sm text-muted">Kim Tuyền Thanh không lưu ngày sinh trên máy chủ, không ghi log và không đưa vào đường dẫn. Kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
       </div>
     </form>
   );

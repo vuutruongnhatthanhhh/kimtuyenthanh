@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useSessionResult } from "@/lib/session-result";
 import { PrefillNote, usePrefill } from "@/modules/ho-so/components/prefill-context";
 import { DateInput, parseDmy } from "@/components/shared/date-input";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ export function FengShuiBoard() {
   const [degree, setDegree] = useState("");
   const [fromYear, setFromYear] = useState("");
   const [error, setError] = useState("");
-  const [result, setResult] = useState<FengShuiResult | null>(null);
+  const [result, setResult] = useSessionResult<FengShuiResult>("phong-thuy");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
@@ -99,7 +100,7 @@ export function FengShuiBoard() {
         {error && <p role="alert" className="text-hoa">{error}</p>}
         <div className="space-y-2">
           <Button type="submit" size="lg">Xem hướng hợp tuổi</Button>
-          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Ngày sinh không được gửi đi hay lưu lại.</p>
+          <p className="text-sm text-muted">Mọi thứ được tính ngay trên máy bạn. Ngày sinh không được gửi đi; kết quả chỉ giữ trong thẻ trình duyệt đang mở, đóng thẻ là mất.</p>
         </div>
       </form>
 
