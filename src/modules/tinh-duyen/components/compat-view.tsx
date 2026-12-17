@@ -97,7 +97,7 @@ export function CompatView({ result: c }: { result: Compatibility }) {
             {(a.solar.month <= 2 || b.solar.month <= 2) && <p className="max-w-[68ch] text-sm text-muted">Tuổi tính theo năm âm lịch, đổi vào Tết. Người sinh tháng 1, tháng 2 dương lịch có thể mang tuổi của năm trước; Kim Tuyền Thanh đã đổi lịch tự động.</p>}
           </Section>
 
-          <Paywall module="tinh-duyen" data={[a.input, b.input].map((i) => ({ ...i, name: undefined }))} what="toàn bộ phần so hai người">
+          <Paywall module="tinh-duyen" data={[a.input, b.input].map((i) => ({ ...i, name: undefined }))} what="tổng quan, cung phi Bát trạch, Bát Tự, Thần số học, năm cưới và gợi ý trò chuyện">
           <div className="space-y-16">
           <Section id="tong-quan" title="Tổng quan" lead="Kim Tuyền Thanh không chấm điểm và không kết luận hợp hay không hợp. Dưới đây là những điểm thuận và những điểm nên lưu ý tìm được ở từng phép xem.">
             <div className="grid gap-6 sm:grid-cols-2">

@@ -244,7 +244,7 @@ export function ReadingView({ reading, actions }: { reading: Reading; actions?: 
           </div>
         </div>
 
-        {!gate.unlocked && <PaywallPanel gate={gate} what="luận giải đầy đủ lá số" />}
+        {!gate.unlocked && <PaywallPanel gate={gate} what="luận giải từng cung, danh sách sao và cơ sở luận giải" />}
         {gate.unlocked && (
         <Tabs.Root defaultValue="luan-giai" className="mt-16">
           <Tabs.List aria-label="Nội dung lá số" className="no-print flex gap-6 overflow-x-auto border-b border-line">

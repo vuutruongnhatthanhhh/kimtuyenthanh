@@ -66,7 +66,7 @@ export function useUnlock(module: ModuleId, data: unknown) {
 }
 
 /** Khung mời mở phần còn lại. */
-export function PaywallPanel({ gate, what = "toàn bộ phần luận giải" }: { gate: Gate; what?: string }) {
+export function PaywallPanel({ gate, what = "phần luận giải còn lại" }: { gate: Gate; what?: string }) {
   if (gate.unlocked) return null;
   const balance = gate.wallet?.balance ?? 0;
   const unlimited = hasUnlimited(gate.wallet);
@@ -84,10 +84,12 @@ export function PaywallPanel({ gate, what = "toàn bộ phần luận giải" }:
             <div className="flex items-start gap-3">
               <LockKeyhole className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-2xl">Xem {what}</h2>
+                <p className="text-sm font-medium tracking-wide text-gold uppercase">Kết quả mới hiển thị một phần</p>
+                <h2 className="mt-1 font-display text-2xl">Dùng lượt để xem đầy đủ kết quả</h2>
+                <p className="mt-2 text-soft">Phần chưa mở: <strong className="font-medium text-ink">{what}</strong>.</p>
                 {gate.status === "guest" && <p className="mt-2 text-soft">Tạo tài khoản miễn phí để xem tiếp. Tài khoản mới được tặng 1 lượt, đủ để mở kết quả này. Kết quả đang xem vẫn được giữ khi bạn quay lại trong tab này.</p>}
                 {gate.status === "locked" && balance > 0 && <p className="mt-2 text-soft">Bạn còn <strong className="text-ink">{balance} lượt</strong>. Mở kết quả này dùng 1 lượt; xem lại sau đó với đúng thông tin này không tốn thêm lượt.</p>}
-                {gate.status === "locked" && balance === 0 && !unlimited && <p className="mt-2 text-soft">Bạn đã dùng hết lượt. Mua thêm để xem tiếp: {PACKAGES.map((p) => `${p.name} ${formatVnd(p.price)}`).join(", ")}.</p>}
+                {gate.status === "locked" && balance === 0 && !unlimited && <p className="mt-2 text-soft">Bạn đã dùng hết lượt. Mua thêm để mở phần còn lại: {PACKAGES.map((p) => `${p.name} ${formatVnd(p.price)}`).join(", ")}.</p>}
                 {gate.status === "unavailable" && <p className="mt-2 text-soft">{gate.error ?? "Chức năng này chưa sẵn sàng."}</p>}
                 {gate.error && gate.status === "locked" && <p role="alert" className="mt-2 text-danger">{gate.error}</p>}
               </div>

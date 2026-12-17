@@ -157,7 +157,7 @@ export function NumerologyView({ chart, actions }: { chart: NumerologyChart; act
             </div>
           </Section>
 
-          <Paywall module="than-so-hoc" data={chart.input} what="tất cả các con số còn lại">
+          <Paywall module="than-so-hoc" data={chart.input} what="các con số từ tên, biểu đồ ngày sinh, đỉnh cao và thử thách, năm cá nhân">
           <div className="space-y-16">
           <Section id="ten" title="Các con số từ tên" lead="Tên đầy đủ cho biết cách bạn thể hiện ra ngoài và điều bạn khao khát bên trong.">
             {!chart.expression && (

@@ -130,7 +130,7 @@ export function AstroView({ chart, actions }: { chart: NatalChart; actions?: Rea
             )}
           </Section>
 
-          <Paywall module="chiem-tinh" data={{ ...chart.input, name: undefined }} what="toàn bộ bản đồ sao">
+          <Paywall module="chiem-tinh" data={{ ...chart.input, name: undefined }} what="các hành tinh, mười hai nhà, góc chiếu và cân bằng nguyên tố">
           <div className="space-y-16">
           <Section id="hanh-tinh" title="Các hành tinh" lead="Mỗi hành tinh là một phần trong con người bạn; cung cho biết phần đó biểu hiện theo phong cách nào, nhà cho biết nó hoạt động trong lĩnh vực nào.">
             <div className="overflow-x-auto" role="region" aria-label="Bảng vị trí hành tinh" tabIndex={0}>

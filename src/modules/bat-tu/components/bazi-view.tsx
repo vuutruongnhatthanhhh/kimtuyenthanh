@@ -171,7 +171,7 @@ export function BaziView({ chart, actions }: { chart: BaziChart; actions?: React
             <Item title="Hướng phát triển">{dm.growth}</Item>
           </Section>
 
-          <Paywall module="bat-tu" data={{ ...chart.input, name: undefined }} what="toàn bộ lá số Bát Tự">
+          <Paywall module="bat-tu" data={{ ...chart.input, name: undefined }} what="mùa sinh và sức mạnh, ngũ hành, thập thần, hợp xung, thần sát, đại vận và lưu niên">
           <div className="space-y-16">
           <Section id="suc-manh" title="Mùa sinh và sức mạnh" lead={`Sinh tháng ${BRANCHES[chart.pillars.month!.branch]}, hành ${ELEMENT_NAMES[dmEl]} của Nhật chủ ở thế ${SEASON_NAMES[chart.season]}.`}>
             <Item title={`Thế ${SEASON_NAMES[chart.season]}`}>{SEASON_TEXT[chart.season]}</Item>
