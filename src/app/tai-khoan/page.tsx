@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/supabase/server";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { AccountSettings } from "@/modules/account/components/account-settings";
+import { SignOutButton } from "@/modules/account/components/sign-out-button";
 import { getWallet } from "@/modules/billing/actions";
 import { WalletCard } from "@/modules/billing/components/wallet-card";
 
@@ -20,6 +21,10 @@ export default async function AccountPage() {
   ]);
   return (
     <Page title="Cài đặt tài khoản">
+      <div className="mb-14 flex max-w-2xl flex-wrap items-center justify-between gap-4 rounded-sm border border-line/70 bg-umber/50 px-5 py-4">
+        <p className="text-soft">Đăng nhập bằng <span className="text-ink">{session.user.email}</span></p>
+        <SignOutButton />
+      </div>
       {wallet && (
         <section aria-labelledby="luot-xem" className="mb-14 max-w-2xl">
           <h2 id="luot-xem" className="mb-4 text-3xl">Lượt xem</h2>
