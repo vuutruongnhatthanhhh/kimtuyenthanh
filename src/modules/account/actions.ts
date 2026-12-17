@@ -123,10 +123,11 @@ export async function changePassword(_prev: FormState, form: FormData): Promise<
   return { success: "Đã đổi mật khẩu. Lần đăng nhập sau hãy dùng mật khẩu mới." };
 }
 
+/** Thu hồi phiên và xóa cookie. Trình duyệt tự chuyển trang (useSignOut) để header cập nhật ngay. */
 export async function signOut() {
   const supabase = await getServerClient();
   await supabase?.auth.signOut();
-  redirect("/");
+  revalidatePath("/", "layout");
 }
 
 export async function updateDisplayName(_prev: FormState, form: FormData): Promise<FormState> {

@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
-import { clearSessionResults } from "@/lib/session-result";
 import { TextField } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
-import { changePassword, requestAccountDeletion, signOut, updateDisplayName } from "../actions";
+import { changePassword, requestAccountDeletion, updateDisplayName } from "../actions";
+import { useSignOut } from "./use-sign-out";
 import { FormMessage } from "./auth-form";
 
 export function AccountSettings({ email, displayName }: { email: string; displayName: string }) {
   const [nameState, saveName, savingName] = useActionState(updateDisplayName, {});
   const [passwordState, savePassword, savingPassword] = useActionState(changePassword, {});
   const [deleteState, requestDelete, deleting] = useActionState(requestAccountDeletion, {});
+  const signOut = useSignOut();
   return (
     <div className="max-w-xl space-y-14">
       <form action={saveName} className="space-y-4">
@@ -31,7 +32,7 @@ export function AccountSettings({ email, displayName }: { email: string; display
         <Button type="submit" disabled={savingPassword}>{savingPassword ? "Đang đổi…" : "Đổi mật khẩu"}</Button>
         <p className="text-sm text-muted">Quên mật khẩu hiện tại? Dùng <Link href="/quen-mat-khau" className="underline underline-offset-2 hover:text-ink">Quên mật khẩu</Link> để nhận email đặt lại.</p>
       </form>
-      <form action={signOut} onSubmit={clearSessionResults}><Button variant="outline">Đăng xuất</Button></form>
+      <form action={signOut}><Button variant="outline">Đăng xuất</Button></form>
       <form action={requestDelete} className="space-y-4 border-t border-danger/40 pt-8">
         <h2 className="text-2xl">Xóa dữ liệu và tài khoản</h2>
         <p className="text-soft">Mọi hồ sơ và dữ liệu đã lưu bị xóa ngay và không khôi phục được. Tài khoản đăng nhập được xóa sau khi chúng tôi xử lý yêu cầu.</p>
