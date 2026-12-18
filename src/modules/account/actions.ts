@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { notifyAdmin, vnTime } from "@/lib/notify/telegram";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { SITE } from "@/config/site";
@@ -64,6 +66,11 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     // Email đã có tài khoản: trả cùng thông báo để không tiết lộ email nào đã đăng ký.
     if (error.code === "email_exists" || error.code === "user_already_exists" || /already/i.test(error.message)) return { success: SIGNED_UP };
     return { error: "Chưa tạo được tài khoản. Vui lòng thử lại sau." };
+  }
+  // Đăng ký lại bằng email chưa xác minh cũng trả về người dùng cũ: chỉ báo khi tài khoản vừa được tạo.
+  const created = Date.parse(data.user?.created_at ?? "");
+  if (Date.now() - created < 2 * 60_000) {
+    after(() => notifyAdmin([`🆕 ${SITE.name}: người dùng mới đăng ký`, `Email: ${parsed.data.email}`, `Lúc: ${vnTime()}`]));
   }
   try {
     await sendConfirmEmail(parsed.data.email, confirmLink(data.properties.hashed_token, "signup", safePath(form.get("tiep"))));
@@ -137,16 +144,4 @@ export async function updateDisplayName(_prev: FormState, form: FormData): Promi
   if (!supabase || !user) return { error: "Bạn cần đăng nhập." };
   const { error } = await supabase.from("profiles").upsert({ id: user.id, display_name: parsed.data || null });
   return error ? { error: "Chưa lưu được. Vui lòng thử lại." } : { success: "Đã lưu tên hiển thị." };
-}
-
-/** Xóa ngay toàn bộ dữ liệu đã lưu và ghi nhận yêu cầu xóa tài khoản. */
-export async function requestAccountDeletion(_prev: FormState, form: FormData): Promise<FormState> {
-  if (form.get("confirm") !== "XÓA") return { error: "Nhập đúng chữ XÓA để xác nhận." };
-  const { supabase, user } = await getSession();
-  if (!supabase || !user) return { error: "Bạn cần đăng nhập." };
-  const request = await supabase.from("account_deletion_requests").upsert({ user_id: user.id }, { onConflict: "user_id", ignoreDuplicates: true });
-  const profiles = await supabase.from("birth_profiles").delete().eq("user_id", user.id);
-  if (request.error || profiles.error) return { error: "Chưa hoàn tất được yêu cầu. Vui lòng thử lại." };
-  revalidatePath("/", "layout");
-  return { success: "Đã xóa mọi hồ sơ và ghi nhận yêu cầu xóa tài khoản." };
 }

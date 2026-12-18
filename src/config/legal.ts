@@ -1,4 +1,4 @@
-export interface LegalPage { title: string; lead: string; updated?: string; /** Hiện thẻ Facebook, Zalo ở đầu trang. */ contact?: boolean; sections: { h: string; p: string[] }[] }
+export interface LegalPage { title: string; lead: string; updated?: string; /** Hiện thẻ Facebook, Zalo, email ở đầu trang. */ contact?: boolean; sections: { h: string; p: string[] }[] }
 
 /** Ngày hiệu lực của bản chính sách hiện tại. Sửa nội dung thì cập nhật ngày này. */
 const UPDATED = "18/12/2026";
@@ -43,8 +43,8 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       { h: "Khi bạn chọn lưu", p: ["Chúng tôi chỉ lưu sau khi bạn bấm đồng ý. Dữ liệu gồm họ tên trong hồ sơ, quan hệ với bạn (bản thân, con, bố mẹ…), ngày giờ sinh, nơi sinh nếu bạn nhập, giới tính dùng để tính. Mục đích duy nhất là để bạn mở lại các công cụ mà không phải nhập lại. Kết quả xem từ hồ sơ (lá số, các con số, hướng nhà…) được tính lại mỗi lần mở và không được lưu.", "Mỗi tài khoản chỉ đọc được dữ liệu của chính mình; quy tắc này được thực thi ngay trong cơ sở dữ liệu."] },
       { h: "Tài khoản", p: ["Chúng tôi lưu email để đăng nhập. Mật khẩu do dịch vụ xác thực Supabase xử lý và chúng tôi không đọc được. Email xác nhận đăng ký và đặt lại mật khẩu được gửi từ hộp thư của Kim Tuyền Thanh qua máy chủ thư (SMTP); địa chỉ email của bạn chỉ được dùng để gửi những thư đó. Trình duyệt giữ cookie phiên đăng nhập, không có cookie quảng cáo."] },
       { h: "Nơi lưu trữ và chia sẻ", p: ["Chúng tôi không bán dữ liệu và không gửi ngày giờ sinh cho dịch vụ AI bên thứ ba. Dữ liệu tài khoản, hồ sơ và đơn mua nằm trên hạ tầng của Supabase; máy chủ của dịch vụ này có thể đặt ở ngoài Việt Nam. Chúng tôi chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu."] },
-      { h: "Giữ dữ liệu bao lâu", p: ["Hồ sơ được giữ đến khi bạn xóa. Mã kết quả đã mở và lịch sử đơn mua được giữ trong thời gian tài khoản còn hoạt động. Khi tài khoản bị xóa, mọi hồ sơ, lượt, gói tháng và kết quả đã mở bị xóa theo; riêng thông tin đơn mua có thể được giữ thêm trong thời hạn pháp luật yêu cầu để đối soát."] },
-      { h: "Quyền của bạn", p: ["Bạn xem, sửa hoặc xóa được từng hồ sơ bất cứ lúc nào, và có thể rút lại sự đồng ý lưu dữ liệu bằng cách xóa hồ sơ. Trong phần Cài đặt tài khoản, bạn có thể xóa toàn bộ dữ liệu và yêu cầu xóa tài khoản; tài khoản đăng nhập được xóa trong vòng 30 ngày kể từ khi nhận yêu cầu. Bạn có quyền khiếu nại về việc xử lý dữ liệu cá nhân qua trang Liên hệ hoặc tới cơ quan có thẩm quyền."] },
+      { h: "Giữ dữ liệu bao lâu", p: ["Hồ sơ được giữ đến khi bạn xóa. Mã kết quả đã mở và lịch sử đơn mua được giữ trong thời gian tài khoản còn hoạt động."] },
+      { h: "Quyền của bạn", p: ["Bạn xem, sửa hoặc xóa được từng hồ sơ bất cứ lúc nào, và có thể rút lại sự đồng ý lưu dữ liệu bằng cách xóa hồ sơ. Bạn có quyền khiếu nại về việc xử lý dữ liệu cá nhân qua trang Liên hệ hoặc tới cơ quan có thẩm quyền."] },
     ],
   },
   "chinh-sach-thanh-toan": {
@@ -57,7 +57,6 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       { h: "Cách tính lượt", p: ["Mở một kết quả dùng 1 lượt. Xem lại kết quả đó với đúng thông tin đã nhập không tốn thêm lượt. Đổi thông tin (ví dụ ngày giờ sinh khác, người khác, lần trải bài mới) là một kết quả mới. Khi gói tháng còn hạn, mở kết quả không trừ lượt.", "Lượt mua không hết hạn và không chuyển được sang tài khoản khác."] },
       { h: "Thanh toán", p: ["Thanh toán bằng chuyển khoản ngân hàng qua mã VietQR. Kim Tuyền Thanh không nhận và không lưu thông tin thẻ hay tài khoản ngân hàng. Lượt được cộng tự động khi hệ thống xác nhận đã nhận đủ tiền.", "Kim Tuyền Thanh không xuất hóa đơn giá trị gia tăng (VAT) cho các gói lượt xem."] },
       { h: "Hoàn tiền", p: ["Lượt đã mua (kể cả lượt chưa dùng) và gói tháng không được hoàn tiền, vì nội dung được mở ngay khi bạn dùng và lượt không hết hạn.", "Trường hợp ngoại lệ do lỗi hệ thống: bạn đã chuyển tiền mà không được cộng lượt, bị trừ tiền hai lần cho cùng một đơn, hoặc chuyển dư so với giá gói. Hãy liên hệ qua trang Liên hệ kèm mã đơn và ảnh chụp giao dịch. Chúng tôi kiểm tra và cộng lượt hoặc hoàn tiền về đúng tài khoản đã chuyển trong vòng 7 ngày làm việc kể từ khi nhận đủ thông tin."] },
-      { h: "Khi xóa tài khoản", p: ["Khi bạn xóa tài khoản, lượt còn lại và thời gian còn lại của gói tháng bị hủy theo và không được hoàn tiền hay chuyển sang tài khoản khác."] },
       { h: "Nội dung mua là gì", p: ["Bạn trả tiền cho việc xem đầy đủ nội dung tham khảo, tìm hiểu văn hóa. Kim Tuyền Thanh không bán dịch vụ hóa giải, cải vận hay cam kết bất kỳ kết quả nào trong đời sống."] },
     ],
   },
@@ -76,11 +75,11 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
   },
   "lien-he": {
     title: "Liên hệ",
-    lead: "Nhắn cho Kim Tuyền Thanh qua Facebook hoặc Zalo.",
+    lead: "Nhắn cho Kim Tuyền Thanh qua Facebook, Zalo hoặc gửi email tới contact@kimtuyenthanh.com.",
     contact: true,
     sections: [
       { h: "Thanh toán chưa được cộng lượt", p: ["Hãy gửi mã đơn (nằm trong nội dung chuyển khoản, dạng KTT…) và ảnh chụp giao dịch. Chúng tôi kiểm tra và xử lý trong vòng 7 ngày làm việc."] },
-      { h: "Dữ liệu cá nhân", p: ["Xóa hồ sơ hoặc xóa dữ liệu tài khoản bạn làm được ngay trong phần Cài đặt tài khoản. Câu hỏi hay khiếu nại về dữ liệu cá nhân, hãy nhắn qua một trong hai kênh trên."] },
+      { h: "Dữ liệu cá nhân", p: ["Xóa từng hồ sơ bạn làm được ngay trong trang Hồ sơ của tôi. Câu hỏi hay khiếu nại về dữ liệu cá nhân, hãy nhắn qua một trong các kênh trên."] },
       { h: "Lưu ý an toàn", p: ["Kim Tuyền Thanh không bao giờ hỏi mật khẩu hay mã OTP, và không nhận chuyển khoản ngoài trang thanh toán của website. Không bán vật phẩm hay dịch vụ hóa giải qua tin nhắn."] },
     ],
   },

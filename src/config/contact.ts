@@ -2,6 +2,7 @@
 export const CONTACT = {
   facebook: "https://www.facebook.com/profile.php?id=61597861763344",
   zaloPhone: "0812303471",
+  email: "contact@kimtuyenthanh.com",
 } as const;
 
 export const zaloUrl = (phone: string) => `https://zalo.me/${phone}`;

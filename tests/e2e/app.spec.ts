@@ -605,6 +605,15 @@ test("chưa kết nối Supabase: báo rõ, không giả lập", async ({ page }
   }
 });
 
+test("trang quản trị: khách chưa đăng nhập không xem được", async ({ page }) => {
+  for (const path of ["/admin", "/admin/nguoi-dung", "/admin/don-hang", "/admin/quan-tri-vien", "/admin/nguoi-dung/aaaaaaaa-0000-4000-8000-000000000001"]) {
+    await page.goto(path);
+    if (supabaseConfigured) await expect(page).toHaveURL(/\/dang-nhap\?tiep=%2Fadmin/);
+    else await expect(page.getByRole("heading", { name: "Tài khoản chưa được cấu hình" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Quản trị" })).toHaveCount(0);
+  }
+});
+
 test("tra cứu: đổi lịch", async ({ page }) => {
   await page.goto("/tra-cuu");
   await page.getByLabel("Ngày", { exact: true }).fill("29");

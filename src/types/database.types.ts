@@ -11,6 +11,16 @@ type Table<Row, Required extends keyof Row = never> = {
   Relationships: [];
 };
 
+export type AdminAction = "credits" | "unlimited" | "grant_admin" | "revoke_admin" | "internal" | "test_order";
+export interface AdminUserRow {
+  id: string; email: string | null; created_at: string; last_sign_in_at: string | null; email_confirmed_at: string | null;
+  balance: number; unlimited_until: string | null; paid_total: number; paid_count: number; unlock_count: number; is_admin: boolean; is_internal: boolean; total_count: number;
+}
+export interface AdminOrderRow {
+  order_code: number; user_id: string; email: string | null; package: "le-1" | "goi-10" | "thang"; amount: number;
+  status: "pending" | "paid" | "canceled"; created_at: string; paid_at: string | null; is_test: boolean; is_internal: boolean; total_count: number;
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -28,15 +38,32 @@ export type Database = {
       account_deletion_requests: Table<{ id: string; user_id: string; created_at: string }, "user_id">;
       credit_accounts: Table<{ user_id: string; balance: number; unlimited_until: string | null; created_at: string; updated_at: string }, "user_id">;
       billing_orders: Table<
-        { order_code: number; user_id: string; package: "le-1" | "goi-10" | "thang"; amount: number; status: "pending" | "paid" | "canceled"; created_at: string; paid_at: string | null },
+        { order_code: number; user_id: string; package: "le-1" | "goi-10" | "thang"; amount: number; status: "pending" | "paid" | "canceled"; created_at: string; paid_at: string | null; is_test: boolean },
         "order_code" | "user_id" | "package" | "amount"
       >;
       unlocks: Table<{ id: string; user_id: string; module: string; fingerprint: string; via: "credit" | "unlimited"; created_at: string }, "user_id" | "module" | "fingerprint" | "via">;
+      internal_accounts: Table<{ user_id: string; created_at: string; created_by: string | null }, "user_id">;
+      admins: Table<{ user_id: string; created_at: string; created_by: string | null }, "user_id">;
+      admin_audit_log: Table<
+        { id: string; admin_id: string | null; admin_email: string | null; target_user_id: string | null; target_email: string | null; action: AdminAction; detail: Json; note: string | null; created_at: string },
+        "action"
+      >;
     };
     Views: Record<never, never>;
     Functions: {
       spend_unlock: { Args: { p_module: string; p_fingerprint: string }; Returns: "guest" | "invalid" | "already" | "unlimited" | "credit" | "no_credit" };
       grant_order: { Args: { p_order_code: number }; Returns: boolean };
+      is_admin: { Args: Record<never, never>; Returns: boolean };
+      admin_stats: { Args: Record<never, never>; Returns: { user_count: number; paid_total: number; paid_count: number; active_unlimited: number; pending_count: number }[] };
+      admin_list_users: { Args: { p_search?: string | null; p_user?: string | null; p_limit?: number; p_offset?: number }; Returns: AdminUserRow[] };
+      admin_list_orders: { Args: { p_status?: string | null; p_user?: string | null; p_search?: string | null; p_limit?: number; p_offset?: number }; Returns: AdminOrderRow[] };
+      admin_list_admins: { Args: Record<never, never>; Returns: { user_id: string; email: string; created_at: string; created_by_email: string | null }[] };
+      admin_adjust_credits: { Args: { p_admin: string; p_user: string; p_delta: number; p_note: string | null }; Returns: number };
+      admin_set_unlimited: { Args: { p_admin: string; p_user: string; p_days: number; p_note: string | null }; Returns: string | null };
+      admin_grant: { Args: { p_admin: string; p_email: string }; Returns: "ok" | "not_found" | "already" };
+      admin_revoke: { Args: { p_admin: string; p_user: string }; Returns: "ok" | "self" | "not_admin" };
+      admin_set_internal: { Args: { p_admin: string; p_user: string; p_internal: boolean }; Returns: boolean };
+      admin_set_order_test: { Args: { p_admin: string; p_order: number; p_test: boolean }; Returns: boolean };
     };
     Enums: Record<never, never>;
     CompositeTypes: Record<never, never>;

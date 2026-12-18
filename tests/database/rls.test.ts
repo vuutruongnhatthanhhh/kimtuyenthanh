@@ -32,7 +32,7 @@ beforeAll(async () => {
   await db.exec(`
     create role anon nologin; create role authenticated nologin; create role service_role nologin;
     create schema auth;
-    create table auth.users (id uuid primary key);
+    create table auth.users (id uuid primary key, email varchar(255), created_at timestamptz default now(), last_sign_in_at timestamptz, email_confirmed_at timestamptz);
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema auth, public to anon, authenticated;
     -- Giống Supabase: mặc định cấp toàn quyền, migration phải tự siết lại.
@@ -45,13 +45,13 @@ beforeAll(async () => {
 }, 60_000);
 
 beforeEach(async () => {
-  await db.exec(`delete from auth.users; insert into auth.users values ('${A}'), ('${B}')`);
+  await db.exec(`delete from auth.users; insert into auth.users (id, email) values ('${A}', 'an@example.com'), ('${B}', 'binh@example.com')`);
 });
 
 describe("Lược đồ", () => {
   it("bật RLS trên mọi bảng public", async () => {
     const { rows } = await db.query<Row>("select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'");
-    expect(rows.map((r) => r.relname).sort()).toEqual(["account_deletion_requests", "billing_orders", "birth_profiles", "credit_accounts", "profiles", "services", "unlocks", "user_consents"]);
+    expect(rows.map((r) => r.relname).sort()).toEqual(["account_deletion_requests", "admin_audit_log", "admins", "billing_orders", "birth_profiles", "credit_accounts", "internal_accounts", "profiles", "services", "unlocks", "user_consents"]);
     expect(rows.filter((r) => !r.relrowsecurity)).toEqual([]);
   });
 
@@ -157,5 +157,108 @@ describe("Xóa dữ liệu", () => {
       expect(rows).toEqual([]);
     }
     expect(await as(B, "select id from birth_profiles")).toHaveLength(1);
+  });
+});
+
+describe("Quản trị", () => {
+  /** Máy chủ gọi bằng khóa service_role; trong PGlite chạy bằng quyền chủ cơ sở dữ liệu. */
+  const server = async (sql: string) => (await db.query<Row>(sql)).rows;
+  beforeEach(async () => { await db.exec(`insert into admins (user_id) values ('${A}')`); });
+
+  it("trình duyệt không đọc được danh sách quản trị và nhật ký, không gọi được hàm quản trị", async () => {
+    for (const t of ["admins", "admin_audit_log", "internal_accounts"]) {
+      await expect(as(A, `select * from ${t}`)).rejects.toThrow(/permission denied/);
+      await expect(as(null, `select * from ${t}`)).rejects.toThrow(/permission denied/);
+    }
+    await expect(as(A, `insert into admins (user_id) values ('${B}')`)).rejects.toThrow(/permission denied/);
+    for (const f of ["admin_stats()", "admin_list_users()", "admin_list_orders()", "admin_list_admins()", `admin_adjust_credits('${A}', '${B}', 5, 'x')`, `admin_set_unlimited('${A}', '${B}', 30, 'x')`, `admin_grant('${A}', 'binh@example.com')`, `admin_revoke('${A}', '${B}')`, `admin_set_internal('${A}', '${B}', true)`, `admin_set_order_test('${A}', 1, true)`]) {
+      await expect(as(A, `select * from ${f}`)).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it("is_admin chỉ đúng với quản trị viên đang đăng nhập", async () => {
+    expect(await as(A, "select is_admin() as r")).toEqual([{ r: true }]);
+    expect(await as(B, "select is_admin() as r")).toEqual([{ r: false }]);
+    await expect(as(null, "select is_admin()")).rejects.toThrow(/permission denied/);
+  });
+
+  it("chỉnh lượt: cộng, trừ, không trừ quá số đang có, có nhật ký", async () => {
+    expect(await server(`select admin_adjust_credits('${A}', '${B}', 5, 'bù lỗi') as r`)).toEqual([{ r: 6 }]);
+    expect(await server(`select admin_adjust_credits('${A}', '${B}', -2, null) as r`)).toEqual([{ r: 4 }]);
+    await expect(server(`select admin_adjust_credits('${A}', '${B}', -9, null)`)).rejects.toThrow(/check/);
+    await expect(server(`select admin_adjust_credits('${A}', '${B}', 0, null)`)).rejects.toThrow(/invalid_delta/);
+    expect(await as(B, "select balance from credit_accounts")).toEqual([{ balance: 4 }]);
+    const log = await server("select admin_email, target_email, action, detail, note from admin_audit_log order by created_at");
+    expect(log).toEqual([
+      { admin_email: "an@example.com", target_email: "binh@example.com", action: "credits", detail: { delta: 5, balance: 6 }, note: "bù lỗi" },
+      { admin_email: "an@example.com", target_email: "binh@example.com", action: "credits", detail: { delta: -2, balance: 4 }, note: null },
+    ]);
+  });
+
+  it("người không phải quản trị viên không ghi được dù gọi qua máy chủ", async () => {
+    await expect(server(`select admin_adjust_credits('${B}', '${B}', 99, null)`)).rejects.toThrow(/not_admin/);
+    await expect(server(`select admin_grant('${B}', 'binh@example.com')`)).rejects.toThrow(/not_admin/);
+    expect(await as(B, "select balance from credit_accounts")).toEqual([{ balance: 1 }]);
+  });
+
+  it("gói tháng: gia hạn cộng dồn, hủy về null", async () => {
+    await server(`select admin_set_unlimited('${A}', '${B}', 30, null)`);
+    const [first] = await server(`select unlimited_until > now() + interval '29 days' and unlimited_until < now() + interval '31 days' as ok from credit_accounts where user_id = '${B}'`);
+    expect(first.ok).toBe(true);
+    await server(`select admin_set_unlimited('${A}', '${B}', 30, null)`);
+    const [second] = await server(`select unlimited_until > now() + interval '59 days' as ok from credit_accounts where user_id = '${B}'`);
+    expect(second.ok).toBe(true);
+    await server(`select admin_set_unlimited('${A}', '${B}', 0, 'hủy')`);
+    expect(await as(B, "select unlimited_until from credit_accounts")).toEqual([{ unlimited_until: null }]);
+  });
+
+  it("thêm và gỡ quản trị viên; không tự gỡ quyền mình", async () => {
+    expect(await server(`select admin_grant('${A}', '  BINH@example.com ') as r`)).toEqual([{ r: "ok" }]);
+    expect(await server(`select admin_grant('${A}', 'binh@example.com') as r`)).toEqual([{ r: "already" }]);
+    expect(await server(`select admin_grant('${A}', 'khong-co@example.com') as r`)).toEqual([{ r: "not_found" }]);
+    expect(await as(B, "select is_admin() as r")).toEqual([{ r: true }]);
+    expect(await server(`select admin_revoke('${A}', '${A}') as r`)).toEqual([{ r: "self" }]);
+    expect(await server(`select admin_revoke('${B}', '${A}') as r`)).toEqual([{ r: "ok" }]);
+    expect(await server(`select admin_revoke('${B}', '${A}') as r`)).toEqual([{ r: "not_admin" }]);
+    expect(await server("select email from admin_list_admins()")).toEqual([{ email: "binh@example.com" }]);
+  });
+
+  it("danh sách người dùng: tìm theo email, đếm tổng, tính tiền đã trả", async () => {
+    await server(`insert into billing_orders (order_code, user_id, package, amount, status) values (1, '${B}', 'goi-10', 100000, 'paid'), (2, '${B}', 'le-1', 20000, 'pending')`);
+    const all = await server("select email, total_count from admin_list_users()");
+    expect(all.map((r) => r.email).sort()).toEqual(["an@example.com", "binh@example.com"]);
+    expect(Number(all[0].total_count)).toBe(2);
+    const [b] = await server("select email, balance, paid_total, paid_count, is_admin from admin_list_users('BINH')");
+    expect({ ...b, paid_total: Number(b.paid_total), paid_count: Number(b.paid_count) }).toEqual({ email: "binh@example.com", balance: 1, paid_total: 100000, paid_count: 1, is_admin: false });
+    expect(await server("select email from admin_list_users('%')")).toEqual([]);
+    const orders = await server("select order_code, email from admin_list_orders('pending')");
+    expect(orders.map((o) => ({ ...o, order_code: Number(o.order_code) }))).toEqual([{ order_code: 2, email: "binh@example.com" }]);
+    const [s] = await server("select * from admin_stats()");
+    expect(Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Number(v)]))).toEqual({ user_count: 2, paid_total: 100000, paid_count: 1, active_unlimited: 0, pending_count: 1 });
+  });
+
+  it("tài khoản nội bộ và đơn test không tính vào tổng quan", async () => {
+    await server(`insert into billing_orders (order_code, user_id, package, amount, status) values (1, '${A}', 'goi-10', 100000, 'paid'), (2, '${B}', 'le-1', 20000, 'paid'), (3, '${B}', 'goi-10', 100000, 'paid')`);
+    const stats = async () => Object.fromEntries(Object.entries((await server("select * from admin_stats()"))[0]).map(([k, v]) => [k, Number(v)]));
+    expect(await stats()).toMatchObject({ user_count: 2, paid_total: 220000, paid_count: 3 });
+
+    expect(await server(`select admin_set_internal('${A}', '${A}', true) as r`)).toEqual([{ r: true }]);
+    expect(await server(`select admin_set_internal('${A}', '${A}', true) as r`)).toEqual([{ r: false }]);
+    expect(await server(`select admin_set_order_test('${A}', 3, true) as r`)).toEqual([{ r: true }]);
+    expect(await server(`select admin_set_order_test('${A}', 3, true) as r`)).toEqual([{ r: false }]);
+    expect(await stats()).toMatchObject({ user_count: 1, paid_total: 20000, paid_count: 1 });
+
+    const users = await server("select email, is_internal from admin_list_users() order by email");
+    expect(users).toEqual([{ email: "an@example.com", is_internal: true }, { email: "binh@example.com", is_internal: false }]);
+    const orders = await server("select order_code, is_test, is_internal from admin_list_orders() order by order_code");
+    expect(orders.map((o) => ({ ...o, order_code: Number(o.order_code) }))).toEqual([
+      { order_code: 1, is_test: false, is_internal: true }, { order_code: 2, is_test: false, is_internal: false }, { order_code: 3, is_test: true, is_internal: false },
+    ]);
+
+    await server(`select admin_set_internal('${A}', '${A}', false)`);
+    await server(`select admin_set_order_test('${A}', 3, false)`);
+    expect(await stats()).toMatchObject({ user_count: 2, paid_total: 220000, paid_count: 3 });
+    expect((await server("select action from admin_audit_log where action in ('internal', 'test_order')")).map((r) => r.action).sort()).toEqual(["internal", "internal", "test_order", "test_order"]);
+    await expect(server(`select admin_set_internal('${B}', '${B}', true)`)).rejects.toThrow(/not_admin/);
   });
 });

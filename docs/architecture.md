@@ -34,7 +34,7 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 
 ## Quyết định chính
 
-- **Key đặc quyền chỉ để tạo liên kết email và ghi nhận thanh toán.** `src/lib/supabase/admin.ts` chỉ mở `auth.admin` cho `generateLink` (xác nhận đăng ký, đặt lại mật khẩu) và `getBillingDb()` cho đơn payOS (`src/modules/billing/server`); thư do `src/lib/mail` gửi qua SMTP bằng nodemailer. Mọi truy vấn dữ liệu mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
+- **Key đặc quyền chỉ để tạo liên kết email, ghi nhận thanh toán và trang quản trị.** `src/lib/supabase/admin.ts` chỉ mở `auth.admin` cho `generateLink` (xác nhận đăng ký, đặt lại mật khẩu), `getBillingDb()` cho đơn payOS (`src/modules/billing/server`) và `getAdminDb()` cho `/admin`, chỉ gọi sau khi `requireAdmin` / `assertAdmin` đã hỏi hàm `is_admin()` bằng phiên đăng nhập; thư do `src/lib/mail` gửi qua SMTP bằng nodemailer. Mọi truy vấn dữ liệu mang phiên của người dùng và đi qua RLS. `supabase/config.ts` trả `null` khi thiếu cấu hình nên build không lỗi.
 - **Cách ly bằng database.** Ngoài RLS còn có khóa ngoại kép `(id, user_id)`, vì kiểm tra khóa ngoại của PostgreSQL bỏ qua RLS.
 - **Danh mục dịch vụ** đọc từ `src/config/services.ts`. Bảng `services` đã sẵn sàng nhưng giao diện chưa đọc từ đó; test bảo đảm hai bên khớp nhau.
 
@@ -50,6 +50,12 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 - `plans.ts`: bảng giá (nguồn duy nhất, máy chủ không tin số tiền từ trình duyệt) và mã module.
 - `components/paywall.tsx`: `useUnlock(module, data)` băm SHA-256 dữ liệu đầu vào trên trình duyệt; `Paywall` bọc phần cần mở. Máy chủ (`actions.ts`) băm thêm HMAC với `UNLOCK_SECRET` và mã tài khoản trước khi ghi `unlocks`, nên mở rồi thì xem lại cùng dữ liệu không tốn lượt.
 - `server/orders.ts`: tạo đơn payOS, `confirmOrder` hỏi payOS trạng thái thật rồi gọi `grant_order` (cộng một lần). Dùng chung cho webhook `/api/payos/webhook` và trang `/premium/ket-qua`.
+
+## Quản trị (`src/modules/admin`)
+
+- `server/guard.ts`: `requireAdmin` cho trang (chưa đăng nhập → đăng nhập, không phải quản trị viên → 404), `assertAdmin` cho server action. Trang và action đều tự kiểm tra, không dựa vào layout.
+- Dữ liệu đọc qua các hàm SQL `admin_list_users`, `admin_list_orders`, `admin_list_admins`, `admin_stats` (cần đọc email trong `auth.users`). Ghi qua `admin_adjust_credits`, `admin_set_unlimited`, `admin_grant`, `admin_revoke`: chỉ `service_role` gọi được, tự kiểm tra lại người gọi có trong `admins` và ghi `admin_audit_log`.
+- Quản trị viên không xem hồ sơ ngày sinh hay mã kết quả đã mở, chỉ thấy số kết quả đã mở theo từng công cụ.
 
 ## Kiểm thử
 

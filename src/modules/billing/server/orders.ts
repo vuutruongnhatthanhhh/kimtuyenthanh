@@ -1,8 +1,10 @@
 import "server-only";
 import { randomInt } from "node:crypto";
+import { after } from "next/server";
+import { maskAccount, notifyAdmin, vnTime } from "@/lib/notify/telegram";
 import { SITE } from "@/config/site";
 import { getBillingDb } from "@/lib/supabase/admin";
-import { packageById, type PackageId } from "../plans";
+import { formatVnd, packageById, type PackageId } from "../plans";
 import { getPayOS } from "./payos";
 
 /**
@@ -58,7 +60,7 @@ export async function confirmOrder(orderCode: number, userId?: string): Promise<
   const db = getBillingDb();
   const payos = getPayOS();
   if (!db || !payos) return "unavailable";
-  let q = db.from("billing_orders").select("order_code, user_id, amount, status").eq("order_code", orderCode);
+  let q = db.from("billing_orders").select("order_code, user_id, package, amount, status").eq("order_code", orderCode);
   if (userId) q = q.eq("user_id", userId);
   const { data: order } = await q.maybeSingle();
   if (!order) return "not-found";
@@ -71,12 +73,41 @@ export async function confirmOrder(orderCode: number, userId?: string): Promise<
     return "pending";
   }
   if (link.status === "PAID" && link.amountPaid >= order.amount) {
-    const { error } = await db.rpc("grant_order", { p_order_code: orderCode });
-    return error ? "pending" : "paid";
+    const { data: granted, error } = await db.rpc("grant_order", { p_order_code: orderCode });
+    if (error) return "pending";
+    // grant_order chỉ trả true đúng một lần cho mỗi đơn, nên webhook và trang kết quả không báo trùng.
+    if (granted === true) after(() => notifyPaid(db, order, link));
+    return "paid";
   }
   if (link.status === "CANCELLED" || link.status === "EXPIRED" || link.status === "FAILED") {
     await db.from("billing_orders").update({ status: "canceled" }).eq("order_code", orderCode).eq("status", "pending");
     return "canceled";
   }
   return "pending";
+}
+
+type Db = NonNullable<ReturnType<typeof getBillingDb>>;
+type PaymentLink = Awaited<ReturnType<NonNullable<ReturnType<typeof getPayOS>>["paymentRequests"]["get"]>>;
+
+/** Báo Telegram: đơn đã thanh toán, kèm nội dung chuyển khoản payOS trả về. */
+async function notifyPaid(db: Db, order: { order_code: number; user_id: string; package: string; amount: number }, link: PaymentLink) {
+  const [{ data: u }, { data: internal }] = await Promise.all([
+    db.auth.admin.getUserById(order.user_id),
+    db.from("internal_accounts").select("user_id").eq("user_id", order.user_id).maybeSingle(),
+  ]);
+  const pkg = packageById(order.package);
+  const tx = link.transactions?.at(-1);
+  await notifyAdmin([
+    `💰 ${SITE.name}: thanh toán thành công`,
+    `Mã đơn: KTT${order.order_code}`,
+    `Email: ${u?.user?.email ?? order.user_id}`,
+    internal && "(Tài khoản nội bộ)",
+    `Gói: ${pkg?.name ?? order.package} – ${formatVnd(order.amount)}`,
+    `Đã nhận: ${formatVnd(link.amountPaid)}`,
+    tx && `Nội dung CK: ${tx.description}`,
+    tx && `Mã giao dịch: ${tx.reference}`,
+    tx && (tx.counterAccountName || tx.counterAccountBankName) && `Người chuyển: ${[tx.counterAccountName, tx.counterAccountBankName, maskAccount(tx.counterAccountNumber)].filter(Boolean).join(" – ")}`,
+    `Lúc: ${tx ? vnTime(tx.transactionDateTime) : vnTime()}`,
+    link.transactions && link.transactions.length > 1 && `(${link.transactions.length} giao dịch cho đơn này)`,
+  ]);
 }

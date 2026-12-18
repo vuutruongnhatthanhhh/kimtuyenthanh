@@ -48,16 +48,28 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
 - Dùng một **kênh thanh toán payOS riêng** cho Kim Tuyền Thanh (cùng tài khoản payOS với TJGuard nhưng khác kênh). Ba biến PAYOS_* lấy từ kênh này, không dùng của kênh TJGuard. Webhook của kênh trỏ về `https://<tên-miền>/api/payos/webhook`.
 - Trang `/premium/ket-qua` (nơi payOS chuyển về sau khi thanh toán) cũng hỏi payOS và cộng lượt, phòng khi webhook đến chậm hoặc lỗi. `grant_order` bảo đảm mỗi đơn chỉ cộng một lần dù cả hai cùng chạy.
 
+## Trang quản trị (`/admin`)
+
+- Chạy `supabase/migrations/20261219000000_admin.sql` trong **SQL Editor**. File tạo bảng `admins`, `admin_audit_log` và các hàm `admin_*`; không sửa dữ liệu cũ.
+- Cuối file có dòng đặt tài khoản `vuutruongnhatthanh@gmail.com` làm quản trị viên đầu tiên. Tài khoản phải đăng ký trước; nếu chưa có thì dòng đó không làm gì, đăng ký xong chạy lại riêng câu `insert into public.admins …`.
+- Vào bằng nút **Trang quản trị** trong *Cài đặt tài khoản*. Người không phải quản trị viên mở `/admin` sẽ thấy trang không tồn tại.
+- Thêm quản trị viên khác ở *Quản trị → Quản trị viên* (người đó phải có tài khoản). Không ai tự gỡ quyền của mình được, nên luôn còn ít nhất một quản trị viên.
+- Mọi lần chỉnh lượt, gói tháng, thêm hoặc gỡ quản trị viên đều ghi vào `admin_audit_log`, kèm lý do.
+- Chạy thêm `supabase/migrations/20261220000000_admin_flags.sql`: thêm ô tích **Nội bộ** (người dùng) và **Đơn test** (đơn thanh toán). Tài khoản nội bộ, mọi đơn của tài khoản đó và đơn test không được tính vào số liệu Tổng quan; lượt đã cộng không bị đổi.
+- Cần key đặc quyền Supabase trên máy chủ (cùng key với thanh toán).
+
+## Thông báo Telegram
+
+- Điền `TELEGRAM_BOT_TOKEN` và `TELEGRAM_ADMIN_CHAT_ID` (trên máy và trên hosting). Để trống thì website không gửi gì.
+- Báo khi có tài khoản mới đăng ký (email, giờ) và khi một đơn được ghi nhận đã thanh toán (mã đơn, email, gói, số tiền, nội dung chuyển khoản, mã giao dịch, tên và ngân hàng người chuyển, 4 số cuối tài khoản, giờ). Mỗi đơn chỉ báo một lần.
+- Gửi sau khi đã trả kết quả cho người dùng (`after`), nên Telegram chậm hay lỗi cũng không ảnh hưởng đăng ký và cộng lượt.
+
 ## Kiểm tra và đưa lên production
 
 15. Kiểm tra trên project thật:
     - *Advisors → Security* không báo bảng thiếu RLS.
     - Đăng ký hai tài khoản A và B. A tạo một hồ sơ. B mở `/ho-so-cua-toi/<id hồ sơ của A>` phải nhận trang không tìm thấy.
-    - Xóa lá số, đặt lại mật khẩu, yêu cầu xóa tài khoản đều hoạt động.
+    - Xóa hồ sơ và đặt lại mật khẩu đều hoạt động.
     - Tài khoản mới có 1 lượt; mở một kết quả trừ 1 lượt, tải lại không trừ thêm; mua gói 1 lượt bằng tiền thật, sau khi thanh toán được đưa về /premium/ket-qua và thấy số lượt tăng.
     - Sinh lại kiểu dữ liệu: `npx supabase gen types typescript --linked > src/types/database.types.ts`, rồi chạy `npm run typecheck`.
 16. Trên dịch vụ hosting, điền cùng các biến ở bước 6 và `NEXT_PUBLIC_APP_URL=https://<tên-miền>`, **sau đó build lại**.
-
-## Xử lý yêu cầu xóa tài khoản
-
-Khi người dùng yêu cầu, ứng dụng xóa ngay hồ sơ và lá số rồi ghi một dòng vào `account_deletion_requests`. Quản trị viên xóa tài khoản ở *Authentication → Users*; mọi dữ liệu còn lại tự xóa theo. Bước này hiện làm thủ công vì cần quyền quản trị mà website cố ý không giữ.

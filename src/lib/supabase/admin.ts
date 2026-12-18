@@ -21,6 +21,18 @@ export function getAdminAuth() {
  * Không dùng cho bất kỳ truy vấn nào khác.
  */
 export function getBillingDb() {
+  return privileged();
+}
+
+/**
+ * Client đặc quyền CHỈ cho trang quản trị. Chỉ gọi sau khi requireAdmin / assertAdmin
+ * (src/modules/admin/server/guard.ts) đã xác nhận người đăng nhập là quản trị viên.
+ */
+export function getAdminDb() {
+  return privileged();
+}
+
+function privileged() {
   const config = getSupabaseConfig();
   const key = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim();
   if (!config || !key) return null;

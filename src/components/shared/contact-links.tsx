@@ -19,10 +19,23 @@ function ZaloIcon({ className }: { className?: string }) {
   );
 }
 
+function MailIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </svg>
+  );
+}
+
 const ITEMS = [
   { key: "fb", label: "Facebook Kim Tuyền Thanh", short: "Facebook", detail: "Nhắn tin qua Facebook", href: CONTACT.facebook, Icon: FacebookIcon },
   { key: "zalo", label: `Zalo ${formatPhone(CONTACT.zaloPhone)}`, short: "Zalo", detail: `Zalo ${formatPhone(CONTACT.zaloPhone)}`, href: zaloUrl(CONTACT.zaloPhone), Icon: ZaloIcon },
+  { key: "email", label: `Email ${CONTACT.email}`, short: "Email", detail: CONTACT.email, href: `mailto:${CONTACT.email}`, Icon: MailIcon },
 ];
+
+/** Liên kết mailto mở trình gửi thư ngay tại chỗ, không mở thẻ mới. */
+const external = (href: string) => (href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" });
 
 /** Hàng biểu tượng nhỏ (chân trang). */
 export function ContactIcons({ className }: { className?: string }) {
@@ -30,7 +43,7 @@ export function ContactIcons({ className }: { className?: string }) {
     <ul className={cn("flex gap-2", className)} aria-label="Liên hệ">
       {ITEMS.map(({ key, label, href, Icon }) => (
         <li key={key}>
-          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="grid size-10 place-items-center rounded-full border border-line text-soft transition-colors hover:border-gold hover:text-gold-soft">
+          <a href={href} {...external(href)} aria-label={label} title={label} className="grid size-10 place-items-center rounded-full border border-line text-soft transition-colors hover:border-gold hover:text-gold-soft">
             <Icon className="size-5" />
           </a>
         </li>
@@ -44,12 +57,12 @@ export function ContactCards() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {ITEMS.map(({ key, short, detail, href, Icon }) => (
-        <li key={key}>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-sm border border-line/70 bg-umber/50 p-5 transition-colors hover:border-gold">
+        <li key={key} className={key === "email" ? "sm:col-span-2" : undefined}>
+          <a href={href} {...external(href)} className="flex items-center gap-4 rounded-sm border border-line/70 bg-umber/50 p-5 transition-colors hover:border-gold">
             <Icon className="size-10 shrink-0 text-gold" />
             <span>
               <span className="block font-display text-xl text-ink">{short}</span>
-              <span className="block text-sm text-soft">{detail}</span>
+              <span className="block break-all text-sm text-soft">{detail}</span>
             </span>
           </a>
         </li>
