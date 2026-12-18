@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/decorative/brand-mark";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { ContactIcons } from "@/components/shared/contact-links";
+import { CookieSettingsButton } from "@/components/tracking/consent-banner";
 import { FOOTER_LINKS } from "@/config/navigation";
 import { SITE } from "@/config/site";
 
@@ -20,6 +21,7 @@ export function Footer() {
         </div>
         <ul className="grid content-start gap-x-6 gap-y-1 sm:grid-cols-2">
           {FOOTER_LINKS.map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1.5 text-sm text-soft hover:text-gold-soft">{l.label}</Link></li>)}
+          <li className="empty:hidden"><CookieSettingsButton className="inline-block py-1.5 text-left text-sm text-soft hover:text-gold-soft" /></li>
         </ul>
       </div>
     </footer>

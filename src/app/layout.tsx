@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Footer } from "@/components/layout/footer";
 import { SITE } from "@/config/site";
+import { MetaPixel } from "@/components/tracking/meta-pixel";
 import { BaziProvider } from "@/modules/bat-tu/components/bazi-context";
 import { NumerologyProvider } from "@/modules/than-so-hoc/components/numerology-context";
 import { CompatProvider } from "@/modules/tinh-duyen/components/compat-context";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <AstroProvider>
                   <PrefillProvider>
                     <AppShell footer={<Footer />}>{children}</AppShell>
+                    <MetaPixel />
                   </PrefillProvider>
                 </AstroProvider>
               </CompatProvider>

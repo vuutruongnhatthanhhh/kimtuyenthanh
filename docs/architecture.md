@@ -57,6 +57,16 @@ Next.js App Router, TypeScript strict, Tailwind v4, Supabase. Không có backend
 - Dữ liệu đọc qua các hàm SQL `admin_list_users`, `admin_list_orders`, `admin_list_admins`, `admin_stats` (cần đọc email trong `auth.users`). Ghi qua `admin_adjust_credits`, `admin_set_unlimited`, `admin_grant`, `admin_revoke`: chỉ `service_role` gọi được, tự kiểm tra lại người gọi có trong `admins` và ghi `admin_audit_log`.
 - Quản trị viên không xem hồ sơ ngày sinh hay mã kết quả đã mở, chỉ thấy số kết quả đã mở theo từng công cụ.
 
+## Meta Pixel (`src/lib/tracking`, `src/components/tracking`)
+
+- `rules.ts`: allowlist trang và sự kiện, tham số URL được phép, chỉ gửi `value` + `currency: VND`. Chỉ bật ở production, đúng `NEXT_PUBLIC_META_PIXEL_HOSTS`.
+- `consent.ts`: lựa chọn cookie quảng cáo (localStorage). Chưa chọn hoặc từ chối thì không tải script.
+- `meta-pixel.ts`: nơi duy nhất gọi `fbq`; `autoConfig` tắt (không tự thu thập, không Automatic Advanced Matching), `disablePushState` bật; không dùng `<noscript>`.
+- `MetaPixel` (layout gốc): PageView một lần mỗi lần chuyển trang; CompleteRegistration khi có cookie `ktt_reg` do `/auth/confirm` đặt sau khi xác minh email tài khoản mới.
+- InitiateCheckout trong `pricing.tsx` sau khi máy chủ tạo đơn (số tiền của đơn). Purchase ở `/premium/ket-qua` chỉ khi `purchase.server.ts` xác nhận đơn đã thanh toán trong 24 giờ, không phải đơn test hay tài khoản nội bộ; eventID `order-<mã đơn>` và nhớ mã đơn đã gửi.
+- `Referrer-Policy: strict-origin` để tham số referrer không mang đường dẫn trang trước.
+- Kiểm thử trình duyệt: `tests/e2e/pixel.spec.ts` (cần build với Pixel bật cho localhost, xem đầu file).
+
 ## Kiểm thử
 
 | Lệnh | Nội dung |

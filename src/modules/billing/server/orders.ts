@@ -13,7 +13,7 @@ import { getPayOS } from "./payos";
  */
 const newOrderCode = () => Date.now() * 1000 + randomInt(1000);
 
-export type CheckoutResult = { ok: true; url: string } | { ok: false; error: string };
+export type CheckoutResult = { ok: true; url: string; orderCode: number; amount: number } | { ok: false; error: string };
 
 export async function createOrder(userId: string, pkgId: PackageId): Promise<CheckoutResult> {
   const pkg = packageById(pkgId);
@@ -42,7 +42,7 @@ export async function createOrder(userId: string, pkgId: PackageId): Promise<Che
       returnUrl: back,
       cancelUrl: back,
     });
-    return { ok: true, url: link.checkoutUrl };
+    return { ok: true, url: link.checkoutUrl, orderCode, amount: pkg.price };
   } catch (e) {
     await db.from("billing_orders").delete().eq("order_code", orderCode).eq("status", "pending");
     console.error("Không tạo được link payOS:", (e as { code?: string })?.code ?? "unknown");

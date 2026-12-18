@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { trackInitiateCheckout } from "@/lib/tracking/meta-pixel";
 import { startCheckout } from "../actions";
 import { PACKAGES, formatVnd, type PackageId } from "../plans";
 
@@ -26,6 +27,7 @@ export function Pricing({ signedIn }: { signedIn: boolean }) {
     start(async () => {
       const r = await startCheckout(id).catch(() => ({ ok: false as const, error: "Không kết nối được máy chủ. Vui lòng thử lại." }));
       if (r.ok) {
+        await trackInitiateCheckout(r.orderCode, r.amount);
         window.location.assign(r.url);
         return;
       }

@@ -14,5 +14,11 @@ export async function GET(request: NextRequest) {
   let ok = false;
   if (supabase && code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
   else if (supabase && tokenHash && type) ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
-  return NextResponse.redirect(new URL(ok ? safePath(q.get("tiep")) : "/dang-nhap?loi=lien-ket", SITE.url));
+  const res = NextResponse.redirect(new URL(ok ? safePath(q.get("tiep")) : "/dang-nhap?loi=lien-ket", SITE.url));
+  // Tài khoản mới vừa xác minh email xong: đánh dấu để Meta Pixel (nếu người dùng đã đồng ý) ghi CompleteRegistration
+  // một lần. Cookie chỉ chứa số 1, không có email hay mã tài khoản; tự hết hạn sau một ngày.
+  if (ok && type === "signup") {
+    res.cookies.set("ktt_reg", "1", { maxAge: 86_400, path: "/", sameSite: "lax", secure: SITE.url.startsWith("https://"), httpOnly: false });
+  }
+  return res;
 }
