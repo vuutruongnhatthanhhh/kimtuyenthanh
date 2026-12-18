@@ -36,7 +36,8 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
     - Website gửi thư (mẫu ở `src/lib/mail/templates.ts`) với liên kết `/auth/confirm?token_hash=…&type=…&tiep=…`. Trang này gọi `verifyOtp` rồi chuyển tới hồ sơ hoặc trang đặt lại mật khẩu. Liên kết mở được trên mọi thiết bị.
     - Cần trong `.env` (chỉ phía server, không đặt tiền tố NEXT_PUBLIC): `SUPABASE_SECRET_KEY` hoặc `SUPABASE_SERVICE_ROLE_KEY`, và `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`. Thiếu một trong hai nhóm này thì đăng ký và quên mật khẩu báo "chưa được cấu hình", website vẫn build và chạy.
     - Key đặc quyền chỉ dùng cho `generateLink` (`src/lib/supabase/admin.ts`). Mọi truy vấn dữ liệu vẫn đi qua phiên người dùng và RLS.
-    - Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_PASS` là App Password (mật khẩu ứng dụng), không phải mật khẩu đăng nhập Gmail.
+    - Bản chính thức gửi từ `contact@kimtuyenthanh.com` qua Brevo, cần thêm `MAIL_FROM`: xem [email-setup.md](email-setup.md).
+    - Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_PASS` là App Password (mật khẩu ứng dụng), không phải mật khẩu đăng nhập Gmail. Chỉ nên dùng khi thử trên máy.
 
 ## Lượt xem và thanh toán payOS
 

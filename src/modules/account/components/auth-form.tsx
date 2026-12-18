@@ -11,9 +11,16 @@ type Mode = "sign-in" | "sign-up" | "forgot" | "reset";
 const ACTIONS: Record<Mode, (p: FormState, f: FormData) => Promise<FormState>> = { "sign-in": signIn, "sign-up": signUp, forgot: requestPasswordReset, reset: updatePassword };
 const SUBMIT: Record<Mode, string> = { "sign-in": "Đăng nhập", "sign-up": "Tạo tài khoản", forgot: "Gửi liên kết đặt lại", reset: "Đổi mật khẩu" };
 
-export function FormMessage({ state }: { state: FormState }) {
+export const MAIL_HINT = "Không thấy thư? Hãy xem cả mục Quảng cáo (Promotions) và Thư rác (Spam) trong hộp thư.";
+
+export function FormMessage({ state, mailHint = false }: { state: FormState; mailHint?: boolean }) {
   if (state.error) return <p role="alert" className="text-danger">{state.error}</p>;
-  if (state.success) return <p role="status" className="border-l-2 border-gold pl-4 text-ink">{state.success}</p>;
+  if (state.success) return (
+    <div role="status" className="space-y-2 border-l-2 border-gold pl-4">
+      <p className="text-ink">{state.success}</p>
+      {mailHint && <p className="text-sm text-soft">{MAIL_HINT}</p>}
+    </div>
+  );
   return null;
 }
 
@@ -35,7 +42,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           <span>Tôi đồng ý với <Link href="/dieu-khoan" className="underline underline-offset-2">Điều khoản sử dụng</Link> và <Link href="/chinh-sach-bao-mat" className="underline underline-offset-2">Chính sách bảo mật</Link>.</span>
         </label>
       )}
-      <FormMessage state={state} />
+      <FormMessage state={state} mailHint={mode === "sign-up" || mode === "forgot"} />
       <Button type="submit" className="w-full" disabled={pending}>{pending ? "Đang xử lý…" : SUBMIT[mode]}</Button>
       <div className="flex flex-wrap justify-between gap-2 text-sm text-soft">
         {mode === "sign-in" && <><Link href="/dang-ky" className="underline underline-offset-4">Tạo tài khoản</Link><Link href="/quen-mat-khau" className="underline underline-offset-4">Quên mật khẩu</Link></>}

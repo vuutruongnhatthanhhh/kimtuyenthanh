@@ -45,7 +45,7 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   const c = await authClient();
   if ("error" in c) return c;
   const { error } = await c.supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: error.code === "email_not_confirmed" ? "Email chưa được xác minh. Hãy mở thư xác minh đã gửi cho bạn." : "Email hoặc mật khẩu chưa đúng." };
+  if (error) return { error: error.code === "email_not_confirmed" ? "Email chưa được xác minh. Hãy mở thư xác minh đã gửi cho bạn (xem cả mục Quảng cáo và Thư rác nếu không thấy)." : "Email hoặc mật khẩu chưa đúng." };
   redirect(safePath(form.get("tiep")));
 }
 

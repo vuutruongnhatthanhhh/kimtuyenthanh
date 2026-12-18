@@ -9,7 +9,10 @@ function smtpConfig() {
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS;
   if (!host || !port || !user || !pass) return null;
-  return { host, port, user, pass };
+  // Brevo đăng nhập SMTP bằng tài khoản riêng (xxx@smtp-brevo.com), khác địa chỉ người nhận thấy.
+  // MAIL_FROM là địa chỉ gửi đã xác minh tên miền, ví dụ contact@kimtuyenthanh.com; thiếu thì dùng SMTP_USER như Gmail.
+  const from = process.env.MAIL_FROM?.trim() || user;
+  return { host, port, user, pass, from };
 }
 
 export const isMailConfigured = () => smtpConfig() !== null;
@@ -27,5 +30,6 @@ export async function sendMail({ to, subject, html, text }: { to: string; subjec
     secure: c.port === 465,
     auth: { user: c.user, pass: c.pass },
   });
-  await transporter.sendMail({ from: { name: SITE.name, address: c.user }, to, subject, html, text });
+  // Người nhận bấm Trả lời thì thư về đúng địa chỉ gửi (contact@…), Cloudflare chuyển tiếp tiếp về hộp thư cá nhân.
+  await transporter.sendMail({ from: { name: SITE.name, address: c.from }, replyTo: c.from, to, subject, html, text });
 }
