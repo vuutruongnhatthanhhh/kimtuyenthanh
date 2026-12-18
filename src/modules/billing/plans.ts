@@ -2,7 +2,7 @@
 export const PACKAGES = [
   { id: "le-1", name: "1 lượt", price: 20_000, detail: "Mở đầy đủ một kết quả" },
   { id: "goi-10", name: "10 lượt", price: 100_000, detail: "10.000đ mỗi lượt, dùng dần không hết hạn" },
-  { id: "thang", name: "Gói tháng", price: 149_000, detail: "Xem đầy đủ không giới hạn trong 30 ngày" },
+  { id: "thang", name: "Gói tháng", price: 149_000, detail: "Không giới hạn số lượt xem trong 30 ngày" },
 ] as const;
 export type PackageId = (typeof PACKAGES)[number]["id"];
 export const packageById = (id: string) => PACKAGES.find((p) => p.id === id);

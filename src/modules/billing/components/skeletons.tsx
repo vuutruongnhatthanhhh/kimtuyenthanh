@@ -38,7 +38,7 @@ export function PaymentResultSkeleton() {
   return (
     <PageSkeleton>
       <div className="mt-10 max-w-2xl space-y-8">
-        <p className="text-lg text-soft">Đang kiểm tra trạng thái thanh toán với payOS…</p>
+        <p className="text-lg text-soft">Đang kiểm tra trạng thái thanh toán…</p>
         <WalletSkeleton />
         <Skeleton className="h-10 w-52" />
       </div>

@@ -46,7 +46,8 @@ export function useUnlock(module: ModuleId, data: unknown) {
       if (opened.has(`${module}:${h}`)) return setState({ status: "unlocked" });
       const r = await checkUnlock(module, h).catch(() => ({ status: "unavailable" as const, error: "Không kết nối được máy chủ." }));
       if (!alive) return;
-      if (r.status === "unlocked") opened.add(`${module}:${h}`);
+      // Mở nhờ gói tháng thì không nhớ: hết hạn là phải khóa lại, nên lần sau hỏi lại máy chủ.
+      if (r.status === "unlocked" && !hasUnlimited(r.wallet)) opened.add(`${module}:${h}`);
       setState(r);
     });
     return () => {

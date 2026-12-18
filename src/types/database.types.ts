@@ -23,17 +23,6 @@ export type Database = {
         },
         "user_id" | "display_name" | "calendar_type" | "input_year" | "input_month" | "input_day" | "birth_date" | "timezone" | "gender_for_calculation"
       >;
-      astrology_charts: Table<
-        {
-          id: string; user_id: string; birth_profile_id: string | null; chart_type: string; input_snapshot: Json; calculation_result: Json;
-          calculation_version: string; knowledge_version: string; school: string; input_hash: string; created_at: string; updated_at: string;
-        },
-        "user_id" | "chart_type" | "input_snapshot" | "calculation_result" | "calculation_version" | "knowledge_version" | "school" | "input_hash"
-      >;
-      interpretation_reports: Table<
-        { id: string; user_id: string; chart_id: string; report_type: string; report_content: Json; report_version: string; knowledge_version: string; status: string; created_at: string; updated_at: string },
-        "user_id" | "chart_id" | "report_type" | "report_content" | "report_version" | "knowledge_version"
-      >;
       services: Table<{ id: string; slug: string; name: string; description: string; category: string; icon: string | null; status: string; display_order: number; is_featured: boolean; created_at: string; updated_at: string }, "slug" | "name">;
       user_consents: Table<{ id: string; user_id: string; consent_type: string; policy_version: string; granted: boolean; created_at: string; revoked_at: string | null }, "user_id" | "consent_type" | "policy_version" | "granted">;
       account_deletion_requests: Table<{ id: string; user_id: string; created_at: string }, "user_id">;

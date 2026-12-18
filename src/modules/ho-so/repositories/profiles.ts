@@ -62,8 +62,7 @@ export async function updateProfile(db: Db, id: string, v: ProfileInput): Promis
   return !error;
 }
 
-/** Xóa hồ sơ. Lá số Tử Vi còn sót từ chức năng lưu cũ (nếu có) của người đó cũng được xóa theo. */
+/** Xóa hồ sơ. */
 export async function deleteProfile(db: Db, id: string) {
-  await db.from("astrology_charts").delete().eq("birth_profile_id", id);
   await db.from("birth_profiles").delete().eq("id", id);
 }

@@ -11,7 +11,7 @@ import { PACKAGES, formatVnd, type PackageId } from "../plans";
 const FEATURES: Record<PackageId, string[]> = {
   "le-1": ["Mở đầy đủ một kết quả bất kỳ", "Xem lại kết quả đó miễn phí"],
   "goi-10": ["10 lượt, mỗi lượt 10.000đ", "Lượt không hết hạn, dùng dần", "Hợp để xem cho cả nhà"],
-  thang: ["Xem đầy đủ mọi kết quả", "Không giới hạn trong 30 ngày", "Lượt đang có được giữ nguyên"],
+  thang: ["Mở bao nhiêu kết quả cũng được, không trừ lượt", "Dùng cho mọi công cụ, xem cho cả nhà", "Hiệu lực 30 ngày kể từ lúc thanh toán", "Lượt đang có được giữ nguyên"],
 };
 
 /** Ba gói giá. Bấm mua thì máy chủ tạo đơn payOS rồi chuyển sang trang thanh toán. */
@@ -52,7 +52,7 @@ export function Pricing({ signedIn }: { signedIn: boolean }) {
               </ul>
               {signedIn ? (
                 <Button className="mt-6" variant={featured ? "gold" : "outline"} onClick={() => buy(p.id)} disabled={busy !== null}>
-                  {busy === p.id ? "Đang chuyển sang payOS…" : `Mua ${p.name.toLowerCase()}`}
+                  {busy === p.id ? "Đang mở trang thanh toán…" : `Mua ${p.name.toLowerCase()}`}
                 </Button>
               ) : (
                 <Button asChild className="mt-6" variant={featured ? "gold" : "outline"}><Link href="/dang-nhap?tiep=%2Fpremium">Đăng nhập để mua</Link></Button>

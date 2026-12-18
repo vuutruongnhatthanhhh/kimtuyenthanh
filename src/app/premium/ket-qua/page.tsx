@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const TEXT: Record<OrderStatus, { title: string; body: string }> = {
   paid: { title: "Thanh toán thành công", body: "Lượt xem đã được cộng vào tài khoản của bạn." },
-  pending: { title: "Đang chờ thanh toán", body: "payOS chưa báo nhận được tiền. Nếu bạn đã chuyển khoản, hãy đợi một lát rồi tải lại trang này." },
+  pending: { title: "Đang chờ thanh toán", body: "Ngân hàng chưa báo nhận được tiền. Nếu bạn đã chuyển khoản, hãy đợi một lát rồi tải lại trang này; lượt sẽ được cộng tự động." },
   canceled: { title: "Đơn đã hủy", body: "Bạn chưa bị trừ tiền. Có thể chọn gói và thanh toán lại bất cứ lúc nào." },
   "not-found": { title: "Không tìm thấy đơn", body: "Mã đơn không đúng hoặc không thuộc tài khoản đang đăng nhập." },
   unavailable: { title: "Chưa kiểm tra được", body: "Không kết nối được cổng thanh toán. Vui lòng tải lại trang sau ít phút; nếu đã trả tiền, lượt sẽ được cộng khi kiểm tra lại." },
@@ -32,6 +32,7 @@ export default async function PaymentResultPage({ searchParams }: { searchParams
     <Page title={t.title}>
       <div className="max-w-2xl space-y-8">
         <p role="status" className="text-lg text-soft">{t.body}</p>
+        {status !== "not-found" && <p className="text-sm text-muted">Mã đơn: <span className="font-mono text-soft">KTT{code}</span>. Cần hỗ trợ, hãy gửi mã này qua <Link href="/lien-he" className="underline underline-offset-2 hover:text-ink">trang Liên hệ</Link>.</p>}
         {wallet && <WalletCard wallet={wallet} />}
         <div className="flex flex-wrap gap-3">
           {status === "paid" ? <BackToResult /> : <Button asChild><Link href="/premium">Về bảng giá</Link></Button>}

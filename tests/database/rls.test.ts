@@ -2,14 +2,13 @@
  * Chạy migration thật trên PGlite (PostgreSQL biên dịch sang WASM) với schema `auth` giả lập.
  * Kiểm được cú pháp SQL, ràng buộc và RLS; KHÔNG thay thế cho việc chạy trên Supabase thật.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { SERVICES } from "@/config/services";
 
 const A = "aaaaaaaa-0000-4000-8000-000000000001";
 const B = "bbbbbbbb-0000-4000-8000-000000000002";
-const HASH = "a".repeat(64);
 const file = (p: string) => readFileSync(new URL(`../../supabase/${p}`, import.meta.url), "utf8");
 
 let db: PGlite;
@@ -27,17 +26,11 @@ async function as(user: string | null, sql: string): Promise<Row[]> {
 const addProfile = async (user: string, owner = user) =>
   (await as(user, `insert into birth_profiles (user_id, display_name, calendar_type, input_year, input_month, input_day, birth_date, timezone, gender_for_calculation)
     values ('${owner}', 'x', 'solar', 1990, 5, 20, '1990-05-20', 'Asia/Ho_Chi_Minh', 'nam') returning id`))[0].id as string;
-const addChart = async (user: string, profile: string | null, owner = user, hash = HASH) =>
-  (await as(user, `insert into astrology_charts (user_id, birth_profile_id, chart_type, input_snapshot, calculation_result, calculation_version, knowledge_version, school, input_hash)
-    values ('${owner}', ${profile ? `'${profile}'` : "null"}, 'tu-vi', '{}', '{}', '1', '1', 'x', '${hash}') returning id`))[0].id as string;
-const addReport = async (user: string, chart: string, owner = user) =>
-  (await as(user, `insert into interpretation_reports (user_id, chart_id, report_type, report_content, report_version, knowledge_version)
-    values ('${owner}', '${chart}', 'tu-vi-co-ban', '{}', '1', '1') returning id`))[0].id as string;
 
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(`
-    create role anon nologin; create role authenticated nologin;
+    create role anon nologin; create role authenticated nologin; create role service_role nologin;
     create schema auth;
     create table auth.users (id uuid primary key);
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -45,7 +38,8 @@ beforeAll(async () => {
     -- Giống Supabase: mặc định cấp toàn quyền, migration phải tự siết lại.
     alter default privileges in schema public grant all on tables to anon, authenticated;
   `);
-  await db.exec(file("migrations/20261211000000_init.sql"));
+  // Chạy mọi migration theo thứ tự tên file, như Supabase.
+  for (const m of readdirSync(new URL("../../supabase/migrations", import.meta.url)).filter((n) => n.endsWith(".sql")).sort()) await db.exec(file(`migrations/${m}`));
   await db.exec(file("seed.sql"));
   await db.exec(file("seed.sql"));
 }, 60_000);
@@ -57,7 +51,7 @@ beforeEach(async () => {
 describe("Lược đồ", () => {
   it("bật RLS trên mọi bảng public", async () => {
     const { rows } = await db.query<Row>("select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'");
-    expect(rows).toHaveLength(7);
+    expect(rows.map((r) => r.relname).sort()).toEqual(["account_deletion_requests", "billing_orders", "birth_profiles", "credit_accounts", "profiles", "services", "unlocks", "user_consents"]);
     expect(rows.filter((r) => !r.relrowsecurity)).toEqual([]);
   });
 
@@ -75,19 +69,20 @@ describe("Lược đồ", () => {
       values ('${A}', 'x', 'solar', 1800, 5, 20, '1990-05-20', 'UTC', 'nam')`)).rejects.toThrow(/check constraint/);
   });
 
-  it("không lưu trùng một lá số, nhưng hai người dùng cùng lá số thì được", async () => {
-    await addChart(A, null);
-    await expect(addChart(A, null)).rejects.toThrow(/unique/);
-    await expect(addChart(B, null)).resolves.toBeTruthy();
+  it("đã bỏ hai bảng lưu lá số cũ", async () => {
+    const { rows } = await db.query<Row>("select to_regclass('public.astrology_charts') as a, to_regclass('public.interpretation_reports') as b");
+    expect(rows).toEqual([{ a: null, b: null }]);
+  });
+
+  it("tài khoản mới được tặng 1 lượt", async () => {
+    expect(await as(A, "select balance from credit_accounts")).toEqual([{ balance: 1 }]);
   });
 });
 
 describe("Cách ly giữa người dùng", () => {
   it("không đọc, sửa hay xóa được dữ liệu của người khác", async () => {
-    const profile = await addProfile(A);
-    const chart = await addChart(A, profile);
-    await addReport(A, chart);
-    for (const t of ["birth_profiles", "astrology_charts", "interpretation_reports"]) {
+    await addProfile(A);
+    for (const t of ["birth_profiles"]) {
       expect(await as(B, `select id from ${t}`)).toEqual([]);
       expect(await as(B, `delete from ${t} returning id`)).toEqual([]);
       expect(await as(A, `select id from ${t}`)).toHaveLength(1);
@@ -99,7 +94,6 @@ describe("Cách ly giữa người dùng", () => {
 
   it("không tạo được bản ghi đứng tên người khác", async () => {
     await expect(addProfile(B, A)).rejects.toThrow(/row-level security/);
-    await expect(addChart(B, null, A)).rejects.toThrow(/row-level security/);
     await expect(as(B, `insert into user_consents (user_id, consent_type, policy_version, granted) values ('${A}', 'x', '1', true)`)).rejects.toThrow(/row-level security/);
     await expect(as(B, `insert into account_deletion_requests (user_id) values ('${A}')`)).rejects.toThrow(/row-level security/);
   });
@@ -109,15 +103,15 @@ describe("Cách ly giữa người dùng", () => {
     await expect(as(A, `update birth_profiles set user_id = '${B}'`)).rejects.toThrow(/row-level security/);
   });
 
-  it("không gắn lá số hay báo cáo vào dữ liệu của người khác", async () => {
-    const profile = await addProfile(A);
-    const chart = await addChart(A, profile);
-    await expect(addChart(B, profile)).rejects.toThrow(/foreign key/);
-    await expect(addReport(B, chart)).rejects.toThrow(/foreign key/);
+  it("không tự cộng lượt, không tự ghi đơn hay kết quả đã mở", async () => {
+    await expect(as(A, "update credit_accounts set balance = 99")).rejects.toThrow(/permission denied/);
+    await expect(as(A, `insert into billing_orders (order_code, user_id, package, amount) values (1, '${A}', 'le-1', 20000)`)).rejects.toThrow(/permission denied/);
+    await expect(as(A, `insert into unlocks (user_id, module, fingerprint, via) values ('${A}', 'tu-vi', '${"a".repeat(64)}', 'credit')`)).rejects.toThrow(/permission denied/);
+    await expect(as(A, "select grant_order(1)")).rejects.toThrow(/permission denied/);
   });
 
   it("khách chưa đăng nhập không chạm được bảng cá nhân", async () => {
-    for (const t of ["profiles", "birth_profiles", "astrology_charts", "interpretation_reports", "user_consents", "account_deletion_requests"]) {
+    for (const t of ["profiles", "birth_profiles", "user_consents", "account_deletion_requests", "credit_accounts", "billing_orders", "unlocks"]) {
       await expect(as(null, `select * from ${t}`)).rejects.toThrow(/permission denied/);
     }
   });
@@ -127,12 +121,6 @@ describe("Quyền ghi", () => {
   it("danh mục dịch vụ chỉ đọc", async () => {
     await expect(as(null, "update services set name = 'x'")).rejects.toThrow(/permission denied/);
     await expect(as(A, "delete from services")).rejects.toThrow(/permission denied/);
-  });
-
-  it("không sửa được lá số và báo cáo đã lưu", async () => {
-    await addReport(A, await addChart(A, null));
-    await expect(as(A, "update astrology_charts set school = 'x'")).rejects.toThrow(/permission denied/);
-    await expect(as(A, "update interpretation_reports set status = 'draft'")).rejects.toThrow(/permission denied/);
   });
 
   it("sổ đồng ý không xóa được, chỉ rút lại được", async () => {
@@ -151,21 +139,20 @@ describe("Quyền ghi", () => {
 });
 
 describe("Xóa dữ liệu", () => {
-  it("xóa hồ sơ giữ lại lá số; xóa lá số xóa luôn báo cáo", async () => {
-    const profile = await addProfile(A);
-    const chart = await addChart(A, profile);
-    await addReport(A, chart);
-    await as(A, `delete from birth_profiles where id = '${profile}'`);
-    expect(await as(A, "select birth_profile_id, user_id from astrology_charts")).toEqual([{ birth_profile_id: null, user_id: A }]);
-    await as(A, `delete from astrology_charts where id = '${chart}'`);
-    expect(await as(A, "select id from interpretation_reports")).toEqual([]);
+  it("dùng lượt: trừ 1 lần, mở lại không trừ thêm, hết lượt thì báo", async () => {
+    const fp = "b".repeat(64);
+    expect(await as(A, `select spend_unlock('tu-vi', '${fp}') as r`)).toEqual([{ r: "credit" }]);
+    expect(await as(A, `select spend_unlock('tu-vi', '${fp}') as r`)).toEqual([{ r: "already" }]);
+    expect(await as(A, `select spend_unlock('tu-vi', '${"c".repeat(64)}') as r`)).toEqual([{ r: "no_credit" }]);
+    expect(await as(A, "select balance from credit_accounts")).toEqual([{ balance: 0 }]);
+    expect(await as(B, "select id from unlocks")).toEqual([]);
   });
 
   it("xóa tài khoản xóa sạch dữ liệu của người đó và không đụng người khác", async () => {
-    await addReport(A, await addChart(A, await addProfile(A)));
+    await addProfile(A);
     await addProfile(B);
     await db.exec(`delete from auth.users where id = '${A}'`);
-    for (const t of ["profiles", "birth_profiles", "astrology_charts", "interpretation_reports"]) {
+    for (const t of ["profiles", "birth_profiles", "credit_accounts", "unlocks"]) {
       const { rows } = await db.query<Row>(`select * from ${t} where ${t === "profiles" ? "id" : "user_id"} = '${A}'`);
       expect(rows).toEqual([]);
     }

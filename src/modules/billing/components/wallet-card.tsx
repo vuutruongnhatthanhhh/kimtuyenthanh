@@ -13,7 +13,7 @@ export function WalletCard({ wallet }: { wallet: Wallet }) {
       </div>
       <div>
         <dt className="text-sm text-muted">Gói tháng</dt>
-        <dd className="mt-1 text-soft">{unlimited ? <>Xem không giới hạn đến <strong className="text-ink">{fmtDate(wallet.unlimitedUntil!)}</strong></> : "Chưa có gói tháng đang dùng"}</dd>
+        <dd className="mt-1 text-soft">{unlimited ? <>Không giới hạn số lượt xem đến <strong className="text-ink">{fmtDate(wallet.unlimitedUntil!)}</strong></> : "Chưa có gói tháng đang dùng"}</dd>
       </div>
     </dl>
   );

@@ -31,7 +31,7 @@ export function AccountSettings({ email, displayName }: { email: string; display
       </form>
       <form action={requestDelete} className="space-y-4 border-t border-danger/40 pt-8">
         <h2 className="text-2xl">Xóa dữ liệu và tài khoản</h2>
-        <p className="text-soft">Mọi hồ sơ và dữ liệu đã lưu bị xóa ngay và không khôi phục được. Tài khoản đăng nhập được xóa sau khi chúng tôi xử lý yêu cầu.</p>
+        <p className="text-soft">Mọi hồ sơ và dữ liệu đã lưu bị xóa ngay và không khôi phục được. Lượt còn lại và gói tháng bị hủy theo, không được hoàn tiền. Tài khoản đăng nhập được xóa trong vòng 30 ngày.</p>
         <TextField label="Nhập chữ XÓA để xác nhận" name="confirm" autoComplete="off" />
         <FormMessage state={deleteState} />
         <Button variant="danger" type="submit" disabled={deleting}>Xóa dữ liệu và yêu cầu xóa tài khoản</Button>

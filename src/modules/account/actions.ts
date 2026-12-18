@@ -145,9 +145,8 @@ export async function requestAccountDeletion(_prev: FormState, form: FormData): 
   const { supabase, user } = await getSession();
   if (!supabase || !user) return { error: "Bạn cần đăng nhập." };
   const request = await supabase.from("account_deletion_requests").upsert({ user_id: user.id }, { onConflict: "user_id", ignoreDuplicates: true });
-  const charts = await supabase.from("astrology_charts").delete().eq("user_id", user.id);
   const profiles = await supabase.from("birth_profiles").delete().eq("user_id", user.id);
-  if (request.error || charts.error || profiles.error) return { error: "Chưa hoàn tất được yêu cầu. Vui lòng thử lại." };
+  if (request.error || profiles.error) return { error: "Chưa hoàn tất được yêu cầu. Vui lòng thử lại." };
   revalidatePath("/", "layout");
-  return { success: "Đã xóa mọi hồ sơ và báo cáo, và ghi nhận yêu cầu xóa tài khoản." };
+  return { success: "Đã xóa mọi hồ sơ và ghi nhận yêu cầu xóa tài khoản." };
 }
