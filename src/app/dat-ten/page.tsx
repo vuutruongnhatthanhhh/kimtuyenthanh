@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES, type Element } from "@/modules/lich/can-chi";
 import { NAME_WORDS } from "@/modules/dat-ten/data/names";
 import { NAMING_ARTICLES } from "@/modules/dat-ten/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Đặt tên", "Gợi ý tên cho bé theo ý nghĩa Hán Việt, ngũ hành hợp mệnh và âm điệu; phân tích họ tên từng chữ; từ điển tên; tục kiêng húy và quy định pháp luật về họ tên.", "/dat-ten");
 
@@ -17,12 +18,12 @@ const FEATURES = [
   { name: "Phong tục và pháp luật", text: "Tục kiêng húy, tên ở nhà, quy định của Bộ luật Dân sự về họ tên." },
 ];
 const SAMPLE = ["Minh", "An", "Hà", "Lâm", "Sơn", "Kim"].map((w) => NAME_WORDS.find((x) => x.word === w)!);
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Gợi ý và phân tích tên", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/dat-ten` };
+const jsonLd = serviceLd({ path: "/dat-ten", name: "Gợi ý và phân tích tên" });
 
 export default function NamingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Đặt tên</h1>

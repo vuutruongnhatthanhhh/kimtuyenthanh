@@ -1,22 +1,23 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { CardFace } from "@/modules/tarot/components/card-face";
 import { DECK } from "@/modules/tarot/data/deck";
 import { SUITS } from "@/modules/tarot/data/minor";
 import { SPREADS } from "@/modules/tarot/engine/draw";
 import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Tarot", "Rút bài tarot trực tuyến với năm kiểu trải bài, ý nghĩa đầy đủ 78 lá xuôi và ngược. Bài xáo ngay trên máy bạn, câu hỏi không gửi đi.", "/tarot");
 
 const FEATURED = ["ke-kho", "nu-tu-te", "ngoi-sao", "mat-troi", "at-coc"];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Rút bài tarot", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/tarot` };
+const jsonLd = serviceLd({ path: "/tarot", name: "Rút bài tarot" });
 
 export default function TarotPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Tarot</h1>

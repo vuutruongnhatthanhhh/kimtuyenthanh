@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { LinesFigure } from "@/modules/kinh-dich/components/figure";
 import { HEXAGRAMS } from "@/modules/kinh-dich/data/hexagrams";
 import { TRIGRAMS } from "@/modules/kinh-dich/data/trigrams";
 import { ICHING_ARTICLES } from "@/modules/kinh-dich/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Kinh Dịch", "Gieo quẻ Kinh Dịch trực tuyến bằng đồng xu hoặc theo Mai Hoa Dịch Số, đọc lời quẻ, lời hào của đủ 64 quẻ kèm diễn giải dễ hiểu.", "/kinh-dich");
 
@@ -14,12 +15,12 @@ const WAYS = [
   { name: "Tự gieo, nhập kết quả", text: "Bạn có đồng xu riêng và muốn tự tay gieo? Nhập tổng điểm sáu lần, Kim Tuyền Thanh lập quẻ và đọc giúp." },
   { name: "Theo thời gian", text: "Phép Mai Hoa Dịch Số: lập quẻ từ năm, tháng, ngày âm lịch và giờ, có ghi rõ từng bước tính." },
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Gieo quẻ Kinh Dịch", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/kinh-dich` };
+const jsonLd = serviceLd({ path: "/kinh-dich", name: "Gieo quẻ Kinh Dịch" });
 
 export default function IchingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Kinh Dịch</h1>

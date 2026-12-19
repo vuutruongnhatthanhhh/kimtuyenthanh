@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { COMPAT_ARTICLES } from "@/modules/tinh-duyen/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Tình duyên – Hôn nhân", "Xem tuổi vợ chồng, so mệnh nạp âm, cung phi, Bát Tự và Thần số học của hai người, kèm căn cứ từng nhận định. Không chấm điểm, không phán hợp hay không hợp.", "/tinh-duyen");
 
@@ -14,12 +15,12 @@ const VIEWS = [
   ["Năm cưới theo tục lệ", "Kim Lâu, Tam tai, năm xung tuổi trong sáu năm tới."],
   ["Gợi ý trò chuyện", "Những câu hỏi nên cùng nhau trả lời, chọn theo điểm khác biệt."],
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Xem tình duyên hai người", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/tinh-duyen` };
+const jsonLd = serviceLd({ path: "/tinh-duyen", name: "Xem tình duyên hai người" });
 
 export default function TinhDuyenPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Tình duyên – Hôn nhân</h1>
       <p className="mt-5 max-w-prose text-lg text-soft">Đặt hai ngày sinh cạnh nhau theo nhiều phép xem truyền thống. Không có điểm số, không có lời phán “hợp” hay “khắc”: chỉ có những điểm thuận, những điểm cần lưu ý và căn cứ của từng điều.</p>
       <div className="mt-8 flex flex-wrap gap-3">

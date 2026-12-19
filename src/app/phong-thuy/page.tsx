@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { Compass } from "@/modules/phong-thuy/components/compass";
 import { ROOMS } from "@/modules/phong-thuy/data/principles";
 import { STARS, starsFor } from "@/modules/phong-thuy/engine/bat-trach";
 import { FENGSHUI_ARTICLES } from "@/modules/phong-thuy/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Phong thủy nhà cửa", "Xem hướng nhà hợp tuổi theo Bát Trạch, tra cung mệnh, gợi ý bố trí cửa, phòng ngủ, bếp, bàn thờ và xem năm làm nhà theo tục lệ Kim Lâu, Hoang Ốc, Tam Tai.", "/phong-thuy");
 
@@ -15,12 +16,12 @@ const FEATURES = [
   { name: "Bố trí từng phòng", text: "Gợi ý hướng cửa, đầu giường, bàn làm việc, bàn thờ, vị trí bếp và nhà vệ sinh theo tuổi." },
   { name: "Năm làm nhà", text: "Mười năm tới xét Kim Lâu, Hoang Ốc, Tam Tai theo tục lệ, kèm cách hiểu cho đúng mực." },
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Xem phong thủy nhà cửa", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/phong-thuy` };
+const jsonLd = serviceLd({ path: "/phong-thuy", name: "Xem phong thủy nhà cửa" });
 
 export default function FengShuiPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Phong thủy nhà cửa</h1>

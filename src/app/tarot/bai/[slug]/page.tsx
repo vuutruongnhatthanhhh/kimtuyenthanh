@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { CardFace } from "@/modules/tarot/components/card-face";
 import { DECK, cardBySlug } from "@/modules/tarot/data/deck";
 import { SUITS } from "@/modules/tarot/data/minor";
+import { articleLd, jsonLdHtml } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => DECK.map(({ slug }) => ({ slug }));
@@ -22,10 +23,10 @@ export default async function CardPage({ params }: Props) {
   const c = cardBySlug(slug)!;
   const suit = c.suit ? SUITS.find((s) => s.id === c.suit)! : null;
   const prev = DECK[(c.id + 77) % 78], next = DECK[(c.id + 1) % 78];
-  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: `Lá ${c.name} (${c.en})`, inLanguage: "vi", publisher: { "@type": "Organization", name: SITE.name }, mainEntityOfPage: `${SITE.url}/tarot/bai/${slug}` };
+  const jsonLd = articleLd({ path: `/tarot/bai/${slug}`, title: `Lá ${c.name} (${c.en})` });
   return (
     <article className="mx-auto max-w-4xl px-4 pt-12 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid gap-10 sm:grid-cols-[13rem_1fr]">
         <CardFace card={c} className="mx-auto w-48 text-base sm:w-full" />
         <div>

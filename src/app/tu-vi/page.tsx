@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Tử Vi Đẩu Số", "Lập lá số Tử Vi Đẩu Số 12 cung và đọc luận giải có cơ sở. Miễn phí, không cần đăng nhập.", "/tu-vi");
 
@@ -11,12 +12,12 @@ const STEPS = [
   ["An cung và sao", "Từ tháng và giờ sinh định cung Mệnh, từ Mệnh định Cục, từ Cục và ngày sinh an mười bốn chính tinh cùng các phụ tinh."],
   ["Luận giải", "Từng cung được đọc cùng tam phương tứ chính. Mỗi nhận định đều mở ra được để xem cơ sở."],
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Lập lá số Tử Vi Đẩu Số", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/tu-vi` };
+const jsonLd = serviceLd({ path: "/tu-vi", name: "Lập lá số Tử Vi Đẩu Số" });
 
 export default function TuViPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Tử Vi Đẩu Số</h1>
       <p className="mt-5 max-w-prose text-lg text-soft">Một lá số là tấm bản đồ mười hai cung, vẽ từ giờ khắc bạn chào đời. Kim Tuyền Thanh tính lá số theo quy tắc truyền thống và giải thích từng bước.</p>
       <div className="mt-8 flex flex-wrap gap-3">

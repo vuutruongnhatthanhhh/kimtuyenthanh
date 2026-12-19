@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { LinesFigure } from "@/modules/kinh-dich/components/figure";
 import { HEXAGRAMS, complementBits, hexagramByBits, hexagramBySlug, inverseBits, isYang, lineName, nuclearBits } from "@/modules/kinh-dich/data/hexagrams";
 import { trigramById } from "@/modules/kinh-dich/data/trigrams";
+import { articleLd, jsonLdHtml } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => HEXAGRAMS.map(({ slug }) => ({ slug }));
@@ -27,10 +28,10 @@ export default async function HexagramPage({ params }: Props) {
     { role: "Thác quẻ", about: "đảo âm dương", hex: hexagramByBits(complementBits(h.bits)) },
     { role: "Tổng quẻ", about: "lật ngược quẻ", hex: hexagramByBits(inverseBits(h.bits)) },
   ];
-  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: `Quẻ ${h.n} ${h.fullName}`, inLanguage: "vi", publisher: { "@type": "Organization", name: SITE.name }, mainEntityOfPage: `${SITE.url}/kinh-dich/que/${slug}` };
+  const jsonLd = articleLd({ path: `/kinh-dich/que/${slug}`, title: `Quẻ ${h.n} ${h.fullName}` });
   return (
     <article className="mx-auto max-w-4xl px-4 pt-12 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 sm:grid-cols-[10rem_1fr]">
         <div className="text-center">
           <LinesFigure bits={h.bits} label={`Hình quẻ ${h.fullName}`} className="mx-auto w-28 sm:w-36" />

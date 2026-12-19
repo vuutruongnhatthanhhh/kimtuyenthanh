@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { FENGSHUI_ARTICLE_BODY } from "@/modules/phong-thuy/knowledge/articles";
 import { FENGSHUI_ARTICLES } from "@/modules/phong-thuy/knowledge/articles-index";
+import { articleLd, jsonLdHtml } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => FENGSHUI_ARTICLES.map(({ slug }) => ({ slug }));
@@ -21,10 +22,10 @@ export default async function ArticlePage({ params }: Props) {
   const i = FENGSHUI_ARTICLES.findIndex((x) => x.slug === slug);
   const a = FENGSHUI_ARTICLES[i];
   const next = FENGSHUI_ARTICLES[(i + 1) % FENGSHUI_ARTICLES.length];
-  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, inLanguage: "vi", publisher: { "@type": "Organization", name: SITE.name }, mainEntityOfPage: `${SITE.url}/phong-thuy/kien-thuc/${slug}` };
+  const jsonLd = articleLd({ path: `/phong-thuy/kien-thuc/${slug}`, title: a.title, description: a.summary });
   return (
     <article className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="text-4xl sm:text-5xl">{a.title}</h1>
       <p className="mt-3 font-display text-xl text-gold-soft italic">{a.summary}</p>
       {FENGSHUI_ARTICLE_BODY[a.slug]}

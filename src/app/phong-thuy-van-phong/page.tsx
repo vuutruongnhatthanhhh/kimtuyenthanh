@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { FourSymbols } from "@/modules/phong-thuy-van-phong/components/four-symbols";
 import { CHECKS } from "@/modules/phong-thuy-van-phong/data/checks";
 import { PLANTS } from "@/modules/phong-thuy-van-phong/data/plants";
@@ -9,6 +9,7 @@ import { OFFICE_SPACES } from "@/modules/phong-thuy-van-phong/data/spaces";
 import { GOALS } from "@/modules/phong-thuy-van-phong/engine/desk";
 import { OFFICE_ARTICLES } from "@/modules/phong-thuy-van-phong/knowledge/articles-index";
 import { STARS } from "@/modules/phong-thuy/engine/bat-trach";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Phong thủy văn phòng", "Xem hướng bàn làm việc hợp tuổi theo mục tiêu công việc, tự kiểm tra chỗ ngồi theo Tứ tượng, bố trí văn phòng, phòng giám đốc và chọn cây xanh hợp mệnh.", "/phong-thuy-van-phong");
 
@@ -18,13 +19,13 @@ const FEATURES = [
   { name: "Màu sắc và cây hợp mệnh", text: `Màu nên dùng theo ngũ hành và ${PLANTS.length} loại cây văn phòng kèm nhu cầu ánh sáng, cách tưới.` },
   { name: "Bố trí cả văn phòng", text: "Cửa và lễ tân, phòng giám đốc, khu làm việc chung, phòng họp, góc làm việc ở nhà." },
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Xem phong thủy văn phòng", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/phong-thuy-van-phong` };
+const jsonLd = serviceLd({ path: "/phong-thuy-van-phong", name: "Xem phong thủy văn phòng" });
 const starName = (id: string) => STARS.find((s) => s.id === id)?.name ?? id;
 
 export default function OfficePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Phong thủy văn phòng</h1>

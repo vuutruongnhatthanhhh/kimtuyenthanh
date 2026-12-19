@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { ASTRO_ARTICLES } from "@/modules/chiem-tinh/knowledge/articles-index";
 import { SIGNS } from "@/modules/chiem-tinh/knowledge/signs";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Chiêm tinh học", "Lập bản đồ sao phương Tây: cung Mặt Trời, Mặt Trăng, cung mọc, mười hành tinh, mười hai nhà và góc chiếu, tính theo thiên văn. Miễn phí, không cần đăng nhập.", "/chiem-tinh");
 
@@ -12,12 +13,12 @@ const STEPS = [
   ["Đọc bộ ba chính", "Mặt Trời là con người cốt lõi, Mặt Trăng là cảm xúc, cung mọc là phong thái bên ngoài."],
   ["Hiểu toàn cảnh", "Mười hai nhà, các góc chiếu và sự cân bằng bốn nguyên tố trong bản đồ của bạn."],
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Lập bản đồ sao", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/chiem-tinh` };
+const jsonLd = serviceLd({ path: "/chiem-tinh", name: "Lập bản đồ sao" });
 
 export default function ChiemTinhPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Chiêm tinh học</h1>
       <p className="mt-5 max-w-prose text-lg text-soft">Bầu trời lúc bạn chào đời, đọc theo truyền thống chiêm tinh phương Tây. Không chỉ cung hoàng đạo quen thuộc, mà cả Mặt Trăng, cung mọc và mười hành tinh.</p>
       <div className="mt-8 flex flex-wrap gap-3">

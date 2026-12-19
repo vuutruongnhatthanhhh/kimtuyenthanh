@@ -22,7 +22,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} – ${SITE.slogan}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  openGraph: { siteName: SITE.name, locale: "vi_VN", type: "website", title: SITE.name, description: SITE.description },
+  applicationName: SITE.name,
+  openGraph: { siteName: SITE.name, locale: "vi_VN", type: "website", title: `${SITE.name} – ${SITE.slogan}`, description: SITE.description, images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE.name }] },
+  twitter: { card: "summary_large_image", title: `${SITE.name} – ${SITE.slogan}`, description: SITE.description, images: ["/og-image.png"] },
+  formatDetection: { telephone: false, email: false, address: false },
+  // Mã xác minh Google Search Console (thẻ meta), đặt qua biến môi trường nếu dùng cách xác minh này.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 export const viewport: Viewport = { themeColor: "#1c120d" };
 

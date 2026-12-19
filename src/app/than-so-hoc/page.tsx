@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { NUMEROLOGY_ARTICLES } from "@/modules/than-so-hoc/knowledge/articles-index";
 import { LIFE_PATH } from "@/modules/than-so-hoc/knowledge/life-path";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Thần số học", "Tính thần số học Pythagoras từ họ tên và ngày sinh: con số chủ đạo, sứ mệnh, linh hồn, biểu đồ ngày sinh, đỉnh cao và năm cá nhân. Miễn phí, không cần đăng nhập.", "/than-so-hoc");
 
@@ -12,12 +13,12 @@ const STEPS = [
   ["Các con số từ tên", "Quy đổi từng chữ cái trong họ tên khai sinh để có Sứ mệnh, Linh hồn và Nhân cách."],
   ["Chu kỳ đời người", "Bốn đỉnh cao, bốn thử thách và năm cá nhân trong chu kỳ chín năm."],
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Tính thần số học", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/than-so-hoc` };
+const jsonLd = serviceLd({ path: "/than-so-hoc", name: "Tính thần số học" });
 
 export default function ThanSoHocPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Thần số học</h1>
       <p className="mt-5 max-w-prose text-lg text-soft">Ngày sinh và họ tên, quy về những con số từ 1 đến 9 theo hệ Pythagoras. Mỗi con số là một gợi ý về cách bạn suy nghĩ, cảm nhận và hành động.</p>
       <div className="mt-8 flex flex-wrap gap-3">

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { BAZI_ARTICLES } from "@/modules/bat-tu/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Bát Tự – Tứ Trụ", "Lập lá số Bát Tự theo tiết khí: Nhật chủ, ngũ hành, thập thần, hợp xung, thần sát, đại vận và lưu niên. Miễn phí, không cần đăng nhập.", "/bat-tu");
 
@@ -11,12 +12,12 @@ const STEPS = [
   ["Đọc Nhật chủ", "Can ngày là bạn. Mùa sinh và các chữ còn lại cho biết Nhật chủ mạnh hay yếu, cần nâng đỡ hay cần nơi tỏa sức."],
   ["Xem các chặng đời", "Đại vận mười năm và lưu niên từng năm gợi ý chủ đề của mỗi giai đoạn."],
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Lập lá số Bát Tự", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/bat-tu` };
+const jsonLd = serviceLd({ path: "/bat-tu", name: "Lập lá số Bát Tự" });
 
 export default function BatTuPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <h1 className="max-w-3xl text-5xl sm:text-6xl">Bát Tự – Tứ Trụ</h1>
       <p className="mt-5 max-w-prose text-lg text-soft">Tám chữ can chi của năm, tháng, ngày, giờ sinh. Ít chữ hơn Tử Vi, nhưng mỗi chữ đều có vai trò rõ ràng trong quan hệ ngũ hành với chính bạn.</p>
       <div className="mt-8 flex flex-wrap gap-3">

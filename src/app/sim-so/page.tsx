@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ELEMENT_NAMES, type Element } from "@/modules/lich/can-chi";
 import { COMBOS, DIGITS, PATTERN_INFO } from "@/modules/sim-so/data/numbers";
 import { SIM_ARTICLES } from "@/modules/sim-so/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Sim số", "Xem ý nghĩa sim số điện thoại: ý nghĩa từng con số, dạng đuôi đẹp, quẻ Kinh Dịch, âm dương, số nút, ngũ hành và độ hợp mệnh. So sánh nhiều số, tra đầu số nhà mạng.", "/sim-so");
 
@@ -16,12 +17,12 @@ const FEATURES = [
   { name: "Quẻ Kinh Dịch", text: "Lập quẻ theo Mai Hoa từ mười chữ số, ghi rõ từng bước, kèm quẻ biến và liên kết tới lời quẻ." },
   { name: "Hợp mệnh và so sánh", text: "Thêm ngày sinh để so dãy số với mệnh nạp âm. Nhập tới ba số để đặt cạnh nhau." },
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Xem ý nghĩa sim số", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/sim-so` };
+const jsonLd = serviceLd({ path: "/sim-so", name: "Xem ý nghĩa sim số" });
 
 export default function SimPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Sim số</h1>

@@ -9,6 +9,7 @@ import { TERMS } from "@/modules/lich-van-nien/data/tables";
 import { WEEKDAYS, dayInfo } from "@/modules/lich-van-nien/engine/day";
 import { CALENDAR_ARTICLES } from "@/modules/lich-van-nien/knowledge/articles-index";
 import { todayVn } from "@/modules/lich-van-nien/today";
+import { jsonLdHtml, ORG_ID } from "@/lib/seo";
 
 export const metadata = pageMeta("Lịch vạn niên", "Lịch âm dương Việt Nam 1900–2100: ngày âm lịch, can chi, tiết khí, ngày giờ hoàng đạo, trực, nhị thập bát tú, ngày lễ tết; chọn ngày tốt theo việc.", "/lich-van-nien");
 // Lịch mở sẵn ở ngày hôm nay (giờ Việt Nam) nên trang dựng theo từng yêu cầu.
@@ -25,10 +26,10 @@ export default function CalendarPage() {
   const today = todayVn();
   const info = dayInfo(today);
   const good = info.hours.filter((h) => h.hoangDao).map((h) => BRANCHES[h.branch]).join(", ");
-  const jsonLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Lịch vạn niên", applicationCategory: "LifestyleApplication", inLanguage: "vi", provider: { "@type": "Organization", name: SITE.name }, url: `${SITE.url}/lich-van-nien`, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "WebApplication", name: "Lịch vạn niên", applicationCategory: "LifestyleApplication", inLanguage: "vi", provider: { "@id": ORG_ID }, url: `${SITE.url}/lich-van-nien`, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } };
   return (
     <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="text-5xl sm:text-6xl">Lịch vạn niên</h1>

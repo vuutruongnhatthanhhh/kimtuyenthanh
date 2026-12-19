@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { CloudDivider } from "@/components/decorative/ornaments";
 import { Button } from "@/components/ui/button";
-import { SITE, pageMeta } from "@/config/site";
+import { pageMeta } from "@/config/site";
 import { PlateBadge } from "@/modules/bien-so-xe/components/plate-view";
 import { PLATE_COLORS } from "@/modules/bien-so-xe/data/plates";
 import { PLATE_ARTICLES } from "@/modules/bien-so-xe/knowledge/articles-index";
+import { jsonLdHtml, serviceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("Biển số xe", "Xem ý nghĩa biển số xe ô tô, xe máy: dạng số đẹp, số nút, cặp số, quẻ Kinh Dịch, ngũ hành, hợp mệnh, màu xe hợp tuổi. Tra mã tỉnh và màu biển.", "/bien-so-xe");
 
@@ -14,12 +15,12 @@ const FEATURES = [
   { name: "Quẻ Kinh Dịch", text: "Lập quẻ từ các chữ số trên biển, ghi rõ từng bước, kèm quẻ biến và lời quẻ." },
   { name: "Hợp mệnh và màu xe", text: "Thêm ngày sinh chủ xe để so với mệnh nạp âm và xem màu xe hợp tuổi. So sánh tới ba biển." },
 ];
-const jsonLd = { "@context": "https://schema.org", "@type": "Service", name: "Xem ý nghĩa biển số xe", provider: { "@type": "Organization", name: SITE.name }, areaServed: "VN", url: `${SITE.url}/bien-so-xe` };
+const jsonLd = serviceLd({ path: "/bien-so-xe", name: "Xem ý nghĩa biển số xe" });
 
 export default function PlatePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="max-w-3xl text-5xl sm:text-6xl">Biển số xe</h1>

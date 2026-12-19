@@ -9,8 +9,9 @@ import { SERVICES, type Service } from "@/config/services";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
+import { jsonLdHtml, siteGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", siteName: SITE.name, locale: "vi_VN", type: "website", title: `${SITE.name} – ${SITE.slogan}`, description: SITE.description, images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE.name }] } };
 
 const QUICK = [
   { label: "Lập lá số tử vi", note: "Từ ngày và giờ sinh", href: "/tu-vi/lap-la-so" },
@@ -70,13 +71,13 @@ function ChartSketch({ className }: { className?: string }) {
   );
 }
 
-const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "vi", description: SITE.description };
+const jsonLd = siteGraph;
 
 export default function DashboardPage() {
   const listed = SERVICES.filter((s) => s.onDashboard && s.slug !== "tu-vi");
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
 
       <section className="candle relative isolate overflow-hidden border-b border-line/60">
         <GoldDust />
