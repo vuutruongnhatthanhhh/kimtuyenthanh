@@ -2,7 +2,7 @@
 
 import { RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useSessionResult } from "@/lib/session-result";
 import { cn } from "@/lib/utils";
@@ -49,6 +49,8 @@ function overview(drawn: DrawnCard[]): string[] {
   return out;
 }
 
+const BOARD_ID = "trai-bai";
+
 export function ReadingBoard() {
   const [step, setStep] = useState<Step>("setup");
   const [spreadId, setSpreadId] = useState(SPREADS[1].id);
@@ -67,6 +69,21 @@ export function ReadingBoard() {
   const notes = useMemo(() => overview(drawn), [drawn]);
   const gate = useUnlock("tarot", { spread: spread.id, topic: shownTopic, drawn });
   const setFlipped = (next: boolean[]) => saved && setSaved({ ...saved, flipped: next });
+
+  // Mỗi lần chuyển bước (chọn kiểu → chọn lá → kết quả), đưa màn hình về đầu khu trải bài.
+  // Không làm vậy thì trên điện thoại trang giữ vị trí cuộn cũ (đang ở nút dưới cùng) và rơi xuống cuối.
+  // Lần tải đầu (khôi phục kết quả trong thẻ) thì giữ nguyên.
+  const phase = !ready ? "loading" : saved ? "result" : step;
+  const lastPhase = useRef(phase);
+  useEffect(() => {
+    const prev = lastPhase.current;
+    lastPhase.current = phase;
+    if (prev === phase || prev === "loading") return;
+    const top = document.getElementById(BOARD_ID);
+    if (!top || top.getBoundingClientRect().top >= 0) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    top.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, [phase]);
 
   const startShuffle = () => {
     setOrder(shuffle(DECK.length));
@@ -93,7 +110,7 @@ export function ReadingBoard() {
 
   if (!saved && step === "setup") {
     return (
-      <div className="space-y-9">
+      <div id={BOARD_ID} className="scroll-mt-24 space-y-9">
         <fieldset>
           <legend className="mb-4 font-display text-2xl">Chọn kiểu trải bài</legend>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -133,7 +150,7 @@ export function ReadingBoard() {
 
   if (!saved) {
     return (
-      <div>
+      <div id={BOARD_ID} className="scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl">Chọn {need} lá</h2>
@@ -159,7 +176,7 @@ export function ReadingBoard() {
 
   const allOpen = flipped.every(Boolean);
   return (
-    <div>
+    <div id={BOARD_ID} className="scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl">{spread.name}</h2>
