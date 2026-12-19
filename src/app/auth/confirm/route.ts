@@ -12,8 +12,13 @@ const recent = (at: string | null | undefined) => !!at && Date.now() - Date.pars
  * Gồm tài khoản mới tạo bằng Google, và tài khoản đăng ký email trước đó chưa xác nhận rồi đăng nhập Google
  * (Supabase gộp vào tài khoản cũ và coi email là đã xác nhận). Tài khoản đã xác nhận từ trước, nay gắn thêm Google, thì không tính.
  */
-const completedViaGoogle = (user: User | null | undefined) =>
-  !!user && recent(user.email_confirmed_at) && (user.identities ?? []).some((i) => i.provider === "google" && recent(i.created_at));
+const completedViaGoogle = (user: User | null | undefined) => {
+  if (!user || !recent(user.email_confirmed_at ?? user.confirmed_at)) return false;
+  const google = (user.identities ?? []).find((i) => i.provider === "google");
+  // Phản hồi đăng nhập không phải lúc nào cũng kèm danh sách identities: khi đó dựa vào app_metadata.
+  if (google) return recent(google.created_at);
+  return user.app_metadata?.provider === "google" || (user.app_metadata?.providers as string[] | undefined)?.includes("google") === true;
+};
 
 /**
  * Nhận liên kết xác minh email, đặt lại mật khẩu (token_hash) và kết quả đăng nhập Google (code).
