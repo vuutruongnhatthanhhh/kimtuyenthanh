@@ -10,6 +10,7 @@ import { useUnlock, PaywallPanel } from "@/modules/billing/components/paywall";
 import { DECK } from "../data/deck";
 import { SUITS } from "../data/minor";
 import { SPREADS, TOPICS, drawAt, shuffle, type DrawnCard, type Topic } from "../engine/draw";
+import { detailOf } from "../data/details";
 import { CardBack, CardFace } from "./card-face";
 
 type Step = "setup" | "pick";
@@ -23,11 +24,13 @@ interface Spread {
   flipped: boolean[];
 }
 
-function topicLine(c: (typeof DECK)[number], topic: Topic): string | null {
-  if (topic === "tinh-cam") return c.love;
-  if (topic === "cong-viec") return c.work;
-  if (topic === "ban-than") return c.advice ?? `Lá này mời bạn nhìn vào ${SUITS.find((s) => s.id === c.suit)!.domain} của chính mình.`;
-  return c.advice;
+/** Gợi ý theo chủ đề đã chọn, tách riêng cho lá xuôi và lá ngược. */
+function topicLine(id: number, topic: Topic, reversed: boolean): string {
+  const d = detailOf(id), i = reversed ? 1 : 0;
+  if (topic === "tinh-cam") return d.love[i];
+  if (topic === "cong-viec") return d.work[i];
+  if (topic === "ban-than") return d.self[i];
+  return d.advice;
 }
 
 /** Tổng hợp nhẹ: tỉ lệ Ẩn chính, bộ nổi bật, số lá ngược. Không kết luận tốt hay xấu. */
@@ -185,7 +188,8 @@ export function ReadingBoard() {
         {drawn.map((d, i) => {
           if (!flipped[i] || (i > 0 && !gate.unlocked)) return null;
           const c = DECK[d.card];
-          const line = topicLine(c, shownTopic);
+          const line = topicLine(c.id, shownTopic, d.reversed);
+          const detail = detailOf(c.id);
           // Trải 1 lá: miễn phí tên lá và từ khóa; phần diễn giải cần mở.
           const full = gate.unlocked || need > 1;
           return (
@@ -194,8 +198,10 @@ export function ReadingBoard() {
               <p className="text-sm text-muted">{i + 1}. {spread.positions[i].name}: {spread.positions[i].about}</p>
               <h3 className="mt-1 font-display text-2xl text-ink"><Link href={`/tarot/bai/${c.slug}`} className="hover:text-gold-soft">{c.name}</Link>{d.reversed && <span className="text-lg text-hoa"> (ngược)</span>}</h3>
               <p className="text-sm text-gold-soft">{d.reversed ? c.rev : c.up}</p>
-              {full && <p className="mt-2 max-w-[68ch] text-soft">{d.reversed ? c.reversed : c.upright}</p>}
-              {full && line && <p className="mt-2 max-w-[68ch] text-soft"><span className="text-ink">{shownTopic === "chung" ? "Gợi ý" : TOPICS.find((t) => t.id === shownTopic)!.name}:</span> {line}</p>}
+              {full && <p className="mt-2 max-w-[68ch] text-soft">{(d.reversed ? detail.rev : detail.up)[0]}</p>}
+              {full && <p className="mt-2 max-w-[68ch] text-soft"><span className="text-ink">{shownTopic === "chung" ? "Lời khuyên" : TOPICS.find((t) => t.id === shownTopic)!.name}:</span> {line}</p>}
+              {full && <p className="mt-2 max-w-[68ch] text-soft"><span className="text-ink">Tự hỏi:</span> {detail.ask[0]}</p>}
+              {full && <p className="mt-2 text-sm"><Link href={`/tarot/bai/${c.slug}`} className="text-gold-soft underline-offset-4 hover:underline">Đọc đầy đủ ý nghĩa lá {c.name}</Link></p>}
             </article>
           );
         })}

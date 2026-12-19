@@ -124,7 +124,10 @@ test("Tarot: trang ý nghĩa lá bài", async ({ page }) => {
   await page.goto("/tarot/bai");
   await page.getByRole("link", { name: "Ngôi Sao" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Ngôi Sao" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Lá ngược" })).toBeVisible();
+  for (const h of ["Hình ảnh và biểu tượng", "Ý nghĩa lá Ngôi Sao xuôi", "Ý nghĩa lá Ngôi Sao ngược", "Theo từng chủ đề", "Câu hỏi tự suy ngẫm"]) await expect(page.getByRole("heading", { name: h })).toBeVisible();
+  for (const t of ["Tình cảm", "Công việc", "Tài chính", "Bản thân"]) await expect(page.getByRole("heading", { level: 3, name: t })).toBeVisible();
+  // Các lá cùng số: Ngôi Sao (XVII → 8) nối với các lá số 8 của Ẩn phụ.
+  await expect(page.getByRole("link", { name: "8 Cốc" })).toBeVisible();
 });
 
 test("Kinh Dịch: nhập quẻ tự gieo, gieo xu và lập quẻ Mai Hoa", async ({ page }) => {

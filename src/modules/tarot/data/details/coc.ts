@@ -1,0 +1,243 @@
+import type { CardDetail } from "./types";
+
+/** Bộ Cốc (Cups, Nước), theo thứ tự Át → Vua (khớp RANKS). */
+export const COC_DETAILS: CardDetail[] = [
+  {
+    sym: "Một bàn tay từ đám mây nâng chiếc cốc tràn đầy, năm dòng nước chảy xuống mặt hồ đầy hoa sen. Một chú chim bồ câu ngậm bánh thánh sà xuống cốc. Tình yêu và cảm xúc tràn ra không giới hạn.",
+    up: [
+      "Át Cốc là hạt giống của cảm xúc: tình yêu mới, tình bạn mới, lòng trắc ẩn, niềm vui sáng tạo. Trái tim bạn đang mở và sẵn sàng đón nhận cũng như cho đi.",
+      "Lá bài có thể báo hiệu một khởi đầu trong tình cảm, một sự kết nối sâu sắc, hoặc đơn giản là cảm giác bình an và đủ đầy từ bên trong.",
+    ],
+    rev: [
+      "Khi ngược, cảm xúc đang bị dồn nén hoặc khép lại. Bạn có thể ngại mở lòng sau tổn thương, hoặc cho đi quá nhiều đến cạn kiệt.",
+      "Hãy cho phép mình cảm nhận. Chăm sóc chiếc cốc của chính mình trước khi rót cho người khác.",
+    ],
+    love: ["Tình yêu mới chớm nở hoặc cảm xúc sâu sắc hơn trong quan hệ hiện tại.", "Khép lòng, ngại yêu, hoặc tình cảm một chiều."],
+    work: ["Công việc mang lại cảm hứng và niềm vui. Hợp với nghệ thuật, chăm sóc, giúp đỡ người khác.", "Thiếu kết nối cảm xúc với công việc."],
+    money: ["Cho đi và nhận lại một cách hào phóng, vừa sức.", "Chi tiêu theo cảm xúc. Xem lại động cơ."],
+    self: ["Trái tim bạn đang mở. Đón nhận yêu thương, kể cả từ chính mình.", "Bạn đang kìm nén cảm xúc. Viết, nói, khóc nếu cần."],
+    advice: "Mở lòng để yêu thương chảy vào và chảy ra.",
+    ask: ["Trái tim mình đang muốn điều gì?", "Mình có đang kìm nén cảm xúc nào?", "Mình đã tự yêu thương mình chưa?"],
+  },
+  {
+    sym: "Một chàng trai và một cô gái đứng đối diện, trao cho nhau chiếc cốc. Phía trên là biểu tượng hai con rắn quấn quanh gậy, đỉnh là đầu sư tử có cánh. Sự trao đổi hai chiều, bình đẳng và tôn trọng.",
+    up: [
+      "Hai Cốc là lá bài của sự gắn kết và đồng điệu. Hai người gặp nhau, nhìn thấy nhau, trao cho nhau bằng sự tôn trọng. Có thể là tình yêu, tình bạn, hay một sự hợp tác ăn ý.",
+      "Lá bài nói về sự cân bằng: cả hai cùng cho và cùng nhận. Đây là nền tảng của mọi mối quan hệ lành mạnh.",
+    ],
+    rev: [
+      "Khi ngược, sự cân bằng bị lệch: hiểu lầm, khoảng cách, một bên cho nhiều hơn. Có thể có sự rạn nứt nhỏ cần được hàn gắn.",
+      "Trò chuyện để tìm lại điểm chung. Sự kết nối thật cần cả hai cùng góp sức.",
+    ],
+    love: ["Đồng điệu, thu hút lẫn nhau, có thể là khởi đầu của một quan hệ nghiêm túc.", "Mất cân bằng, hiểu lầm. Cần lắng nghe nhau nhiều hơn."],
+    work: ["Hợp tác tốt, tìm được đối tác, đồng nghiệp ăn ý.", "Bất đồng với cộng sự. Làm rõ kỳ vọng hai bên."],
+    money: ["Hợp tác tài chính công bằng, thỏa thuận đôi bên cùng có lợi.", "Thỏa thuận thiếu rõ ràng. Ghi chép cụ thể."],
+    self: ["Bạn đang kết nối tốt với người khác và với chính mình.", "Mối quan hệ với bản thân cần được hàn gắn trước."],
+    advice: "Cho và nhận một cách cân bằng.",
+    ask: ["Mối quan hệ nào đang nuôi dưỡng mình?", "Mình có đang cho nhiều hơn nhận?", "Mình có thể làm gì để kết nối sâu hơn?"],
+  },
+  {
+    sym: "Ba người phụ nữ nâng cốc nhảy múa trong khu vườn, xung quanh là hoa quả của mùa thu hoạch. Họ vui vẻ, gắn kết, ăn mừng cùng nhau.",
+    up: [
+      "Ba Cốc là niềm vui của tình bạn và cộng đồng. Những buổi tụ họp, những dịp ăn mừng, cảm giác được ở giữa những người hiểu và quý mình.",
+      "Lá bài mời bạn dành thời gian cho bạn bè, chia sẻ niềm vui và trân trọng những mối quan hệ nâng đỡ bạn.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể thấy lạc lõng giữa đám đông, có mâu thuẫn trong nhóm bạn, hoặc vui chơi quá đà lấn át việc khác.",
+      "Hãy chọn những mối quan hệ thật sự nuôi dưỡng bạn, và giữ chừng mực.",
+    ],
+    love: ["Quan hệ vui vẻ, được bạn bè ủng hộ. Có thể gặp người mới qua bạn bè.", "Người thứ ba hoặc bạn bè xen vào quan hệ. Giữ ranh giới."],
+    work: ["Làm việc nhóm vui vẻ, ăn mừng thành công chung.", "Chuyện phiếm, bè phái trong nhóm."],
+    money: ["Chi tiêu cho những dịp vui vừa phải, chia sẻ cùng bạn bè.", "Tiệc tùng, ăn chơi vượt ngân sách. Vui vẫn được, nhưng đặt trước một mức chi."],
+    self: ["Cho phép mình vui và kết nối. Niềm vui chia sẻ cùng bạn bè là một cách nạp năng lượng.", "Bạn cần thời gian chất lượng thay vì số lượng."],
+    advice: "Chia sẻ niềm vui với những người thương.",
+    ask: ["Ai là những người khiến mình cảm thấy được là chính mình?", "Lần cuối mình vui chơi thật sự là khi nào?", "Nhóm bạn nào đang nuôi dưỡng, nhóm nào đang làm mình mệt?"],
+  },
+  {
+    sym: "Một chàng trai ngồi dưới gốc cây, khoanh tay, nhìn ba chiếc cốc trước mặt với vẻ chán chường. Một bàn tay từ đám mây đưa ra chiếc cốc thứ tư, nhưng anh không để ý.",
+    up: [
+      "Bốn Cốc là lá bài của sự thờ ơ và tự vấn. Bạn có thể đang chán nản, không hài lòng với những gì đang có, và vì thế không nhìn thấy cơ hội mới đang được đưa tới.",
+      "Lá bài không trách sự chán nản, mà mời bạn tự hỏi: mình thật sự muốn gì? Đôi khi một khoảng lặng là cần thiết, nhưng đừng để nó khiến bạn bỏ lỡ điều tốt.",
+    ],
+    rev: [
+      "Khi ngược, bạn bắt đầu thoát khỏi sự uể oải, sẵn lòng đón nhận điều mới. Một cái nhìn mới về những gì đang có.",
+      "Đây là lúc đứng dậy và nhận lấy chiếc cốc được trao.",
+    ],
+    love: ["Chán nản trong quan hệ hoặc bỏ lỡ người đang quan tâm mình.", "Bắt đầu nhìn thấy giá trị của quan hệ, mở lòng trở lại."],
+    work: ["Thiếu động lực, không hài lòng với công việc. Xem lại điều mình muốn.", "Đón nhận cơ hội mới, tìm lại hứng thú."],
+    money: ["Không hài lòng với tài chính hiện tại nhưng chưa hành động.", "Nhận ra cơ hội cải thiện thu nhập."],
+    self: ["Bạn cần thời gian tự vấn. Nhưng nhìn xung quanh, có thể có điều tốt đang chờ.", "Bạn đang tỉnh lại. Tiếp tục mở lòng."],
+    advice: "Ngẩng lên, có thể cơ hội đang ở ngay trước mặt.",
+    ask: ["Điều gì khiến mình chán nản?", "Có cơ hội nào mình đang bỏ qua?", "Mình biết ơn những gì đang có không?"],
+  },
+  {
+    sym: "Một người mặc áo choàng đen cúi đầu nhìn ba chiếc cốc đổ trên mặt đất. Phía sau còn hai chiếc cốc đứng vững mà người ấy chưa nhìn thấy. Xa xa là cây cầu dẫn về ngôi nhà.",
+    up: [
+      "Năm Cốc là lá bài của nỗi buồn, tiếc nuối và mất mát. Có điều gì đó không như mong đợi, và bạn đang để tâm vào những gì đã mất.",
+      "Lá bài cho phép bạn buồn. Nhưng nó cũng nhắc rằng vẫn còn những chiếc cốc đứng vững phía sau, và cây cầu dẫn về nhà vẫn còn đó. Khi đủ sẵn sàng, hãy quay lại nhìn những gì còn lại.",
+    ],
+    rev: [
+      "Khi ngược, nỗi buồn đang lắng xuống. Bạn bắt đầu chấp nhận, tha thứ và nhìn về phía trước.",
+      "Đây là quá trình hồi phục. Hãy kiên nhẫn với chính mình.",
+    ],
+    love: ["Thất vọng, tiếc nuối trong tình cảm. Cho phép mình buồn nhưng đừng quên những gì còn tốt.", "Chấp nhận và bắt đầu hàn gắn, hoặc sẵn sàng bước tiếp."],
+    work: ["Thất bại hoặc kế hoạch không thành. Rút kinh nghiệm.", "Vượt qua thất vọng, tìm hướng đi mới."],
+    money: ["Mất mát tài chính. Đánh giá lại những gì còn và bắt đầu từ đó.", "Hồi phục dần sau tổn thất. Mỗi bước nhỏ như cắt một khoản chi hay để dành một chút đều có ý nghĩa."],
+    self: ["Nỗi buồn cần được cảm nhận, không cần vội vượt qua.", "Bạn đang hồi phục. Mỗi ngày một chút."],
+    advice: "Buồn đủ, rồi quay lại nhìn những gì còn đứng vững.",
+    ask: ["Mình đang tiếc nuối điều gì?", "Những gì còn đứng vững trong đời mình là gì?", "Mình cần gì để có thể bước tiếp?"],
+  },
+  {
+    sym: "Một cậu bé trao cho cô bé chiếc cốc cắm đầy hoa trắng, trong khung cảnh làng quê yên bình. Những chiếc cốc khác cũng cắm hoa. Hình ảnh của tuổi thơ, sự trong trẻo và lòng tốt giản dị.",
+    up: [
+      "Sáu Cốc là lá bài của kỷ niệm, sự hồn nhiên và lòng tốt. Có thể bạn đang nhớ về quá khứ, gặp lại người cũ, hoặc tìm lại niềm vui giản dị như thuở nhỏ.",
+      "Lá bài mời bạn trân trọng những ký ức đẹp và mang sự trong trẻo đó vào hiện tại: cho đi mà không tính toán, vui với những điều nhỏ bé.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang sống quá nhiều trong quá khứ, nhìn nó qua lăng kính màu hồng và không muốn đối diện hiện tại.",
+      "Quá khứ là nơi để học hỏi, không phải để sống. Hãy mang bài học về hiện tại.",
+    ],
+    love: ["Ngọt ngào, hồn nhiên. Có thể gặp lại người cũ hoặc nhắc lại kỷ niệm đẹp.", "Níu kéo quá khứ, so sánh quan hệ hiện tại với người cũ."],
+    work: ["Làm việc với sự chân thành, có thể gặp lại đồng nghiệp cũ.", "Mắc kẹt với cách làm cũ hoặc tiếc nuối “thời hoàng kim”. Học thêm điều mới để theo kịp hiện tại."],
+    money: ["Hào phóng giản dị, giúp đỡ người thân.", "Tiếc nuối thời đã qua thay vì nhìn vào hiện tại."],
+    self: ["Kết nối lại với đứa trẻ bên trong, những gì khiến bạn vui khi còn nhỏ.", "Thả bớt quá khứ để sống trọn hiện tại."],
+    advice: "Mang sự trong trẻo của ký ức vào hôm nay.",
+    ask: ["Kỷ niệm nào khiến mình mỉm cười?", "Mình có đang sống quá nhiều trong quá khứ?", "Niềm vui giản dị nào mình đã quên?"],
+  },
+  {
+    sym: "Một người đứng trước bảy chiếc cốc lơ lửng trong mây, mỗi cốc chứa một hình ảnh: một khuôn mặt, một hình người phủ khăn sáng, con rắn, tòa lâu đài, châu báu, vòng nguyệt quế và con rồng. Mọi lựa chọn đều hấp dẫn, nhưng không phải cái nào cũng thật.",
+    up: [
+      "Bảy Cốc là lá bài của lựa chọn và mơ mộng. Bạn đang đứng trước nhiều khả năng, và trí tưởng tượng làm mọi thứ đều có vẻ hấp dẫn. Nhưng một số chỉ là ảo tưởng.",
+      "Lá bài mời bạn tỉnh táo: lựa chọn nào thực tế, cái nào phù hợp với giá trị của bạn? Mơ ước là tốt, nhưng cần đi cùng hành động cụ thể.",
+    ],
+    rev: [
+      "Khi ngược, bạn bắt đầu nhìn rõ hơn, biết đâu là điều thật sự quan trọng. Sự mơ hồ dần tan.",
+      "Đây là lúc chọn một điều và cam kết với nó.",
+    ],
+    love: ["Nhiều lựa chọn hoặc lý tưởng hóa người kia. Nhìn người thật, không phải hình ảnh trong đầu.", "Thấy rõ mình muốn gì trong tình cảm."],
+    work: ["Nhiều cơ hội, nhưng cần đánh giá thực tế. Tránh ôm đồm.", "Tập trung vào một hướng đi rõ ràng."],
+    money: ["Cẩn thận với những lời hứa hẹn quá đẹp.", "Tỉnh táo, chọn phương án thực tế."],
+    self: ["Bạn đang mơ nhiều. Hãy chọn một giấc mơ và biến nó thành kế hoạch.", "Bạn đang biết rõ hơn điều mình thật sự cần."],
+    advice: "Mơ, nhưng chọn điều có thật.",
+    ask: ["Trong các lựa chọn, cái nào thật sự khả thi?", "Mình có đang lý tưởng hóa điều gì?", "Nếu chỉ được chọn một, mình chọn gì?"],
+  },
+  {
+    sym: "Một người khoác áo choàng đỏ quay lưng bước đi, rời khỏi tám chiếc cốc xếp chồng ngay ngắn, chống gậy hướng về dãy núi dưới ánh trăng. Những chiếc cốc vẫn còn, nhưng thiếu một chỗ trống: có điều gì đó chưa đủ.",
+    up: [
+      "Tám Cốc là lá bài của sự rời đi để tìm ý nghĩa sâu hơn. Những gì bạn đang có có thể không tệ, nhưng không còn nuôi dưỡng bạn. Lá bài nói về can đảm bước ra khỏi điều quen thuộc để đi tìm điều thật sự quan trọng.",
+      "Rời đi ở đây không phải trốn chạy, mà là lựa chọn có ý thức. Đôi khi phải để lại sau lưng điều đã cố công xây để tiếp tục trưởng thành.",
+    ],
+    rev: [
+      "Khi ngược, bạn biết mình cần đi nhưng chưa dám, hoặc ngược lại, bạn đang rời đi chỉ để trốn tránh mà chưa thật sự đối diện.",
+      "Hãy tự hỏi: mình đang đi tìm điều gì, hay đang chạy khỏi điều gì?",
+    ],
+    love: ["Rời một quan hệ không còn nuôi dưỡng mình, hoặc cần khoảng lặng để hiểu mình.", "Do dự rời đi, hoặc trốn tránh vấn đề thay vì giải quyết."],
+    work: ["Rời bỏ công việc không còn ý nghĩa, tìm hướng đi phù hợp hơn.", "Muốn thay đổi nhưng chưa dám. Lên kế hoạch cụ thể."],
+    money: ["Sẵn sàng hy sinh một khoản an toàn để theo đuổi điều có ý nghĩa hơn.", "Cân nhắc kỹ, đừng bỏ đi chỉ vì chán."],
+    self: ["Bạn đang tìm kiếm ý nghĩa sâu hơn. Tin vào hành trình ấy.", "Hỏi mình đang tìm gì, hay đang chạy khỏi gì."],
+    advice: "Can đảm rời đi khi điều quen thuộc không còn nuôi dưỡng bạn.",
+    ask: ["Điều gì trong đời mình không còn ý nghĩa?", "Mình đang đi tìm điều gì?", "Mình rời đi vì trưởng thành hay vì trốn tránh?"],
+  },
+  {
+    sym: "Một người đàn ông ngồi khoanh tay, mỉm cười mãn nguyện. Sau lưng ông là chín chiếc cốc xếp thành vòng cung trên chiếc bàn phủ khăn xanh. Ông đã có những gì mình mong muốn.",
+    up: [
+      "Chín Cốc được gọi là lá bài “điều ước”. Đây là cảm giác mãn nguyện, hài lòng với những gì mình có, một mong muốn trở thành hiện thực.",
+      "Lá bài mời bạn tận hưởng thành quả và biết ơn. Hạnh phúc không chỉ ở việc có được, mà còn ở việc biết trân trọng.",
+    ],
+    rev: [
+      "Khi ngược, niềm vui có thể chỉ là bề ngoài: có tất cả mà vẫn thấy trống rỗng. Hoặc bạn đang tham hơn nhu cầu thật.",
+      "Hỏi mình thật sự cần gì để thấy đủ.",
+    ],
+    love: ["Hạnh phúc, mãn nguyện trong tình cảm. Mong ước được đáp lại.", "Hài lòng bề ngoài nhưng thiếu kết nối sâu."],
+    work: ["Đạt được mục tiêu, hài lòng với thành quả.", "Thành công nhưng chưa thấy ý nghĩa."],
+    money: ["Tài chính đủ đầy, có thể tận hưởng.", "Chi tiêu quá đà để tìm niềm vui. Thứ mua được thường không lấp được khoảng trống bên trong."],
+    self: ["Hãy biết ơn và tận hưởng. Bạn xứng đáng.", "Bạn có nhiều nhưng chưa thấy đủ. Điều gì còn thiếu bên trong?"],
+    advice: "Biết đủ và biết ơn.",
+    ask: ["Điều ước nào của mình đã thành?", "Mình cần gì để cảm thấy đủ?", "Mình biết ơn điều gì hôm nay?"],
+  },
+  {
+    sym: "Một đôi vợ chồng dang tay đứng ngắm cầu vồng có mười chiếc cốc, hai đứa trẻ nắm tay nhảy múa bên cạnh. Phía xa là ngôi nhà nhỏ, dòng sông và cây xanh. Hình ảnh của gia đình hạnh phúc.",
+    up: [
+      "Mười Cốc là lá bài của hạnh phúc trọn vẹn trong các mối quan hệ: gia đình hòa thuận, tình yêu bền vững, cảm giác bình an và thuộc về.",
+      "Lá bài mời bạn trân trọng những người thân và những khoảnh khắc đời thường bên nhau. Hạnh phúc này không ồn ào mà sâu lắng.",
+    ],
+    rev: [
+      "Khi ngược, có sự bất hòa trong gia đình hoặc khoảng cách giữa kỳ vọng và thực tế. Có thể bạn đang cố giữ hình ảnh hạnh phúc bề ngoài.",
+      "Hãy xem lại điều gì thật sự quan trọng với gia đình bạn, không phải hình mẫu người khác áp đặt.",
+    ],
+    love: ["Quan hệ viên mãn, hướng tới gia đình. Hòa hợp sâu sắc.", "Khác biệt về giá trị gia đình. Trò chuyện về tương lai chung."],
+    work: ["Môi trường làm việc như gia đình, cân bằng công việc và cuộc sống.", "Công việc ảnh hưởng đến gia đình. Xem lại ưu tiên."],
+    money: ["Tài chính gia đình ổn định, an tâm.", "Mâu thuẫn tiền bạc trong gia đình."],
+    self: ["Bạn cảm thấy bình an và được yêu thương.", "Đừng chạy theo hình mẫu hạnh phúc của người khác."],
+    advice: "Trân trọng những người thương và những ngày bình thường.",
+    ask: ["Hạnh phúc với mình trông như thế nào?", "Mình đã dành thời gian cho gia đình chưa?", "Mình có đang chạy theo hình mẫu của người khác?"],
+  },
+  {
+    sym: "Một người trẻ đứng bên bờ biển, tay cầm chiếc cốc, ngạc nhiên nhìn chú cá nhỏ đang nhô lên từ trong cốc. Trang phục có hoa văn sóng nước. Bất ngờ, mơ mộng và tràn đầy cảm xúc.",
+    up: [
+      "Tiểu Đồng Cốc là tin vui về tình cảm, sự bất ngờ dễ thương, và trí tưởng tượng phong phú. Lá bài có thể chỉ một người trẻ nhạy cảm, sáng tạo, hoặc phần mơ mộng trong bạn.",
+      "Đây là lúc cởi mở với cảm xúc, tin vào trực giác và để sự sáng tạo dẫn lối.",
+    ],
+    rev: [
+      "Khi ngược, cảm xúc có thể chưa chín chắn: dễ tổn thương, mơ mộng thiếu thực tế, hoặc ngại bày tỏ.",
+      "Hãy đón nhận cảm xúc nhưng giữ chân trên mặt đất.",
+    ],
+    love: ["Lời tỏ tình, tin nhắn ngọt ngào, tình cảm mới chớm.", "Cảm xúc thất thường, hờn dỗi trẻ con."],
+    work: ["Ý tưởng sáng tạo, tin tức tốt. Hợp với nghệ thuật.", "Mơ mộng nhiều mà thiếu hành động. Biến một ý tưởng thành việc làm cụ thể trong tuần này."],
+    money: ["Nhận được món quà nhỏ hoặc tin vui về tài chính.", "Chi tiêu cảm tính theo tâm trạng. Chờ một ngày trước khi mua món không cần thiết."],
+    self: ["Cho phép mình mơ mộng và sáng tạo.", "Bạn đang dễ tổn thương. Chăm sóc cảm xúc của mình."],
+    advice: "Đón nhận những bất ngờ dễ thương với trái tim cởi mở.",
+    ask: ["Điều gì gần đây làm mình bất ngờ vui?", "Mình có đang ngại bày tỏ cảm xúc?", "Sự sáng tạo của mình muốn thể hiện qua điều gì?"],
+  },
+  {
+    sym: "Hiệp sĩ cưỡi ngựa trắng đi chậm rãi, tay đưa chiếc cốc về phía trước như dâng tặng. Mũ có đôi cánh nhỏ, dòng sông chảy hiền hòa. Một hiệp sĩ của tình cảm, không phải của chiến trận.",
+    up: [
+      "Hiệp Sĩ Cốc là người mang đến lời mời, đề nghị về tình cảm hay sáng tạo. Đây là năng lượng lãng mạn, theo đuổi điều mình yêu bằng trái tim.",
+      "Lá bài có thể chỉ một người dịu dàng, chân thành, hoặc mời bạn hành động theo tiếng gọi của cảm xúc và lý tưởng.",
+    ],
+    rev: [
+      "Khi ngược, sự lãng mạn có thể thiếu thực tế: hứa hẹn nhiều mà không làm, cảm xúc thất thường, hoặc mơ mộng quá mức.",
+      "Hãy để hành động đi cùng lời nói.",
+    ],
+    love: ["Lời tỏ tình, lời cầu hôn, một người theo đuổi chân thành.", "Lời hứa hão, quan hệ thiếu nghiêm túc."],
+    work: ["Lời mời hợp tác, dự án sáng tạo. Làm việc bằng đam mê.", "Ý tưởng hay nhưng thiếu kế hoạch."],
+    money: ["Đề nghị tài chính hấp dẫn, nhưng xem kỹ.", "Quyết định tiền bạc theo cảm xúc."],
+    self: ["Theo đuổi điều trái tim muốn, kể cả khi người khác chưa hiểu. Sự chân thành là sức mạnh của bạn.", "Đừng để mơ mộng thay thế hành động."],
+    advice: "Theo đuổi điều mình yêu, bằng cả trái tim và đôi tay.",
+    ask: ["Lời mời nào đang đến với mình?", "Lời nói và hành động của mình có nhất quán?", "Điều trái tim mình thật sự muốn là gì?"],
+  },
+  {
+    sym: "Nữ Hoàng ngồi trên ngai bên bờ biển, chăm chú nhìn chiếc cốc chạm trổ có nắp đậy trong tay. Ngai có hình những thiên thần nhỏ, chân bà chạm vào nước. Bà kết nối sâu sắc với thế giới cảm xúc.",
+    up: [
+      "Nữ Hoàng Cốc là sự thấu cảm và trực giác sâu sắc. Bà hiểu cảm xúc của mình và của người khác, biết lắng nghe và nâng đỡ mà không bị cuốn đi.",
+      "Lá bài mời bạn tin vào trực giác, chăm sóc người khác bằng sự dịu dàng, nhưng cũng giữ ranh giới để không bị cạn kiệt.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang quá nhạy cảm, bị cảm xúc của người khác cuốn theo, hoặc lơ là cảm xúc của chính mình.",
+      "Hãy dành thời gian lắng nghe mình. Thấu cảm cần đi cùng ranh giới.",
+    ],
+    love: ["Quan hệ đầy cảm thông, thấu hiểu. Một người bạn đời dịu dàng.", "Lệ thuộc cảm xúc, hoặc hy sinh quá nhiều."],
+    work: ["Hợp với công việc chăm sóc, tư vấn, sáng tạo. Hiểu người khác là lợi thế.", "Mang cảm xúc vào công việc quá nhiều."],
+    money: ["Quyết định tài chính dựa trên trực giác tốt, nhưng vẫn cần dữ liệu.", "Cho vay, cho mượn vì cả nể rồi khó đòi. Tử tế không có nghĩa là không đặt ranh giới."],
+    self: ["Bạn hiểu mình sâu sắc. Tin vào cảm nhận.", "Bạn đang mang cảm xúc của người khác. Đặt chúng xuống."],
+    advice: "Thấu cảm sâu sắc, nhưng giữ cho mình một ranh giới.",
+    ask: ["Trực giác đang nói gì với mình?", "Mình có đang mang cảm xúc của ai không?", "Mình chăm sóc cảm xúc của chính mình thế nào?"],
+  },
+  {
+    sym: "Vua Cốc ngồi trên ngai đá giữa biển động, tay cầm cốc và vương trượng, cổ đeo bùa hình cá. Phía sau, một con thuyền đi trên sóng, một con cá nhảy lên. Xung quanh dữ dội, nhưng ông vẫn bình thản.",
+    up: [
+      "Vua Cốc là sự làm chủ cảm xúc. Ông không kìm nén cảm xúc mà hiểu và cân bằng chúng, giữ bình tĩnh giữa sóng gió. Lá bài mời bạn đối diện tình huống khó bằng sự điềm tĩnh và lòng bao dung.",
+      "Đây có thể là một người trưởng thành về cảm xúc, biết lắng nghe và đưa ra lời khuyên khôn ngoan.",
+    ],
+    rev: [
+      "Khi ngược, sự bình tĩnh có thể chỉ là vỏ bọc: cảm xúc bị nén lại rồi bùng phát, hoặc dùng cảm xúc để điều khiển người khác.",
+      "Hãy cho phép mình cảm nhận thật, rồi mới chọn cách phản ứng.",
+    ],
+    love: ["Bạn đời chín chắn, bao dung, ổn định về cảm xúc.", "Lạnh lùng bề ngoài, khó chia sẻ cảm xúc."],
+    work: ["Lãnh đạo bằng sự thấu hiểu, giữ bình tĩnh trong khủng hoảng.", "Kìm nén căng thẳng đến mức ảnh hưởng sức khỏe."],
+    money: ["Quyết định tài chính điềm tĩnh, cân bằng giữa lý và tình.", "Để cảm xúc chi phối quyết định tiền bạc."],
+    self: ["Bạn có thể giữ bình tĩnh giữa sóng gió.", "Đừng nén cảm xúc mãi. Tìm cách giải tỏa lành mạnh."],
+    advice: "Bình tĩnh giữa sóng gió, bao dung với người và với mình.",
+    ask: ["Mình đang đối diện cảm xúc hay kìm nén nó?", "Làm sao để giữ bình tĩnh khi mọi thứ xáo trộn?", "Ai đang cần sự bao dung của mình?"],
+  },
+];

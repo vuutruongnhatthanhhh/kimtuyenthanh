@@ -1,0 +1,243 @@
+import type { CardDetail } from "./types";
+
+/** Bộ Tiền (Pentacles, Đất), theo thứ tự Át → Vua (khớp RANKS). */
+export const TIEN_DETAILS: CardDetail[] = [
+  {
+    sym: "Một bàn tay từ đám mây nâng đồng tiền vàng khắc ngôi sao năm cánh, phía dưới là khu vườn đầy hoa huệ. Một cổng vòm cây xanh mở ra con đường dẫn về phía núi. Một cơ hội cụ thể đang được trao.",
+    up: [
+      "Át Tiền là hạt giống của sự thịnh vượng vật chất: một cơ hội việc làm, một khoản thu nhập, một dự án có thể sinh lời, hoặc nền tảng cho sự ổn định lâu dài.",
+      "Lá bài mời bạn nắm lấy cơ hội thực tế và gieo trồng nó bằng sự chăm chỉ. Thành quả đến từ việc làm đều đặn, không phải từ may rủi.",
+    ],
+    rev: [
+      "Khi ngược, cơ hội có thể bị bỏ lỡ, chậm trễ, hoặc bạn đang lên kế hoạch thiếu thực tế.",
+      "Hãy xem lại nền tảng: kế hoạch có khả thi, nguồn lực có đủ không?",
+    ],
+    love: ["Quan hệ có nền tảng vững chắc, hướng tới sự ổn định.", "Lo toan vật chất ảnh hưởng tới tình cảm."],
+    work: ["Cơ hội việc làm mới, dự án tiềm năng. Đầu tư công sức đúng chỗ.", "Cơ hội chưa chín, cần chuẩn bị thêm."],
+    money: ["Khoản thu mới, cơ hội tài chính tốt. Bắt đầu tiết kiệm hay đầu tư nhỏ.", "Kế hoạch tài chính thiếu thực tế. Cẩn trọng."],
+    self: ["Chăm sóc cơ thể, xây thói quen lành mạnh từ hôm nay.", "Bạn đang bỏ quên nhu cầu cơ bản của mình."],
+    advice: "Gieo hạt giống thực tế và chăm sóc nó đều đặn.",
+    ask: ["Cơ hội thực tế nào đang đến với mình?", "Mình cần gieo gì hôm nay để gặt sau này?", "Nền tảng của mình đã vững chưa?"],
+  },
+  {
+    sym: "Một chàng trai vừa nhảy múa vừa tung hứng hai đồng tiền, nối với nhau bằng dải băng hình số tám nằm ngang. Phía sau là những con thuyền nhấp nhô trên sóng. Cân bằng giữa nhiều việc trong một thế giới chuyển động.",
+    up: [
+      "Hai Tiền là lá bài của sự xoay xở và cân bằng. Bạn đang phải lo nhiều việc cùng lúc, như công việc và gia đình, chi tiêu và tiết kiệm, và cần sự linh hoạt để giữ mọi thứ trong tầm tay.",
+      "Lá bài khuyến khích bạn thích nghi, ưu tiên hợp lý và giữ sự vui vẻ ngay cả khi bận rộn.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang quá tải, đánh rơi một vài quả bóng, mất cân bằng giữa các mặt của cuộc sống.",
+      "Hãy giảm bớt việc, tập trung vào điều quan trọng nhất.",
+    ],
+    love: ["Cân bằng giữa tình cảm và các trách nhiệm khác.", "Quá bận khiến quan hệ bị bỏ quên."],
+    work: ["Xoay xở nhiều việc linh hoạt, thích nghi tốt với thay đổi.", "Quá tải, cần sắp xếp lại ưu tiên."],
+    money: ["Cân đối thu chi, xoay vòng hợp lý.", "Khó cân đối, nên lập ngân sách chi tiết."],
+    self: ["Bạn đang linh hoạt. Nhớ giữ nhịp cho bản thân.", "Bạn đang cố làm mọi thứ. Bỏ bớt một vài."],
+    advice: "Giữ thăng bằng bằng sự linh hoạt và ưu tiên rõ ràng.",
+    ask: ["Mình đang tung hứng những gì?", "Điều nào quan trọng nhất cần giữ?", "Mình có thể bỏ bớt việc gì?"],
+  },
+  {
+    sym: "Một người thợ đá đứng trên bục làm việc trong nhà thờ, trò chuyện với một tu sĩ và một người cầm bản vẽ. Ba đồng tiền được chạm trên vòm. Tay nghề, kế hoạch và sự hợp tác cùng tạo nên công trình.",
+    up: [
+      "Ba Tiền là lá bài của làm việc nhóm và tay nghề. Kết quả tốt đến từ sự phối hợp giữa người có kỹ năng, người có kế hoạch và người có tầm nhìn. Công sức của bạn đang được ghi nhận.",
+      "Lá bài mời bạn hợp tác, lắng nghe góp ý và tự hào về chất lượng công việc của mình.",
+    ],
+    rev: [
+      "Khi ngược, có sự thiếu phối hợp, mỗi người một hướng, hoặc chất lượng công việc chưa đạt.",
+      "Làm rõ vai trò và kỳ vọng. Đầu tư vào kỹ năng.",
+    ],
+    love: ["Cùng nhau xây dựng, mỗi người đóng góp phần của mình.", "Thiếu phối hợp, một người làm hết."],
+    work: ["Làm việc nhóm hiệu quả, được ghi nhận chuyên môn.", "Mâu thuẫn trong nhóm, thiếu kế hoạch chung."],
+    money: ["Hợp tác làm ăn có lợi, đầu tư vào kỹ năng.", "Làm việc nhiều mà thu nhập chưa tương xứng."],
+    self: ["Bạn đang phát triển tay nghề. Kiên trì học hỏi.", "Đừng ngại xin góp ý. Người khác có thể thấy điều bạn chưa thấy trong công việc của mình."],
+    advice: "Hợp tác và làm việc bằng tay nghề tận tâm.",
+    ask: ["Kỹ năng nào của mình đáng được phát triển?", "Mình hợp tác tốt với ai?", "Mình có cởi mở với góp ý?"],
+  },
+  {
+    sym: "Một người ngồi giữ chặt đồng tiền trước ngực, một đồng đội trên đầu, hai đồng dưới chân. Sau lưng là thành phố. Ông an toàn, nhưng cũng không thể di chuyển.",
+    up: [
+      "Bốn Tiền là lá bài của sự giữ gìn và an toàn. Bạn đang bảo vệ những gì đã có, như tiền bạc, vị trí, thói quen, và điều đó có thể là khôn ngoan.",
+      "Nhưng lá bài cũng hỏi: bạn đang giữ vì cần, hay vì sợ mất? Giữ quá chặt có thể khiến bạn không đón nhận được điều mới.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang buông lỏng quá mức (chi tiêu phóng khoáng) hoặc bắt đầu học cách chia sẻ, bớt bám víu.",
+      "Tìm điểm cân bằng giữa an toàn và hào phóng.",
+    ],
+    love: ["Muốn giữ quan hệ ổn định, nhưng đừng sở hữu người kia.", "Bớt kiểm soát, cho nhau không gian."],
+    work: ["Giữ vị trí ổn định, bảo vệ thành quả.", "Ngại thay đổi khiến bạn bỏ lỡ cơ hội."],
+    money: ["Tiết kiệm, giữ tài sản cẩn thận. Một quỹ dự phòng mang lại cảm giác an toàn thật sự.", "Chi tiêu thiếu kiểm soát, hoặc quá keo kiệt."],
+    self: ["Bạn cần cảm giác an toàn. Điều đó bình thường.", "Hỏi mình đang bám víu vào điều gì."],
+    advice: "Giữ gìn điều quý, nhưng đừng nắm chặt đến mức không nhận được gì mới.",
+    ask: ["Mình đang giữ chặt điều gì?", "Mình giữ vì cần hay vì sợ?", "Nếu buông một chút, mình được gì?"],
+  },
+  {
+    sym: "Hai người nghèo khó lê bước trong tuyết, một người chống nạng. Họ đi ngang qua ô cửa kính nhà thờ sáng đèn có năm đồng tiền. Sự giúp đỡ ở ngay bên cạnh, nhưng họ chưa nhìn thấy.",
+    up: [
+      "Năm Tiền là lá bài của khó khăn, thiếu thốn và cảm giác bị bỏ rơi. Có thể đó là khó khăn tài chính, sức khỏe, hay cô đơn.",
+      "Nhưng ô cửa sáng đèn nhắc rằng sự giúp đỡ có sẵn nếu bạn chịu nhìn lên và gõ cửa. Đừng ngại tìm hỗ trợ từ người thân, cộng đồng hay chuyên gia.",
+    ],
+    rev: [
+      "Khi ngược, giai đoạn khó đang dần qua, bạn tìm được sự giúp đỡ hoặc nguồn lực mới.",
+      "Tiếp tục kết nối, đừng tự cô lập.",
+    ],
+    love: ["Cùng nhau vượt qua khó khăn, hoặc cảm thấy bị bỏ rơi trong quan hệ.", "Quan hệ được hàn gắn sau giai đoạn khó."],
+    work: ["Mất việc hoặc khó khăn công việc. Tìm sự hỗ trợ và cơ hội mới.", "Tình hình công việc đang cải thiện, có cơ hội mới hoặc sự hỗ trợ đúng lúc."],
+    money: ["Khó khăn tài chính. Ưu tiên chi tiêu thiết yếu và tìm tư vấn.", "Bắt đầu phục hồi tài chính. Giữ chi tiêu thiết yếu và tiếp tục tìm nguồn thu."],
+    self: ["Nhờ giúp đỡ là dũng cảm, không phải yếu đuối.", "Bạn đang đứng dậy sau giai đoạn khó. Tiếp tục, và cảm ơn những ai đã giúp mình."],
+    advice: "Ngẩng lên và gõ cửa, sự giúp đỡ ở gần hơn bạn nghĩ.",
+    ask: ["Mình đang thiếu điều gì?", "Ai hoặc nơi nào có thể giúp mình?", "Điều gì đang ngăn mình xin giúp đỡ?"],
+  },
+  {
+    sym: "Một thương nhân mặc áo đẹp tay cầm cán cân, tay kia thả đồng tiền cho một trong hai người đang quỳ xin. Cho và nhận, công bằng và lòng tốt.",
+    up: [
+      "Sáu Tiền là lá bài của sự cho và nhận. Bạn có thể đang ở vị trí giúp đỡ người khác, hoặc nhận được sự hỗ trợ khi cần. Lá bài nói về lòng hào phóng và sự cân bằng.",
+      "Cán cân nhắc rằng cho đi cần đi cùng sự công bằng và tôn trọng, không tạo ra quan hệ lệ thuộc.",
+    ],
+    rev: [
+      "Khi ngược, sự cho nhận mất cân bằng: cho đi kèm điều kiện, nợ nần, hoặc một bên luôn ở thế phụ thuộc.",
+      "Xem lại: sự giúp đỡ này có lành mạnh cho cả hai không?",
+    ],
+    love: ["Quan hệ có qua có lại, quan tâm lẫn nhau.", "Một bên cho quá nhiều, hoặc tình cảm có điều kiện."],
+    work: ["Được hỗ trợ, có thể tăng lương, nhận thưởng hay mentor.", "Bất công trong đãi ngộ hoặc phụ thuộc vào sự ban phát của người khác. Biết giá trị của mình."],
+    money: ["Hào phóng vừa sức, có thể nhận khoản hỗ trợ.", "Cho vay khó đòi, nợ nần. Rõ ràng trong tiền bạc."],
+    self: ["Cho đi và cũng cho phép mình nhận.", "Bạn có đang cho đi để được yêu thương?"],
+    advice: "Cho và nhận một cách công bằng và tử tế.",
+    ask: ["Mình đang ở vị trí cho hay nhận?", "Sự giúp đỡ này có cân bằng?", "Mình có thể giúp ai một cách vừa sức?"],
+  },
+  {
+    sym: "Một nông dân tựa vào cán cuốc, lặng nhìn bảy đồng tiền mọc trên bụi cây xanh. Mùa màng chưa thu hoạch xong; ông dừng lại để đánh giá công sức.",
+    up: [
+      "Bảy Tiền là lá bài của sự kiên nhẫn và đánh giá. Bạn đã đầu tư công sức, và giờ là lúc nhìn lại: kết quả đã ra sao, có nên tiếp tục theo hướng này?",
+      "Thành quả lâu dài cần thời gian. Lá bài mời bạn kiên nhẫn và điều chỉnh nếu cần, thay vì bỏ cuộc hay sốt ruột.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể thiếu kiên nhẫn, thấy công sức không đáng, hoặc đầu tư vào điều không mang lại kết quả.",
+      "Hãy đánh giá thật lòng: tiếp tục, điều chỉnh, hay dừng lại?",
+    ],
+    love: ["Quan hệ cần thời gian vun đắp. Kiên nhẫn.", "Cảm thấy đầu tư nhiều mà không được đáp lại."],
+    work: ["Đánh giá tiến độ, kiên nhẫn với dự án dài hạn.", "Công sức chưa xứng kết quả. Xem lại chiến lược."],
+    money: ["Đầu tư dài hạn cần thời gian. Theo dõi định kỳ nhưng đừng sốt ruột từng ngày.", "Khoản đầu tư không hiệu quả, cân nhắc thay đổi."],
+    self: ["Bạn đang lớn lên từ từ. Kiên nhẫn với chính mình.", "Đừng so sánh tốc độ của mình với người khác."],
+    advice: "Kiên nhẫn chờ mùa, và đánh giá thật lòng công sức của mình.",
+    ask: ["Công sức của mình đang mang lại gì?", "Mình nên tiếp tục, điều chỉnh hay dừng?", "Mình có đang quá sốt ruột?"],
+  },
+  {
+    sym: "Một người thợ ngồi chăm chú khắc đồng tiền trên bàn gỗ, sáu đồng đã hoàn thành treo trên cột, một đồng nằm dưới đất. Phía xa là thị trấn. Sự tận tâm với nghề, từng chiếc một.",
+    up: [
+      "Tám Tiền là lá bài của sự chăm chỉ và rèn luyện tay nghề. Bạn đang đầu tư vào kỹ năng, làm việc tỉ mỉ, từng bước một trở nên giỏi hơn.",
+      "Lá bài khuyến khích bạn học hỏi, luyện tập và tự hào về chất lượng công việc. Thành thạo đến từ sự lặp lại có ý thức.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang làm việc máy móc, thiếu đam mê, hoặc cầu toàn quá mức. Cũng có thể bạn bỏ bê việc học hỏi.",
+      "Tìm lại ý nghĩa trong công việc, hoặc học một điều mới.",
+    ],
+    love: ["Đầu tư công sức vun đắp quan hệ mỗi ngày.", "Quá tập trung công việc mà bỏ quên người thân."],
+    work: ["Học nghề, nâng cao chuyên môn, làm việc chất lượng.", "Công việc nhàm chán hoặc cầu toàn quá mức."],
+    money: ["Thu nhập ổn định nhờ tay nghề. Đầu tư vào kỹ năng là khoản đầu tư sinh lời bền nhất.", "Làm nhiều mà không thấy tiến bộ về thu nhập. Xem lại giá trị bạn đang tạo ra và cách định giá nó."],
+    self: ["Bạn đang rèn luyện bản thân. Mỗi ngày một chút.", "Đừng quá khắt khe với sự hoàn hảo."],
+    advice: "Tận tâm rèn luyện, từng chút một.",
+    ask: ["Kỹ năng nào mình muốn thành thạo?", "Mình có đang làm việc với sự tận tâm?", "Mình có quá cầu toàn không?"],
+  },
+  {
+    sym: "Một người phụ nữ thanh lịch đứng giữa vườn nho trĩu quả, chim ưng đậu trên bàn tay đeo găng, chín đồng tiền xung quanh. Dưới chân có một chú ốc sên. Sự độc lập và đủ đầy nhờ chính sức mình.",
+    up: [
+      "Chín Tiền là lá bài của sự độc lập, tự chủ và thành quả của nỗ lực lâu dài. Bạn có thể tận hưởng cuộc sống thoải mái mà mình tự tạo ra.",
+      "Lá bài mời bạn tự hào về sự tự lập, tận hưởng những điều tinh tế, và tin vào giá trị của mình.",
+    ],
+    rev: [
+      "Khi ngược, sự độc lập có thể bị lung lay, hoặc bạn đang tận hưởng quá đà, hay làm việc quá nhiều mà quên tận hưởng.",
+      "Xem lại sự cân bằng giữa làm việc và tận hưởng.",
+    ],
+    love: ["Bạn hạnh phúc khi ở một mình và khi ở cùng ai đó. Quan hệ của hai người độc lập.", "Quá độc lập khiến khó mở lòng hay khó nhờ vả. Cho phép người khác bước vào đời mình."],
+    work: ["Thành công nhờ nỗ lực bản thân, tự chủ trong công việc.", "Phụ thuộc vào người khác hoặc làm quá sức."],
+    money: ["Tài chính độc lập, đủ đầy nhờ chính sức mình. Tận hưởng nhưng vẫn giữ kỷ luật.", "Chi tiêu xa xỉ hoặc bất ổn tài chính."],
+    self: ["Bạn xứng đáng tận hưởng thành quả của mình.", "Đừng quên chăm sóc mình giữa bận rộn."],
+    advice: "Tận hưởng thành quả của sự tự lập.",
+    ask: ["Mình đã tự tạo ra được những gì?", "Mình tận hưởng cuộc sống thế nào?", "Mình có đang quá độc lập đến mức cô đơn?"],
+  },
+  {
+    sym: "Một ông lão ngồi dưới cổng vòm, vuốt ve hai chú chó; một đôi vợ chồng trò chuyện và một đứa trẻ đứng bên. Mười đồng tiền xếp theo hình cây sự sống, phía sau là tòa nhà khang trang. Ba thế hệ cùng một mái nhà.",
+    up: [
+      "Mười Tiền là lá bài của sự thịnh vượng lâu dài và di sản: gia đình vững vàng, tài sản bền vững, những giá trị được truyền qua nhiều thế hệ.",
+      "Lá bài mời bạn nghĩ về những gì mình muốn xây dựng lâu dài và để lại, không chỉ là tiền bạc mà còn là giá trị và truyền thống tốt đẹp.",
+    ],
+    rev: [
+      "Khi ngược, có thể có mâu thuẫn gia đình về tài sản, hoặc sự ổn định bị lung lay.",
+      "Hãy trao đổi rõ ràng về những vấn đề tài chính chung.",
+    ],
+    love: ["Quan hệ bền vững, hướng tới gia đình lâu dài.", "Áp lực gia đình, khác biệt về giá trị."],
+    work: ["Thành công lâu dài, doanh nghiệp gia đình, vị trí ổn định.", "Bất ổn trong tổ chức hay doanh nghiệp gia đình. Làm rõ vai trò và quyền lợi."],
+    money: ["Tài sản bền vững, kế hoạch dài hạn.", "Tranh chấp tài sản, nên rõ ràng giấy tờ."],
+    self: ["Bạn đang xây điều có giá trị lâu dài.", "Đừng để áp lực gia đình định nghĩa bạn."],
+    advice: "Xây điều bền vững cho mình và những người sau.",
+    ask: ["Mình muốn để lại điều gì?", "Gia đình có ý nghĩa gì với mình?", "Mình đang xây cho ngắn hạn hay dài hạn?"],
+  },
+  {
+    sym: "Một người trẻ đứng giữa cánh đồng xanh đã cày xới, hai tay nâng đồng tiền ngắm nghía chăm chú. Phía xa là những ngọn núi. Học hỏi nghiêm túc, chuẩn bị cho tương lai.",
+    up: [
+      "Tiểu Đồng Tiền là năng lượng của người học nghiêm túc: ham học, chăm chỉ, có mục tiêu thực tế. Lá bài có thể báo tin về cơ hội học tập, việc làm hay tài chính.",
+      "Đây là lúc đặt nền móng: học kỹ năng mới, lên kế hoạch cụ thể và bắt đầu từng bước.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể thiếu tập trung, trì hoãn việc học, hoặc lên kế hoạch mà không hành động.",
+      "Chọn một mục tiêu nhỏ và bắt đầu ngay.",
+    ],
+    love: ["Quan hệ chân thành, nghiêm túc, phát triển từ từ.", "Thiếu chủ động, quan hệ chậm tiến triển."],
+    work: ["Cơ hội học tập, thực tập, việc làm mới.", "Trì hoãn việc học hoặc ứng tuyển vì thiếu kế hoạch. Chọn một bước và làm ngay."],
+    money: ["Học về quản lý tài chính, bắt đầu tiết kiệm.", "Bỏ qua cơ hội vì thiếu chuẩn bị. Học những kiến thức tài chính cơ bản từ hôm nay."],
+    self: ["Bạn đang học hỏi. Kiên trì với mục tiêu.", "Hành động thay vì chỉ lên kế hoạch."],
+    advice: "Học nghiêm túc và bắt đầu từ bước nhỏ.",
+    ask: ["Mình muốn học điều gì?", "Kế hoạch của mình đã cụ thể chưa?", "Bước nhỏ nào mình làm được hôm nay?"],
+  },
+  {
+    sym: "Hiệp sĩ ngồi trên con ngựa đen vững chãi đứng yên, tay cầm đồng tiền, nhìn chăm chú. Phía sau là cánh đồng đã cày xới. Không vội, không ồn ào: chậm mà chắc.",
+    up: [
+      "Hiệp Sĩ Tiền là sự kiên trì, đáng tin cậy và có phương pháp. Không phải người nhanh nhất, nhưng luôn hoàn thành điều đã hứa.",
+      "Lá bài mời bạn làm việc đều đặn, có kế hoạch và kiên nhẫn. Thành công bền vững đến từ những bước chắc chắn.",
+    ],
+    rev: [
+      "Khi ngược, sự kiên trì có thể thành trì trệ, quá thận trọng, hoặc làm việc nhàm chán mà không đổi mới.",
+      "Đôi khi cần một chút linh hoạt để tiến lên.",
+    ],
+    love: ["Người bạn đời chung thủy, đáng tin, ổn định.", "Quan hệ nhàm chán, thiếu sự mới mẻ."],
+    work: ["Làm việc chăm chỉ, đáng tin cậy, hoàn thành đúng hạn.", "Trì trệ, cầu toàn, chậm chạp đến mức lỡ hạn. Hoàn thành tốt hơn là hoàn hảo."],
+    money: ["Tiết kiệm đều đặn, đầu tư an toàn, bền vững.", "Quá thận trọng đến mức bỏ lỡ cơ hội."],
+    self: ["Bạn kiên trì và đáng tin. Đó là sức mạnh.", "Thử điều mới để không bị mắc kẹt."],
+    advice: "Chậm mà chắc, đều đặn mỗi ngày.",
+    ask: ["Mình có đang kiên trì với mục tiêu?", "Mình có quá thận trọng?", "Thói quen nào giúp mình tiến bộ đều đặn?"],
+  },
+  {
+    sym: "Nữ Hoàng ngồi giữa khu vườn tươi tốt, tay ôm đồng tiền trong lòng, nhìn nó trìu mến. Một chú thỏ ở góc tranh, vòm hoa hồng phía trên. Sự ấm áp, thực tế và đủ đầy.",
+    up: [
+      "Nữ Hoàng Tiền là sự chăm sóc thực tế: lo cho gia đình, quản lý nhà cửa, tài chính khéo léo, tạo ra không gian ấm cúng. Bà vừa thực tế vừa ấm áp.",
+      "Lá bài mời bạn chăm sóc bản thân và người thân bằng những hành động cụ thể, cân bằng giữa công việc và gia đình.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang lo cho người khác mà bỏ bê bản thân, hoặc quá lo lắng về vật chất.",
+      "Hãy chăm sóc mình như cách bạn chăm sóc người khác.",
+    ],
+    love: ["Quan hệ ấm áp, chăm sóc nhau qua hành động thiết thực.", "Quá lo toan vật chất mà thiếu thời gian cho nhau."],
+    work: ["Khéo léo, thực tế, cân bằng công việc và gia đình.", "Mất cân bằng, quá tải việc nhà và việc công ty."],
+    money: ["Quản lý tài chính gia đình khéo léo, tiết kiệm hiệu quả.", "Lo lắng về tiền dù đang đủ. Nhìn vào con số thật để biết mình an toàn đến đâu."],
+    self: ["Chăm sóc cơ thể, không gian sống, những điều thiết thực.", "Bạn đang quên mình. Dành thời gian cho bản thân."],
+    advice: "Chăm sóc bằng những hành động thiết thực và ấm áp.",
+    ask: ["Mình chăm sóc bản thân thế nào?", "Không gian sống của mình có nuôi dưỡng mình?", "Mình có đang lo quá nhiều về vật chất?"],
+  },
+  {
+    sym: "Vua Tiền ngồi trên ngai trang trí đầu bò, áo choàng thêu chùm nho, tay cầm đồng tiền và vương trượng. Phía sau là lâu đài và khu vườn trĩu quả. Thịnh vượng, vững vàng, có trách nhiệm.",
+    up: [
+      "Vua Tiền là sự thành đạt vật chất đi cùng trách nhiệm. Ông xây dựng tài sản bằng sự kiên trì, quản lý khôn ngoan, và biết dùng sự giàu có để bảo vệ những người xung quanh.",
+      "Lá bài mời bạn suy nghĩ như một người xây dựng lâu dài: quyết định có cơ sở, đầu tư bền vững, và trở thành chỗ dựa đáng tin.",
+    ],
+    rev: [
+      "Khi ngược, sự thành đạt có thể thành tham vọng vật chất thái quá, cứng nhắc, hoặc đặt tiền bạc lên trên con người.",
+      "Nhớ rằng của cải là công cụ, không phải mục đích.",
+    ],
+    love: ["Bạn đời đáng tin, chu đáo, mang lại sự an toàn.", "Đặt vật chất lên trên cảm xúc, nghĩ lo đủ đầy là đủ yêu thương. Hiện diện cũng quan trọng."],
+    work: ["Thành công trong kinh doanh, lãnh đạo vững vàng.", "Quá chú trọng lợi nhuận, cứng nhắc."],
+    money: ["Tài chính vững mạnh, đầu tư khôn ngoan.", "Tham lam hoặc liều lĩnh với tiền bạc."],
+    self: ["Bạn vững vàng và đáng tin cậy. Sự ổn định của bạn là chỗ dựa cho người khác.", "Giá trị của bạn không đo bằng tiền."],
+    advice: "Xây dựng vững vàng và dùng thành quả một cách có trách nhiệm.",
+    ask: ["Mình đang xây dựng điều gì lâu dài?", "Tiền bạc có ý nghĩa gì với mình?", "Mình là chỗ dựa cho ai?"],
+  },
+];

@@ -1,0 +1,243 @@
+import type { CardDetail } from "./types";
+
+/** Bộ Kiếm (Swords, Khí), theo thứ tự Át → Vua (khớp RANKS). */
+export const KIEM_DETAILS: CardDetail[] = [
+  {
+    sym: "Một bàn tay từ đám mây nắm chặt thanh kiếm dựng thẳng, mũi kiếm xuyên qua chiếc vương miện có cành ô liu và cành cọ. Phía dưới là những ngọn núi. Sự sáng suốt cắt xuyên qua mọi rối rắm.",
+    up: [
+      "Át Kiếm là khoảnh khắc sáng tỏ: một ý tưởng rõ ràng, một sự thật được nhìn thấy, một quyết định dứt khoát. Lá bài mang năng lượng của trí tuệ sắc bén và sự trung thực.",
+      "Đây là lúc nói thẳng, nghĩ rõ, cắt bỏ những gì mơ hồ. Một bước đột phá trong suy nghĩ có thể mở ra hướng đi mới.",
+    ],
+    rev: [
+      "Khi ngược, suy nghĩ bị rối, thông tin nhiễu, hoặc lời nói sắc bén làm tổn thương người khác.",
+      "Hãy dành thời gian sắp xếp lại suy nghĩ trước khi nói hay quyết định.",
+    ],
+    love: ["Nói chuyện thẳng thắn, rõ ràng về điều mình muốn.", "Lời nói làm tổn thương, hiểu lầm. Cẩn trọng khi tranh luận."],
+    work: ["Ý tưởng đột phá, quyết định rõ ràng. Thời điểm tốt để phân tích, lập luận.", "Thông tin lộn xộn, quyết định vội. Kiểm tra lại dữ liệu."],
+    money: ["Nhìn rõ tình hình tài chính, ra quyết định dứt khoát.", "Thiếu thông tin, đừng vội ký kết."],
+    self: ["Bạn đang thấy rõ điều cần thấy. Tin vào lý trí.", "Suy nghĩ quá nhiều. Viết ra để gỡ rối."],
+    advice: "Nhìn rõ sự thật, rồi nói và quyết định một cách rõ ràng.",
+    ask: ["Sự thật nào mình đang cần nhìn thẳng?", "Quyết định nào cần sự dứt khoát?", "Lời nói của mình có vừa thật vừa tử tế không?"],
+  },
+  {
+    sym: "Một người phụ nữ bịt mắt ngồi trên băng ghế đá, hai tay bắt chéo cầm hai thanh kiếm trước ngực. Phía sau là mặt biển lặng có những tảng đá nhô lên, trên trời là vầng trăng non. Bà giữ thăng bằng nhưng không nhìn thấy.",
+    up: [
+      "Hai Kiếm là lá bài của sự giằng co và né tránh quyết định. Bạn đang đứng giữa hai lựa chọn và chọn cách không nhìn, không quyết, để giữ sự yên ổn tạm thời.",
+      "Lá bài mời bạn tháo băng bịt mắt: thu thập thông tin, lắng nghe cả lý trí và cảm xúc, rồi đưa ra quyết định. Sự cân bằng tạm thời không thể kéo dài mãi.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể bị quá tải thông tin, rối trí, hoặc cuối cùng đã sẵn sàng đối diện và lựa chọn.",
+      "Một quyết định chưa hoàn hảo vẫn tốt hơn không quyết định.",
+    ],
+    love: ["Lưỡng lự, né tránh nói chuyện về vấn đề quan trọng.", "Đã đến lúc đối diện và lựa chọn. Nói chuyện thẳng thắn sẽ nhẹ nhõm hơn là im lặng mãi."],
+    work: ["Bế tắc giữa hai phương án. Cần thêm dữ liệu và một hạn chót.", "Quá nhiều thông tin trái chiều. Ưu tiên điều quan trọng nhất."],
+    money: ["Trì hoãn quyết định tài chính. Liệt kê ưu nhược điểm.", "Bắt đầu đối diện với con số thật."],
+    self: ["Lắng nghe cả lý trí lẫn trái tim.", "Bạn mệt vì giằng co quá lâu. Hãy chọn, rồi cho phép mình điều chỉnh sau."],
+    advice: "Tháo băng bịt mắt và nhìn thẳng vào lựa chọn.",
+    ask: ["Mình đang né tránh quyết định nào?", "Mình cần thêm thông tin gì?", "Nếu không quyết, mình mất gì?"],
+  },
+  {
+    sym: "Một trái tim đỏ bị ba thanh kiếm xuyên qua, phía sau là mây xám và mưa rơi. Không có người, chỉ có trái tim và cơn mưa: nỗi đau thuần túy, nhưng mưa rồi sẽ tạnh.",
+    up: [
+      "Ba Kiếm là lá bài của nỗi đau lòng: một lời nói làm tổn thương, một sự thật khó nghe, một mất mát hay chia ly. Lá bài thừa nhận rằng bạn đang buồn, và điều đó là thật.",
+      "Nhưng cơn mưa trong lá bài cũng là sự giải tỏa. Khóc, nói ra, chấp nhận nỗi đau là bước đầu để chữa lành. Sự thật dù đau vẫn tốt hơn sự giả dối êm tai.",
+    ],
+    rev: [
+      "Khi ngược, bạn đang dần hồi phục, tha thứ, bỏ lại nỗi đau. Hoặc bạn đang kìm nén nỗi buồn thay vì đối diện.",
+      "Hãy cho phép nỗi đau được cảm nhận để nó có thể đi qua.",
+    ],
+    love: ["Tổn thương, chia tay hoặc sự thật đau lòng. Cho mình thời gian chữa lành.", "Bắt đầu hàn gắn, tha thứ hoặc buông bỏ."],
+    work: ["Thất vọng, lời phê bình gay gắt. Tách cảm xúc khỏi sự việc.", "Vượt qua thất vọng, rút ra bài học."],
+    money: ["Một tổn thất gây buồn lòng. Chấp nhận và tính bước tiếp.", "Đang hồi phục dần sau tổn thất. Giữ kỷ luật chi tiêu trong lúc lấy lại thăng bằng."],
+    self: ["Nỗi buồn là một phần của con người. Hãy dịu dàng với mình.", "Bạn đang lành lại. Tìm sự hỗ trợ nếu cần."],
+    advice: "Cho phép mình buồn, để nỗi đau có thể đi qua.",
+    ask: ["Mình đang mang nỗi đau nào?", "Mình cần gì để được an ủi?", "Ai có thể lắng nghe mình lúc này?"],
+  },
+  {
+    sym: "Một hiệp sĩ nằm trên nắp mộ đá, hai tay chắp lại như đang cầu nguyện. Ba thanh kiếm treo trên tường, một thanh nằm dưới thân. Ánh sáng chiếu qua ô cửa kính màu. Không phải cái chết, mà là sự nghỉ ngơi sâu sau trận chiến.",
+    up: [
+      "Bốn Kiếm là lá bài của nghỉ ngơi và hồi phục. Sau căng thẳng, bạn cần một khoảng lặng để nạp lại năng lượng cho tâm trí. Đây là lúc tạm dừng, suy ngẫm, chăm sóc bản thân.",
+      "Lá bài nhắc rằng nghỉ ngơi không phải lười biếng mà là một phần cần thiết của sức bền.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang kiệt sức mà không chịu nghỉ, hoặc đã nghỉ đủ và cần quay lại hoạt động.",
+      "Lắng nghe cơ thể: nó đang cần nghỉ hay cần chuyển động?",
+    ],
+    love: ["Cần khoảng lặng trong quan hệ để mỗi người hồi phục.", "Xa cách quá lâu, cần kết nối lại."],
+    work: ["Tạm nghỉ, nghỉ phép, sắp xếp lại suy nghĩ trước giai đoạn mới.", "Kiệt sức vì không nghỉ. Ưu tiên phục hồi."],
+    money: ["Tạm dừng các quyết định tài chính lớn.", "Bắt đầu hành động lại sau thời gian chờ."],
+    self: ["Ngủ đủ, sống chậm, thiền hoặc đơn giản là không làm gì.", "Bạn cần nghỉ ngơi thật sự, không chỉ dừng tay."],
+    advice: "Nghỉ ngơi để hồi phục, rồi mới tiếp tục.",
+    ask: ["Mình đã nghỉ ngơi thật sự chưa?", "Tâm trí mình đang cần gì?", "Điều gì có thể tạm gác lại?"],
+  },
+  {
+    sym: "Một người đàn ông nhếch mép cười, ôm ba thanh kiếm, nhìn theo hai người đang cúi đầu bỏ đi. Hai thanh kiếm nằm trên đất. Bầu trời đầy mây vụn. Thắng đấy, nhưng cái giá là gì?",
+    up: [
+      "Năm Kiếm là lá bài của xung đột mà không ai thật sự thắng. Có thể bạn vừa thắng một cuộc tranh cãi nhưng mất đi mối quan hệ, hoặc bạn đang ở phía bị tổn thương.",
+      "Lá bài mời bạn tự hỏi: cuộc chiến này có đáng không? Đôi khi buông bỏ việc phải thắng là lựa chọn khôn ngoan hơn.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang muốn hòa giải, bỏ qua, hoặc nhận ra cái giá của xung đột.",
+      "Đây là lúc làm lành hoặc bước đi một cách đàng hoàng.",
+    ],
+    love: ["Tranh cãi gay gắt, ai cũng muốn thắng. Hỏi lại điều thật sự quan trọng.", "Muốn làm lành, chủ động xin lỗi hoặc tha thứ."],
+    work: ["Cạnh tranh không lành mạnh, thắng bằng mọi giá. Giữ chính trực.", "Bỏ qua mâu thuẫn, tìm cách hợp tác lại."],
+    money: ["Tranh chấp tiền bạc. Cân nhắc cái giá của việc theo đuổi.", "Chấp nhận thiệt nhỏ để giữ bình yên."],
+    self: ["Bạn không cần thắng mọi cuộc tranh luận.", "Tha thứ cho mình và người khác, không phải để quên mà để không mang mãi gánh nặng ấy."],
+    advice: "Chọn bình yên hơn là chiến thắng vô nghĩa.",
+    ask: ["Mình đang chiến đấu vì điều gì?", "Thắng cuộc này, mình mất gì?", "Mình có thể buông bỏ điều gì để được bình yên?"],
+  },
+  {
+    sym: "Người lái đò chèo con thuyền chở một người phụ nữ và một đứa trẻ, sáu thanh kiếm cắm dựng trên thuyền. Một bên nước gợn sóng, bên kia phẳng lặng: họ đang rời vùng sóng gió để đến nơi yên bình hơn.",
+    up: [
+      "Sáu Kiếm là lá bài của sự chuyển tiếp: rời khỏi giai đoạn khó khăn để đến nơi bình yên hơn. Hành trình có thể còn mang theo nỗi buồn (những thanh kiếm vẫn còn trên thuyền), nhưng bạn đang tiến về phía trước.",
+      "Lá bài cũng có thể nói về một chuyến đi, chuyển nhà, hay một sự thay đổi giúp bạn dễ thở hơn.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang ngập ngừng rời đi, hoặc mang quá nhiều hành lý cảm xúc theo. Cũng có thể quá trình chuyển tiếp gặp trở ngại.",
+      "Hãy để lại những gì không cần mang theo.",
+    ],
+    love: ["Quan hệ đang vượt qua giai đoạn khó, hướng về bình yên.", "Mang vết thương cũ vào quan hệ mới. Chữa lành trước."],
+    work: ["Chuyển sang môi trường tốt hơn, dự án đang qua giai đoạn khó.", "Thay đổi bị trì hoãn hoặc chưa dứt khoát. Xác định điều gì đang giữ bạn lại."],
+    money: ["Tình hình tài chính đang dần ổn định hơn.", "Khó thoát khỏi một tình trạng tài chính cũ."],
+    self: ["Bạn đang đi qua giai đoạn khó. Mỗi bước là tiến bộ.", "Đặt bớt hành lý cảm xúc xuống. Bạn không cần mang theo mọi nỗi buồn của chặng trước."],
+    advice: "Tiếp tục đi về phía bình yên, mang theo điều cần, để lại điều nặng.",
+    ask: ["Mình đang rời khỏi điều gì?", "Mình muốn đến nơi như thế nào?", "Hành lý nào mình nên để lại?"],
+  },
+  {
+    sym: "Một người lén lút rời khỏi khu trại, ôm năm thanh kiếm, ngoái lại nhìn với nụ cười khéo léo. Hai thanh kiếm còn cắm lại phía sau. Khôn ngoan hay lừa lọc, tùy cách dùng.",
+    up: [
+      "Bảy Kiếm là lá bài của chiến lược và sự khéo léo, nhưng cũng cảnh báo về sự thiếu minh bạch. Có thể bạn cần hành động một cách khôn ngoan, kín đáo; hoặc có ai đó, kể cả chính bạn, không hoàn toàn trung thực.",
+      "Lá bài mời bạn xem xét: phương pháp của mình có chính trực không? Có điều gì bạn đang né tránh nói thẳng?",
+    ],
+    rev: [
+      "Khi ngược, sự thật có thể lộ ra, hoặc bạn đang muốn ngừng che giấu và thẳng thắn hơn.",
+      "Trung thực đôi khi khó nhưng giúp bạn nhẹ lòng.",
+    ],
+    love: ["Có điều chưa được nói thật. Minh bạch là nền tảng của niềm tin.", "Sự thật được nói ra, cơ hội làm lại."],
+    work: ["Cần chiến lược khéo léo. Bảo vệ ý tưởng của mình, nhưng giữ chính trực.", "Những điều khuất tất bị lộ. Làm việc minh bạch."],
+    money: ["Cẩn thận với lừa đảo, giấy tờ mập mờ.", "Sửa lại những khoản thiếu minh bạch."],
+    self: ["Bạn có đang tự lừa mình về điều gì?", "Bạn đang chọn sống thật hơn với chính mình. Điều đó có thể khó nhưng nhẹ lòng."],
+    advice: "Khéo léo mà vẫn chính trực.",
+    ask: ["Mình có đang né tránh nói thật điều gì?", "Mình có đang tự lừa mình?", "Cách làm của mình có chính trực không?"],
+  },
+  {
+    sym: "Một người phụ nữ bị bịt mắt và trói lỏng, đứng giữa tám thanh kiếm cắm quanh. Phía xa là lâu đài trên đồi. Nhưng dây trói lỏng, các thanh kiếm không chắn kín: bà có thể bước ra nếu nhận ra điều đó.",
+    up: [
+      "Tám Kiếm là lá bài của cảm giác bị mắc kẹt. Bạn thấy mình không có lối thoát, nhưng phần lớn sự trói buộc đến từ suy nghĩ: nỗi sợ, niềm tin hạn chế, sự tự ti.",
+      "Lá bài nhắc rằng dây trói đang lỏng. Khi bạn thay đổi cách nghĩ, cánh cửa sẽ hiện ra. Hãy hỏi: điều gì thật sự đang ngăn mình?",
+    ],
+    rev: [
+      "Khi ngược, bạn đang bắt đầu tháo băng bịt mắt, nhìn thấy lối ra và lấy lại sức mạnh.",
+      "Tiếp tục từng bước. Tự do bắt đầu từ suy nghĩ.",
+    ],
+    love: ["Cảm thấy mắc kẹt trong quan hệ hoặc trong nỗi sợ của chính mình.", "Thoát khỏi suy nghĩ tiêu cực, nhìn quan hệ rõ hơn."],
+    work: ["Cảm thấy không có lựa chọn. Thực ra bạn có nhiều hơn mình nghĩ.", "Tìm được lối ra, tự tin hơn và nhìn thấy những lựa chọn trước đây bị nỗi sợ che khuất."],
+    money: ["Lo lắng làm tê liệt. Viết ra các lựa chọn cụ thể.", "Bắt đầu tháo gỡ khó khăn tài chính từng phần, không còn tê liệt vì lo lắng."],
+    self: ["Niềm tin hạn chế đang giữ chân bạn. Thử đặt câu hỏi với nó.", "Bạn đang tự giải phóng mình khỏi những suy nghĩ cũ. Ghi nhận từng bước tiến."],
+    advice: "Nhận ra dây trói lỏng, và bước ra.",
+    ask: ["Điều gì thật sự đang ngăn mình?", "Niềm tin nào về bản thân đang giới hạn mình?", "Bước đầu tiên để thoát ra là gì?"],
+  },
+  {
+    sym: "Một người ngồi trên giường trong đêm, ôm mặt bằng hai tay. Chín thanh kiếm xếp ngang trên bức tường tối phía sau. Tấm chăn thêu hoa hồng và các ký hiệu chiêm tinh. Những thanh kiếm không chạm vào người: nỗi lo nằm trong tâm trí.",
+    up: [
+      "Chín Kiếm là lá bài của lo âu, mất ngủ và những suy nghĩ tiêu cực lặp đi lặp lại. Điều đáng chú ý là các thanh kiếm không làm hại người trong tranh: nỗi sợ trong đầu thường lớn hơn thực tế.",
+      "Lá bài mời bạn chia sẻ nỗi lo với người tin cậy, viết chúng ra để nhìn rõ hơn. Nếu lo âu kéo dài và ảnh hưởng tới cuộc sống, hãy tìm đến chuyên gia tâm lý; đó là một hành động chăm sóc bản thân.",
+    ],
+    rev: [
+      "Khi ngược, nỗi lo đang dần dịu đi, bạn tìm được cách đối phó. Hoặc bạn đang giấu nỗi lo quá sâu, cần được nói ra.",
+      "Ánh sáng ban ngày thường làm nỗi sợ ban đêm nhỏ lại.",
+    ],
+    love: ["Lo lắng, suy diễn về quan hệ. Hỏi thẳng thay vì tưởng tượng.", "Nỗi lo được giải tỏa sau khi trò chuyện."],
+    work: ["Căng thẳng, áp lực. Chia nhỏ vấn đề và tìm hỗ trợ.", "Bắt đầu kiểm soát được áp lực, tìm được cách làm việc phù hợp với sức mình."],
+    money: ["Lo lắng về tiền bạc. Liệt kê con số cụ thể giúp bớt sợ.", "Tìm được hướng giải quyết sau khi nhìn thẳng vào con số. Nỗi lo giảm đi rõ rệt."],
+    self: ["Hãy chia sẻ nỗi lo, đừng mang một mình. Tìm chuyên gia nếu cần.", "Bạn đang dần bình tâm. Giữ thói quen tốt cho giấc ngủ."],
+    advice: "Nói ra nỗi lo, nó sẽ nhỏ lại.",
+    ask: ["Nỗi lo nào đang làm mình mất ngủ?", "Điều tồi tệ nhất mình sợ có thật sự sẽ xảy ra?", "Ai có thể lắng nghe mình?"],
+  },
+  {
+    sym: "Một người nằm úp trên mặt đất, mười thanh kiếm cắm trên lưng, bầu trời đen kịt. Nhưng ở đường chân trời, bình minh vàng đang lên trên mặt nước phẳng lặng. Điểm thấp nhất đã qua.",
+    up: [
+      "Mười Kiếm là sự kết thúc của một giai đoạn khó khăn. Hình ảnh có vẻ nặng nề, nhưng thông điệp là: không thể tệ hơn được nữa, và từ đây chỉ có đi lên. Bình minh đang ló dạng.",
+      "Lá bài mời bạn chấp nhận rằng một điều đã kết thúc, ngừng níu kéo, và để mình được hồi phục. Đôi khi chạm đáy là cách để bật lên.",
+    ],
+    rev: [
+      "Khi ngược, bạn đang đứng dậy, hồi phục sau giai đoạn khó. Hoặc bạn đang níu kéo điều đã kết thúc, kéo dài nỗi đau.",
+      "Hãy để quá khứ ở lại và đón bình minh.",
+    ],
+    love: ["Một quan hệ khép lại hoàn toàn. Đau, nhưng mở ra sự giải thoát.", "Hồi phục sau đổ vỡ, sẵn sàng bắt đầu lại."],
+    work: ["Một dự án hay công việc kết thúc. Bài học quý cho chặng sau.", "Đứng dậy, bắt đầu lại với kinh nghiệm mới."],
+    money: ["Chạm đáy tài chính. Từ đây lên kế hoạch xây lại.", "Tình hình tài chính dần cải thiện. Giữ những thói quen tốt vừa xây dựng."],
+    self: ["Bạn đã qua điểm thấp nhất. Bình minh đang đến.", "Bạn đang hồi phục. Tự hào vì đã đứng dậy."],
+    advice: "Chấp nhận điều đã kết thúc, và quay mặt về phía bình minh.",
+    ask: ["Điều gì đã thật sự kết thúc?", "Mình học được gì từ giai đoạn này?", "Bình minh của mình sẽ bắt đầu từ đâu?"],
+  },
+  {
+    sym: "Một người trẻ đứng trên đồi lộng gió, tay cầm kiếm giơ cao, mắt nhìn quanh đầy cảnh giác. Mây trôi nhanh, những cánh chim bay. Sự tò mò sắc sảo và tinh thần sẵn sàng.",
+    up: [
+      "Tiểu Đồng Kiếm là năng lượng của sự tò mò trí tuệ: ham học, hay hỏi, muốn hiểu mọi thứ. Lá bài có thể chỉ một người trẻ lanh lợi, hoặc tin tức, ý tưởng mới.",
+      "Đây là lúc học hỏi, quan sát, đặt câu hỏi và nói lên ý kiến của mình.",
+    ],
+    rev: [
+      "Khi ngược, sự lanh lợi có thể thành soi mói, nói nhiều làm ít, hoặc lời nói thiếu suy nghĩ.",
+      "Hãy nghĩ trước khi nói, và để hành động đi cùng lời nói.",
+    ],
+    love: ["Trò chuyện thú vị, tìm hiểu nhau qua những cuộc nói chuyện.", "Lời nói vô tâm, tò mò quá mức vào chuyện riêng."],
+    work: ["Học kỹ năng mới, nghiên cứu, thu thập thông tin.", "Tin đồn nơi làm việc, hoặc nói nhiều làm ít. Kiểm chứng thông tin trước khi lan truyền."],
+    money: ["Tìm hiểu kỹ về tài chính trước khi quyết.", "Quyết định tài chính dựa trên tin đồn hay lời mách nước chưa kiểm chứng."],
+    self: ["Bạn ham học hỏi. Hãy nuôi dưỡng trí tò mò.", "Lời nói của bạn có sức nặng; dùng nó cẩn thận."],
+    advice: "Tò mò, quan sát, và nói có suy nghĩ.",
+    ask: ["Mình muốn tìm hiểu điều gì?", "Mình có đang nói nhiều hơn làm?", "Lời nói của mình có cần thiết, đúng và tử tế?"],
+  },
+  {
+    sym: "Hiệp sĩ cưỡi ngựa lao như bay ngược chiều gió, kiếm giơ cao, cây cối bị gió thổi nghiêng. Tốc độ, quyết tâm, không chần chừ.",
+    up: [
+      "Hiệp Sĩ Kiếm là năng lượng của hành động nhanh và quyết đoán. Bạn biết mình muốn gì và lao thẳng tới, không ngại tranh luận hay đối đầu.",
+      "Lá bài khuyến khích bạn bảo vệ quan điểm, hành động dứt khoát, nhưng cũng nhắc rằng tốc độ cần đi cùng sự suy xét.",
+    ],
+    rev: [
+      "Khi ngược, sự quyết đoán thành hấp tấp, lời nói gây tổn thương, hành động không nghĩ tới hậu quả.",
+      "Chậm lại, lắng nghe người khác trước khi lao tới.",
+    ],
+    love: ["Người thẳng thắn, theo đuổi quyết liệt.", "Lời nói nóng vội làm tổn thương nhau."],
+    work: ["Hành động nhanh, giải quyết vấn đề dứt khoát.", "Vội vàng, thiếu kế hoạch, dễ va chạm."],
+    money: ["Quyết định nhanh khi cơ hội đến, miễn là bạn đã tìm hiểu đủ trước đó.", "Vội vàng dẫn tới sai lầm, nhất là với khoản tiền lớn. Ngủ một đêm trước khi quyết."],
+    self: ["Bạn có ý chí mạnh mẽ. Dùng nó có định hướng.", "Hít thở trước khi phản ứng. Lời nói vội có thể khó rút lại."],
+    advice: "Hành động dứt khoát, nhưng nhìn đường trước khi lao.",
+    ask: ["Mình có đang vội vàng?", "Lời nói của mình có làm ai tổn thương?", "Mục tiêu mình đang lao tới có đúng không?"],
+  },
+  {
+    sym: "Nữ Hoàng ngồi nhìn nghiêng, tay phải dựng thẳng thanh kiếm, tay trái giơ ra như mời gọi hoặc ra hiệu. Vương miện có hình bướm, trên trời một cánh chim đơn độc. Rõ ràng, thẳng thắn, từng trải.",
+    up: [
+      "Nữ Hoàng Kiếm là sự sáng suốt và thẳng thắn đến từ kinh nghiệm. Bà nhìn sự việc rõ ràng, không bị cảm xúc che mắt, nói thật một cách công bằng.",
+      "Lá bài mời bạn đặt ranh giới rõ ràng, suy nghĩ độc lập và trung thực với chính mình và người khác.",
+    ],
+    rev: [
+      "Khi ngược, sự thẳng thắn có thể thành lạnh lùng, cay nghiệt, hoặc bạn đang dùng lý trí để né tránh cảm xúc.",
+      "Hãy để sự thật đi cùng lòng trắc ẩn.",
+    ],
+    love: ["Quan hệ cần sự trung thực và tôn trọng ranh giới.", "Lạnh lùng, khó mở lòng sau tổn thương."],
+    work: ["Phân tích sắc bén, giao tiếp rõ ràng, đánh giá khách quan.", "Quá khắt khe, chỉ trích nặng nề khiến người khác ngại góp ý. Góp ý cũng cần sự tử tế."],
+    money: ["Quản lý tài chính tỉnh táo, độc lập.", "Quá cứng nhắc hoặc nghi ngờ mọi thứ."],
+    self: ["Bạn nhìn mọi thứ rõ ràng. Tin vào sự sáng suốt của mình.", "Đừng để lý trí đóng băng cảm xúc."],
+    advice: "Thẳng thắn và công bằng, với cả sự tử tế.",
+    ask: ["Ranh giới nào mình cần nói rõ?", "Mình có đang dùng lý trí để né cảm xúc?", "Sự thật mình cần nói ra là gì?"],
+  },
+  {
+    sym: "Vua Kiếm ngồi thẳng trên ngai, nhìn thẳng về phía trước, tay cầm kiếm dựng hơi nghiêng. Ngai có hình bướm, phía sau là những hàng cây và mây trời. Uy quyền đến từ trí tuệ và sự công minh.",
+    up: [
+      "Vua Kiếm là trí tuệ, logic và sự công minh. Ông ra quyết định dựa trên sự thật và nguyên tắc, không thiên vị. Lá bài mời bạn suy nghĩ rõ ràng, có lập luận, và nhận trách nhiệm với quyết định.",
+      "Đây có thể là một chuyên gia, một người cố vấn có hiểu biết, hoặc phần lý trí trưởng thành trong bạn.",
+    ],
+    rev: [
+      "Khi ngược, sự logic thành cứng nhắc, dùng lý lẽ để áp đặt hoặc thao túng.",
+      "Hãy nhớ rằng con người không chỉ có lý trí.",
+    ],
+    love: ["Quan hệ dựa trên tôn trọng, rõ ràng và trung thực.", "Lạnh lùng, áp đặt bằng lý lẽ trong quan hệ. Đúng chưa chắc đã là thấu hiểu."],
+    work: ["Lãnh đạo bằng trí tuệ, quyết định công bằng. Hợp với pháp lý, phân tích, quản lý.", "Cứng nhắc, thiếu linh hoạt với quy tắc. Đôi khi hoàn cảnh cần một ngoại lệ hợp lý."],
+    money: ["Tìm lời khuyên chuyên môn, quyết định có cơ sở.", "Lý lẽ hay nhưng thiếu thực tế. Kiểm tra kế hoạch tài chính bằng con số thật."],
+    self: ["Bạn có khả năng suy nghĩ sâu sắc và công bằng.", "Lý trí cần đi cùng sự thấu hiểu. Hãy để cảm xúc có tiếng nói trong quyết định của bạn."],
+    advice: "Quyết định dựa trên sự thật và nguyên tắc.",
+    ask: ["Quyết định này có công bằng không?", "Mình đã có đủ thông tin chưa?", "Mình có đang quá cứng nhắc?"],
+  },
+];

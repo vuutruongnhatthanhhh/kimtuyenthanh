@@ -3,6 +3,7 @@ import { H, P, Table } from "@/components/shared/article-parts";
 import { DECK } from "../data/deck";
 import { RANKS, SUITS } from "../data/minor";
 import { SPREADS } from "../engine/draw";
+import { MORE_TAROT_ARTICLES } from "./articles-more";
 import type { TarotArticleSlug } from "./articles-index";
 
 export const TAROT_ARTICLE_BODY: Record<TarotArticleSlug, ReactNode> = {
@@ -73,4 +74,5 @@ export const TAROT_ARTICLE_BODY: Record<TarotArticleSlug, ReactNode> = {
       ))}
     </>
   ),
+  ...MORE_TAROT_ARTICLES,
 };

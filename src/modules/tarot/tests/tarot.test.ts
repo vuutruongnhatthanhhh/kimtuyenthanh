@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { MAJOR_ASTRO, majorNumber, minorAstro } from "../data/correspondences";
 import { DECK, cardBySlug } from "../data/deck";
+import { DETAILS, detailOf } from "../data/details";
 import { SPREADS, cryptoInt, drawAt, shuffle } from "../engine/draw";
 
 describe("bộ bài", () => {
@@ -14,6 +16,33 @@ describe("bộ bài", () => {
     expect(cardBySlug("at-coc")?.name).toBe("Át Cốc");
     expect(cardBySlug("vua-tien")?.en).toBe("King of Pentacles");
     expect(DECK[21].en).toBe("The World");
+  });
+});
+
+describe("nội dung chi tiết", () => {
+  it("đủ 78 lá, mỗi lá đủ các phần và không trùng nhau", () => {
+    expect(DETAILS).toHaveLength(78);
+    for (const c of DECK) {
+      const d = detailOf(c.id);
+      expect(d.sym.length, c.slug).toBeGreaterThan(80);
+      expect(d.up.length, c.slug).toBeGreaterThanOrEqual(2);
+      expect(d.rev.length, c.slug).toBeGreaterThanOrEqual(1);
+      for (const k of ["love", "work", "money", "self"] as const) for (const t of d[k]) expect(t.length, `${c.slug} ${k}`).toBeGreaterThan(20);
+      expect(d.ask.length, c.slug).toBeGreaterThanOrEqual(3);
+      expect(d.advice.length, c.slug).toBeGreaterThan(10);
+    }
+    // Không có hai lá dùng chung đoạn biểu tượng hay đoạn ý nghĩa (tránh chép nhầm).
+    expect(new Set(DETAILS.map((d) => d.sym)).size).toBe(78);
+    expect(new Set(DETAILS.map((d) => d.up[0])).size).toBe(78);
+  });
+  it("tương ứng chiêm tinh và con số", () => {
+    expect(MAJOR_ASTRO).toHaveLength(22);
+    expect(cardBySlug("the-gioi")!.astro).toBe("Thổ tinh");
+    expect(minorAstro("kiem", 1)).toBe("Mặt Trăng ở Thiên Bình");
+    expect(minorAstro("tien", 9)).toBe("Thủy tinh ở Xử Nữ");
+    expect(minorAstro("gay", 0)).toBeNull();
+    expect(minorAstro("coc", 13)).toBeNull();
+    expect([majorNumber(13), majorNumber(19), majorNumber(21)]).toEqual([4, 10, 3]);
   });
 });
 

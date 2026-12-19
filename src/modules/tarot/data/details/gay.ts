@@ -1,0 +1,243 @@
+import type { CardDetail } from "./types";
+
+/** Bộ Gậy (Wands, Lửa), theo thứ tự Át → Vua (khớp RANKS). */
+export const GAY_DETAILS: CardDetail[] = [
+  {
+    sym: "Một bàn tay vươn ra từ đám mây, nắm chặt cây gậy gỗ đang đâm chồi, vài chiếc lá rơi nhẹ. Phía xa là lâu đài trên đồi và dòng sông uốn lượn. Cây gậy còn sống, còn nảy mầm: một tiềm năng đang được trao vào tay bạn.",
+    up: [
+      "Át Gậy là tia lửa đầu tiên: một ý tưởng, một cảm hứng, một mong muốn mãnh liệt muốn bắt tay vào làm. Đây là hạt giống của mọi dự án, mọi đam mê, và năng lượng của nó thôi thúc bạn hành động.",
+      "Lá bài nói rằng cơ hội đang đến, nhưng ngọn lửa cần được nhóm. Hãy ghi lại ý tưởng, thử bước đầu tiên, cho cảm hứng một hình hài cụ thể trước khi nó nguội đi.",
+    ],
+    rev: [
+      "Khi ngược, ngọn lửa đang yếu hoặc chưa được nhóm: bạn có ý tưởng nhưng trì hoãn, thiếu động lực, hoặc khởi đầu bị chậm lại vì những trở ngại bên ngoài.",
+      "Hãy tìm lại lý do ban đầu khiến bạn hào hứng. Đôi khi chỉ cần một bước rất nhỏ để lửa cháy lại.",
+    ],
+    love: ["Sức hút mới, sự rung động, hoặc làm mới đam mê trong quan hệ.", "Thiếu nhiệt tình, quan hệ nguội dần. Cùng nhau thử điều mới."],
+    work: ["Ý tưởng mới, dự án mới, cơ hội để thể hiện sáng tạo. Hãy bắt đầu.", "Dự án bị trì hoãn hoặc thiếu động lực. Xác định bước đầu tiên cụ thể."],
+    money: ["Ý tưởng kiếm thêm thu nhập có triển vọng, bắt đầu nhỏ để thử.", "Đừng vội đổ tiền vào ý tưởng chưa thử nghiệm."],
+    self: ["Bạn đang có nhiều năng lượng. Dồn nó vào điều bạn thật sự muốn.", "Cảm thấy uể oải, mất cảm hứng. Nghỉ ngơi và tìm lại điều khiến mình hứng thú."],
+    advice: "Nhóm lửa cho ý tưởng bằng một hành động đầu tiên.",
+    ask: ["Ý tưởng nào đang làm mình háo hức?", "Bước nhỏ nhất để bắt đầu là gì?", "Điều gì đang dập tắt ngọn lửa của mình?"],
+  },
+  {
+    sym: "Một người đàn ông đứng trên tường thành, tay cầm quả địa cầu nhỏ, tay kia giữ một cây gậy; cây gậy thứ hai được cố định vào tường. Ông nhìn ra biển và đất liền xa xa: thế giới đã nằm trong tay, câu hỏi là đi đâu tiếp.",
+    up: [
+      "Hai Gậy là lúc lập kế hoạch và nhìn xa. Bạn đã có một nền tảng (cây gậy cố định trên tường), giờ là lúc quyết định hướng mở rộng tiếp theo. Lá bài nói về tầm nhìn, sự tự tin vào năng lực và khát khao vươn ra ngoài vùng quen thuộc.",
+      "Đây là giai đoạn cân nhắc giữa an toàn và phiêu lưu. Hãy nghiên cứu, vạch kế hoạch dài hạn và chuẩn bị cho bước đi lớn.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể ngại rời vùng an toàn, kế hoạch còn mơ hồ, hoặc mất phương hướng vì quá nhiều lựa chọn.",
+      "Hãy thu hẹp lại: chọn một hướng và lên một kế hoạch cụ thể, kể cả khi chưa hoàn hảo.",
+    ],
+    love: ["Cân nhắc về tương lai của quan hệ, cùng nhau lên kế hoạch.", "Lưỡng lự, không chắc mình muốn gì. Hoặc một người muốn đi xa còn người kia muốn ở lại."],
+    work: ["Lập kế hoạch mở rộng, cân nhắc thị trường hay vị trí mới. Tầm nhìn dài hạn.", "Kế hoạch chưa rõ, ngại thay đổi. Cần nghiên cứu kỹ hơn."],
+    money: ["Lập kế hoạch tài chính dài hạn, cân nhắc đầu tư có tính toán.", "Chần chừ hoặc kế hoạch thiếu cụ thể. Viết ra mục tiêu bằng con số."],
+    self: ["Bạn sẵn sàng phát triển. Hãy hình dung mình muốn đi đâu.", "Nỗi sợ điều chưa biết đang giữ chân bạn."],
+    advice: "Nhìn xa, rồi vạch con đường cụ thể.",
+    ask: ["Một năm nữa mình muốn ở đâu?", "Mình đang chọn an toàn hay chọn phát triển?", "Kế hoạch của mình đã đủ cụ thể chưa?"],
+  },
+  {
+    sym: "Một người đứng trên vách đá, lưng hướng về phía chúng ta, nhìn ra biển nơi những con thuyền đang đi tới. Ba cây gậy cắm vững bên cạnh. Những gì đã gửi đi đang trên đường trở về.",
+    up: [
+      "Ba Gậy là lúc kế hoạch bắt đầu có kết quả và tầm nhìn mở rộng. Bạn đã hành động, giờ là lúc chờ đợi thành quả và chuẩn bị cho chặng tiếp theo. Lá bài nói về sự tiến triển, những cơ hội ở xa, hợp tác với bên ngoài.",
+      "Đây là năng lượng của người dám nhìn rộng hơn: mở rộng kinh doanh, làm việc với đối tác xa, du lịch, học hỏi điều mới.",
+    ],
+    rev: [
+      "Khi ngược, kết quả đến chậm hơn mong đợi, hoặc có trở ngại bất ngờ. Bạn có thể thấy sốt ruột hoặc thất vọng vì kế hoạch chưa như ý.",
+      "Hãy kiên nhẫn, xem lại kế hoạch và điều chỉnh. Chậm không có nghĩa là thất bại.",
+    ],
+    love: ["Quan hệ đang phát triển, cùng hướng về tương lai. Có thể là yêu xa.", "Kỳ vọng chưa thành hiện thực hoặc khoảng cách gây khó khăn."],
+    work: ["Dự án tiến triển, có cơ hội mở rộng, hợp tác hay thị trường mới.", "Chậm trễ, trở ngại. Kiên nhẫn và chuẩn bị phương án B."],
+    money: ["Những khoản đầu tư hay nỗ lực trước đây bắt đầu có lời.", "Kết quả tài chính chậm. Đừng vội rút lui, cũng đừng đổ thêm khi chưa rõ."],
+    self: ["Bạn đang trưởng thành, nhìn xa hơn. Tự tin vào hướng đi.", "Sốt ruột với tiến độ của chính mình. Ghi nhận những gì đã làm được."],
+    advice: "Kiên nhẫn chờ thuyền về, và tiếp tục nhìn xa.",
+    ask: ["Mình đã gieo những gì đang chờ kết quả?", "Cơ hội nào ở xa mình chưa nghĩ tới?", "Mình có đang quá sốt ruột không?"],
+  },
+  {
+    sym: "Bốn cây gậy được kết vòng hoa tạo thành một cổng chào. Hai người phía trước giơ cao bó hoa chào đón, phía sau là lâu đài và mọi người đang tụ họp. Không khí lễ hội, sum vầy.",
+    up: [
+      "Bốn Gậy là lá bài của niềm vui, ăn mừng và cảm giác thuộc về. Một cột mốc đã đạt được, một nền tảng vững chắc đã được xây: có thể là dọn về nhà mới, đám cưới, hoàn thành giai đoạn đầu của dự án, hay đơn giản là những ngày sum họp ấm áp.",
+      "Lá bài mời bạn dừng lại để ăn mừng và trân trọng những gì đã có, cùng những người đã đồng hành.",
+    ],
+    rev: [
+      "Khi ngược, niềm vui có thể bị trì hoãn hoặc không khí chung chưa hòa thuận: căng thẳng gia đình, cảm giác không thuộc về, hoặc ăn mừng chỉ là bề ngoài.",
+      "Hãy tìm lại điểm chung và những niềm vui nhỏ. Cảm giác thuộc về bắt đầu từ việc mở lòng.",
+    ],
+    love: ["Quan hệ hạnh phúc, có thể là cột mốc như ra mắt gia đình, về chung nhà, cưới hỏi.", "Bất đồng về kế hoạch chung hoặc áp lực từ gia đình."],
+    work: ["Hoàn thành giai đoạn quan trọng, đội nhóm gắn kết. Đáng ăn mừng.", "Thiếu gắn kết trong nhóm, thành quả chưa được ghi nhận."],
+    money: ["Ổn định, có thể đầu tư cho nhà cửa hay những dịp vui.", "Chi phí cho sự kiện vượt dự tính. Cân nhắc ngân sách."],
+    self: ["Cảm thấy an toàn, được chào đón. Trân trọng những người bên cạnh.", "Bạn cảm thấy lạc lõng. Tìm cộng đồng nơi bạn được là chính mình."],
+    advice: "Dừng lại để ăn mừng những gì đã xây được.",
+    ask: ["Cột mốc nào gần đây mình chưa ăn mừng?", "Mình cảm thấy thuộc về ở đâu?", "Ai là người mình muốn chia sẻ niềm vui?"],
+  },
+  {
+    sym: "Năm người trẻ vung gậy giữa không trung, mỗi người một hướng. Trông như một cuộc ẩu đả nhưng không ai bị thương: giống một cuộc tranh tài, một buổi luyện tập hơn là chiến tranh thật.",
+    up: [
+      "Năm Gậy là lá bài của sự cạnh tranh, va chạm ý kiến và những bất đồng nhỏ. Nhiều người, nhiều ý, ai cũng muốn được nghe. Điều này gây căng thẳng nhưng cũng có thể là động lực giúp mọi người giỏi hơn.",
+      "Lá bài gợi ý nhìn xung đột như cơ hội: tranh luận để tìm ra giải pháp tốt nhất, cạnh tranh lành mạnh để rèn luyện. Quan trọng là giữ sự tôn trọng.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đang né tránh xung đột nhưng căng thẳng vẫn âm ỉ, hoặc tranh cãi đã đi quá giới hạn và cần được hòa giải.",
+      "Hãy nói ra một cách bình tĩnh. Tìm điểm chung thay vì cố thắng.",
+    ],
+    love: ["Những cuộc cãi vã nhỏ, khác biệt quan điểm. Nếu biết lắng nghe, đây là cách hiểu nhau hơn.", "Né tránh nói ra hoặc tranh cãi kéo dài. Cần một cuộc trò chuyện hòa giải."],
+    work: ["Cạnh tranh, nhiều ý kiến trái chiều trong nhóm. Thể hiện quan điểm một cách xây dựng.", "Mâu thuẫn ngầm, thiếu hợp tác. Đưa vấn đề ra bàn rõ ràng."],
+    money: ["Cạnh tranh về giá cả, thu nhập. Cân nhắc kỹ trước khi so bì.", "Tranh chấp tiền bạc nên được giải quyết bằng thỏa thuận rõ ràng."],
+    self: ["Bên trong có nhiều tiếng nói trái chiều. Lắng nghe từng tiếng một.", "Bạn mệt vì phải đấu tranh liên tục. Chọn trận nào đáng đánh."],
+    advice: "Cạnh tranh lành mạnh, tranh luận với sự tôn trọng.",
+    ask: ["Xung đột này đang giúp mình học được gì?", "Mình đang muốn thắng hay muốn giải quyết?", "Có điểm chung nào giữa các bên không?"],
+  },
+  {
+    sym: "Một người cưỡi ngựa trắng, đội vòng nguyệt quế, tay cầm cây gậy cũng có vòng nguyệt quế. Đám đông đi bộ xung quanh, giơ gậy hưởng ứng. Đây là cuộc diễu hành chiến thắng trở về.",
+    up: [
+      "Sáu Gậy là lá bài của thành công được công nhận. Nỗ lực của bạn được người khác nhìn thấy và ghi nhận, như được khen, được thăng tiến, nhận giải thưởng hay đơn giản là được tin tưởng hơn.",
+      "Lá bài mời bạn tự hào về thành quả, đón nhận lời khen một cách tự tin. Đồng thời nhớ rằng thành công này có phần của những người đồng hành.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể quá phụ thuộc vào sự công nhận bên ngoài, hoặc lo sợ thất bại, mất vị trí. Cũng có thể thành công chưa đến, hoặc đến mà không được ghi nhận như mong đợi.",
+      "Hãy ghi nhận bản thân từ bên trong. Giá trị của bạn không chỉ nằm ở lời khen của người khác.",
+    ],
+    love: ["Quan hệ được người xung quanh ủng hộ, bạn tự tin trong tình cảm.", "Quá để ý cái nhìn người ngoài về quan hệ. Điều quan trọng là cảm nhận của hai người."],
+    work: ["Thành công, thăng tiến, được công nhận. Thời điểm tốt để thể hiện bản thân.", "Thành quả chưa được ghi nhận, hoặc tự mãn. Tiếp tục nỗ lực, khiêm tốn."],
+    money: ["Thu nhập tăng nhờ thành tích, có thể có thưởng.", "Chi tiêu để thể hiện hình ảnh. Cẩn thận với sĩ diện."],
+    self: ["Bạn xứng đáng với thành công. Hãy tự hào.", "Đừng để lời khen chê định nghĩa bạn."],
+    advice: "Tự hào về thành quả, khiêm tốn với chặng đường tiếp.",
+    ask: ["Thành công nào gần đây mình cần ghi nhận?", "Mình có đang quá cần sự công nhận của người khác?", "Ai đã góp phần vào thành công của mình?"],
+  },
+  {
+    sym: "Một người đứng trên chỗ cao, tay cầm gậy chống trả sáu cây gậy đang chĩa lên từ bên dưới. Hai chiếc giày của ông khác nhau, như thể phải vội vàng đứng dậy bảo vệ vị trí. Ông có lợi thế địa hình nhưng phải liên tục giữ vững.",
+    up: [
+      "Bảy Gậy là lá bài của việc giữ vững lập trường. Bạn đang ở vị trí có lợi thế nhưng phải bảo vệ nó trước sự thách thức, cạnh tranh hay phản đối. Lá bài khuyến khích bạn tin vào điều mình đúng và kiên định.",
+      "Đây là can đảm của người không lùi bước chỉ vì có người phản đối, nhưng cũng biết lắng nghe để chắc rằng mình đang bảo vệ điều đáng bảo vệ.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể kiệt sức vì phải phòng thủ liên tục, cảm thấy bị áp đảo và muốn buông. Hoặc bạn đang phòng thủ quá mức với những điều không đáng.",
+      "Hãy chọn trận nào đáng đánh. Không phải ý kiến trái chiều nào cũng là tấn công.",
+    ],
+    love: ["Bảo vệ mối quan hệ trước những tác động bên ngoài, giữ ranh giới.", "Phòng thủ quá mức với người mình thương, ngại mở lòng."],
+    work: ["Giữ vững vị trí trước cạnh tranh. Tự tin bảo vệ quan điểm chuyên môn.", "Kiệt sức vì áp lực. Tìm đồng minh và ưu tiên điều quan trọng."],
+    money: ["Bảo vệ tài sản, kiên định với kế hoạch tài chính dù có người khuyên khác.", "Mệt mỏi vì áp lực tiền bạc. Tìm sự hỗ trợ."],
+    self: ["Bạn có quyền đứng vững với giá trị của mình.", "Bạn không cần chứng minh mọi thứ với mọi người."],
+    advice: "Đứng vững với điều bạn tin, nhưng chọn trận đáng đánh.",
+    ask: ["Điều gì mình đang bảo vệ, và nó có đáng không?", "Mình đang phòng thủ vì bị đe dọa thật hay vì lo sợ?", "Ai có thể đứng cùng mình?"],
+  },
+  {
+    sym: "Tám cây gậy bay chéo song song qua bầu trời trong xanh, phía dưới là đồi xanh và dòng sông. Không có người, chỉ có chuyển động: mọi thứ đang lao đi nhanh, sắp chạm đích.",
+    up: [
+      "Tám Gậy là lá bài của tốc độ và chuyển động. Mọi thứ đang diễn ra nhanh: tin tức đến, việc tiến triển, những trì hoãn được gỡ bỏ. Đây là lúc nắm bắt nhịp độ và hành động kịp thời.",
+      "Lá bài cũng có thể nói về giao tiếp, như tin nhắn, cuộc gọi, những tin tức quan trọng, hoặc những chuyến đi.",
+    ],
+    rev: [
+      "Khi ngược, mọi thứ có thể đột ngột chậm lại, bị trì hoãn, hoặc ngược lại, vội vàng quá mức dẫn tới sai sót.",
+      "Kiểm tra lại hướng đi trước khi tăng tốc. Kiên nhẫn với những gì đang bị chững lại.",
+    ],
+    love: ["Quan hệ tiến triển nhanh, nhiều tin nhắn, cảm xúc dâng cao.", "Vội quá hoặc giao tiếp đứt quãng. Chậm lại để hiểu nhau."],
+    work: ["Tiến độ nhanh, tin tốt, cơ hội đến dồn dập. Hành động kịp thời.", "Trì hoãn, thông tin lộn xộn. Kiểm tra kỹ trước khi gửi đi."],
+    money: ["Giao dịch nhanh chóng, khoản tiền được giải quyết.", "Quyết định tài chính vội vàng. Chậm lại để xem kỹ."],
+    self: ["Năng lượng dồi dào, mọi thứ trôi chảy. Tận dụng nhịp độ.", "Bạn đang quá vội. Hít thở một chút."],
+    advice: "Bắt nhịp và hành động khi thời cơ đến.",
+    ask: ["Điều gì đang chuyển động nhanh trong đời mình?", "Mình đã sẵn sàng đón tin tức chưa?", "Mình có đang vội đến mức bỏ qua chi tiết?"],
+  },
+  {
+    sym: "Một người đàn ông đầu quấn băng, tựa vào một cây gậy, nhìn quanh đầy cảnh giác. Sau lưng là tám cây gậy dựng như hàng rào. Ông đã trải qua nhiều trận, mệt mỏi nhưng vẫn đứng.",
+    up: [
+      "Chín Gậy là lá bài của sự bền bỉ. Bạn đã đi gần hết chặng đường, đã chịu nhiều thử thách và có thể đang mệt mỏi. Lá bài nói rằng chỉ cần thêm một chút kiên trì nữa.",
+      "Đây cũng là sự cảnh giác có được từ kinh nghiệm: bạn biết cần bảo vệ điều gì. Sức mạnh của lá bài nằm ở việc vẫn đứng dậy, dù đã từng bị thương.",
+    ],
+    rev: [
+      "Khi ngược, bạn có thể đã kiệt sức, nghi ngờ mọi thứ, phòng thủ quá mức đến mức không cho ai lại gần. Những vết thương cũ khiến bạn không dám tin.",
+      "Nhờ giúp đỡ không phải là yếu đuối. Nghỉ ngơi cũng là một phần của sự bền bỉ.",
+    ],
+    love: ["Kiên trì với quan hệ qua khó khăn, nhưng đừng để tổn thương cũ khiến bạn khép lòng.", "Sợ bị tổn thương lần nữa nên dựng tường quá cao."],
+    work: ["Gần đích rồi, cố gắng thêm chút nữa. Kinh nghiệm giúp bạn vượt qua.", "Quá tải, kiệt sức. Cần nghỉ ngơi hoặc chia sẻ công việc."],
+    money: ["Kiên trì với kế hoạch tài chính dù khó khăn.", "Lo lắng quá mức về tiền. Tìm sự tư vấn."],
+    self: ["Bạn kiên cường hơn bạn nghĩ. Vết thương là bằng chứng bạn đã vượt qua.", "Cho phép mình nghỉ, và cho phép người khác giúp."],
+    advice: "Bền bỉ thêm một chút, và đừng ngại nghỉ ngơi.",
+    ask: ["Mình đã vượt qua những gì để đến đây?", "Mình đang phòng thủ điều gì?", "Ai có thể giúp mình ở chặng cuối?"],
+  },
+  {
+    sym: "Một người đàn ông ôm cả bó mười cây gậy, lưng còng xuống, mặt bị che khuất bởi chính gánh nặng của mình. Ông vẫn bước về phía ngôi nhà phía xa. Đích đến không xa, nhưng gánh quá nặng.",
+    up: [
+      "Mười Gậy là lá bài của gánh nặng và quá tải. Bạn đang ôm quá nhiều việc, quá nhiều trách nhiệm, đến mức không còn nhìn thấy đường đi. Thành công trước đây có thể đã mang theo nhiều nghĩa vụ hơn bạn nghĩ.",
+      "Lá bài không trách bạn mà mời bạn xem lại: việc nào thật sự là của mình, việc nào có thể chia sẻ, việc nào có thể bỏ? Bạn sắp đến đích, nhưng đi nhẹ hơn sẽ đến nhanh hơn.",
+    ],
+    rev: [
+      "Khi ngược, bạn đang bắt đầu đặt bớt gánh xuống: phân việc, nói không, buông những trách nhiệm không cần thiết. Hoặc ngược lại, gánh nặng đã vượt quá sức chịu đựng và cần được giải quyết ngay.",
+      "Hãy ưu tiên sức khỏe của mình. Không ai làm được mọi việc một mình.",
+    ],
+    love: ["Một người đang gánh quá nhiều trong quan hệ, như việc nhà, tài chính hay cảm xúc. Chia sẻ lại.", "Bắt đầu chia sẻ trách nhiệm, quan hệ nhẹ nhõm hơn."],
+    work: ["Quá tải công việc. Ủy thác, ưu tiên và nói không với việc không cần thiết.", "Đang giảm bớt áp lực, hoặc cần hành động ngay trước khi kiệt sức."],
+    money: ["Áp lực tài chính lớn, nhiều khoản phải lo. Lập danh sách ưu tiên.", "Bắt đầu tháo gỡ, giảm bớt gánh nợ."],
+    self: ["Bạn đang ôm quá nhiều. Đặt xuống một vài thứ không làm bạn kém đi.", "Bạn đang học cách buông. Tiếp tục."],
+    advice: "Đặt bớt gánh xuống để nhìn thấy đường.",
+    ask: ["Mình đang gánh những gì không thật sự là của mình?", "Việc nào có thể giao cho người khác?", "Nếu chỉ giữ ba việc quan trọng nhất, đó là gì?"],
+  },
+  {
+    sym: "Một người trẻ đứng giữa vùng đất hoang, tay cầm cây gậy đang đâm chồi, ngước nhìn nó đầy tò mò. Áo in hình kỳ nhông lửa. Phía xa là những ngọn núi như kim tự tháp. Một khởi đầu đầy háo hức của người mới học.",
+    up: [
+      "Tiểu Đồng Gậy là năng lượng của sự tò mò và nhiệt tình. Một tin tức mới, một ý tưởng mới, một đam mê vừa nhen nhóm. Lá bài có thể chỉ một người trẻ đầy nhiệt huyết, hoặc phần háo hức muốn khám phá trong bạn.",
+      "Đây là lúc thử nghiệm, học hỏi và cho phép mình hứng khởi. Bạn không cần biết hết, chỉ cần dám bắt đầu.",
+    ],
+    rev: [
+      "Khi ngược, hứng thú đến nhanh rồi đi nhanh. Bạn có thể bắt đầu nhiều thứ nhưng không theo đến cùng, hoặc thiếu định hướng.",
+      "Chọn một điều và theo đuổi nó đủ lâu để thấy kết quả.",
+    ],
+    love: ["Tin nhắn, lời tỏ tình bất ngờ, quan hệ mới mẻ đầy hứng khởi.", "Hứng thú nhất thời, thiếu nghiêm túc. Hiểu rõ mình muốn gì."],
+    work: ["Ý tưởng mới, cơ hội học hỏi, tin tốt về công việc.", "Thiếu kiên trì, nhảy từ việc này sang việc khác. Theo đuổi đến cùng."],
+    money: ["Tìm hiểu cách kiếm tiền mới, học về tài chính.", "Đừng vội theo trào lưu kiếm tiền khi chưa hiểu rõ."],
+    self: ["Cho phép mình tò mò và học hỏi như người mới.", "Bạn có nhiều ý tưởng nhưng thiếu tập trung."],
+    advice: "Tò mò và dám thử, rồi theo đến cùng.",
+    ask: ["Điều gì đang khiến mình tò mò?", "Mình đã bỏ dở những gì vì mất hứng?", "Điều gì đáng để mình theo đuổi lâu dài?"],
+  },
+  {
+    sym: "Hiệp sĩ mặc giáp, áo in hình kỳ nhông, cưỡi con ngựa đang chồm lên giữa vùng sa mạc. Tay cầm cây gậy, sẵn sàng lao tới. Năng lượng dồi dào, nhiệt huyết, có phần nóng vội.",
+    up: [
+      "Hiệp Sĩ Gậy là năng lượng của hành động và phiêu lưu. Bạn đầy nhiệt huyết, sẵn sàng lao vào điều mới, như một dự án, một chuyến đi, một thử thách. Lá bài khuyến khích bạn hành động với sự tự tin và đam mê.",
+      "Lá bài cũng có thể chỉ một người sôi nổi, quyến rũ, thích tự do và phiêu lưu.",
+    ],
+    rev: [
+      "Khi ngược, nhiệt huyết trở thành bốc đồng: hành động mà không suy nghĩ, bắt đầu rồi bỏ dở, nóng nảy với người khác.",
+      "Hít thở trước khi hành động. Năng lượng của bạn quý giá, hãy dùng nó có định hướng.",
+    ],
+    love: ["Quan hệ sôi nổi, nhiều đam mê, có thể bắt đầu nhanh.", "Thiếu cam kết, thích sự mới lạ hơn sự gắn bó."],
+    work: ["Hành động quyết liệt, nhận thử thách mới, chuyển công việc.", "Nóng vội, thiếu kế hoạch. Cân nhắc trước khi nhảy việc."],
+    money: ["Mạnh dạn hành động nhưng có tính toán.", "Chi tiêu bốc đồng, đầu tư liều. Chậm lại."],
+    self: ["Bạn tràn đầy năng lượng và dũng khí. Hãy dùng nó.", "Sự nóng nảy có thể làm tổn thương mình và người khác."],
+    advice: "Lao tới với đam mê, nhưng biết mình đang đi đâu.",
+    ask: ["Năng lượng của mình đang được dồn vào đâu?", "Mình có đang hành động quá vội?", "Cuộc phiêu lưu nào mình muốn bắt đầu?"],
+  },
+  {
+    sym: "Nữ Hoàng ngồi trên ngai có hình sư tử, tay phải cầm cây gậy, tay trái cầm bông hướng dương. Dưới chân bà là một chú mèo đen. Bà nhìn thẳng, tự tin, ấm áp và đầy sức sống.",
+    up: [
+      "Nữ Hoàng Gậy là sự tự tin ấm áp. Bà tỏa sáng mà không làm lu mờ người khác, quyết đoán mà vẫn thân thiện. Lá bài mời bạn thể hiện bản thân, tin vào sức hút và năng lực của mình.",
+      "Chú mèo đen nhắc về trực giác và sự độc lập. Đây là năng lượng của người phụ nữ, hay bất kỳ ai, biết mình muốn gì và dám theo đuổi, đồng thời truyền cảm hứng cho người xung quanh.",
+    ],
+    rev: [
+      "Khi ngược, sự tự tin bị lung lay: bạn so sánh mình với người khác, ghen tị hoặc cảm thấy không đủ tốt. Cũng có thể sự quyết đoán trở thành áp đặt.",
+      "Quay lại với điều bạn giỏi và yêu thích. Bạn không cần là ai khác.",
+    ],
+    love: ["Tự tin, quyến rũ, ấm áp. Quan hệ đầy sức sống.", "Ghen tuông, thiếu tự tin trong tình cảm."],
+    work: ["Tự tin thể hiện, lãnh đạo bằng sự nhiệt tình. Được nhiều người yêu mến.", "Quá tải vì ôm đồm, hoặc cảm thấy bị lu mờ."],
+    money: ["Quản lý tài chính tự tin, độc lập.", "Chi tiêu để chứng tỏ bản thân với người khác. Giá trị của bạn không nằm ở món đồ đắt tiền."],
+    self: ["Hãy tỏa sáng theo cách của bạn, không cần giống ai. Sự tự tin thật sự đến từ việc chấp nhận mình.", "So sánh làm bạn mệt. Nhìn vào chặng đường của chính mình."],
+    advice: "Tự tin là chính mình, và để sự ấm áp lan tỏa.",
+    ask: ["Điều gì khiến mình tự tin nhất?", "Mình có đang so sánh mình với ai không?", "Mình truyền cảm hứng cho người khác bằng cách nào?"],
+  },
+  {
+    sym: "Vua Gậy ngồi trên ngai trang trí sư tử và kỳ nhông, tay cầm cây gậy đang đâm chồi, người hơi nghiêng về phía trước như sẵn sàng đứng dậy hành động. Dưới chân là một chú kỳ nhông nhỏ.",
+    up: [
+      "Vua Gậy là người lãnh đạo có tầm nhìn. Ông không chỉ có ý tưởng mà còn biết cách truyền lửa để người khác cùng thực hiện. Lá bài mời bạn đứng ra dẫn dắt, dám nghĩ lớn và chịu trách nhiệm.",
+      "Đây là năng lượng của người khởi nghiệp, người tiên phong, người biết biến tầm nhìn thành hành động cụ thể.",
+    ],
+    rev: [
+      "Khi ngược, sự lãnh đạo có thể trở nên độc đoán, nóng nảy, hoặc kỳ vọng quá cao vào bản thân và người khác.",
+      "Lắng nghe giúp tầm nhìn thành hiện thực. Một người lãnh đạo giỏi biết khi nào cần lùi lại.",
+    ],
+    love: ["Người bạn đời mạnh mẽ, quyết đoán, nhiệt huyết.", "Áp đặt trong quan hệ, thiếu kiên nhẫn."],
+    work: ["Lãnh đạo, khởi nghiệp, dẫn dắt dự án lớn. Tầm nhìn rõ ràng.", "Quản lý độc đoán hoặc kỳ vọng phi thực tế."],
+    money: ["Tư duy kinh doanh tốt, dám đầu tư có tầm nhìn.", "Rủi ro vì tự tin quá mức vào phán đoán của mình. Lắng nghe ý kiến phản biện trước khi xuống tiền."],
+    self: ["Bạn có khả năng dẫn dắt. Tin vào tầm nhìn của mình.", "Nghỉ ngơi và lắng nghe. Không cần kiểm soát mọi thứ."],
+    advice: "Dẫn dắt bằng tầm nhìn và sự truyền cảm hứng.",
+    ask: ["Tầm nhìn dài hạn của mình là gì?", "Mình có đang lắng nghe người cùng đi?", "Điều gì mình có thể chủ động dẫn dắt?"],
+  },
+];

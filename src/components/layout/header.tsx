@@ -28,10 +28,17 @@ import { TAROT_ARTICLES } from "@/modules/tarot/knowledge/articles-index";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
 import { useUser } from "./use-user";
 
+/** Danh mục bài kiến thức của từng công cụ, để breadcrumb hiện đúng tên bài. */
+const ARTICLES_BY_MODULE: Record<string, readonly { slug: string; title: string }[]> = {
+  "tu-vi": ARTICLES, "bat-tu": BAZI_ARTICLES, "than-so-hoc": NUMEROLOGY_ARTICLES, "tinh-duyen": COMPAT_ARTICLES, "chiem-tinh": ASTRO_ARTICLES, tarot: TAROT_ARTICLES,
+  "kinh-dich": ICHING_ARTICLES, "phong-thuy": FENGSHUI_ARTICLES, "phong-thuy-van-phong": OFFICE_ARTICLES, "sim-so": SIM_ARTICLES, "bien-so-xe": PLATE_ARTICLES, "dat-ten": NAMING_ARTICLES, "lich-van-nien": CALENDAR_ARTICLES,
+};
+
 function Breadcrumb() {
   const segments = usePathname().split("/").filter(Boolean);
   if (segments.length === 0) return <span className="text-sm text-soft">Trang chủ</span>;
-  const label = (s: string) => SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? ARTICLES.find((a) => a.slug === s)?.title ?? HEXAGRAMS.find((h) => h.slug === s)?.name ?? DECK.find((c) => c.slug === s)?.name ?? "Chi tiết";
+  const article = (i: number) => (segments[i - 1] === "kien-thuc" ? ARTICLES_BY_MODULE[segments[0]]?.find((a) => a.slug === segments[i])?.title : undefined);
+  const label = (s: string, i: number) => article(i) ?? SEGMENT_LABELS[s] ?? serviceBySlug(s)?.name ?? HEXAGRAMS.find((h) => h.slug === s)?.name ?? DECK.find((c) => c.slug === s)?.name ?? "Chi tiết";
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex items-center gap-1.5 text-sm">
@@ -41,7 +48,7 @@ function Breadcrumb() {
           return (
             <li key={s} className={last ? "flex min-w-0 items-center gap-1.5 sm:max-w-[14rem] sm:shrink-0" : "hidden min-w-0 items-center gap-1.5 sm:flex"}>
               <ChevronRight className={cn("hidden size-3.5 shrink-0 text-line", i === 0 && segments.length > 1 ? "2xl:block" : "sm:block")} aria-hidden="true" />
-              {last ? <span aria-current="page" className="truncate text-ink">{label(s)}</span> : <Link href={`/${segments.slice(0, i + 1).join("/")}`} className="truncate whitespace-nowrap text-muted hover:text-ink">{label(s)}</Link>}
+              {last ? <span aria-current="page" className="truncate text-ink">{label(s, i)}</span> : <Link href={`/${segments.slice(0, i + 1).join("/")}`} className="truncate whitespace-nowrap text-muted hover:text-ink">{label(s, i)}</Link>}
             </li>
           );
         })}
