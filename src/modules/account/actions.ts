@@ -1,8 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { after } from "next/server";
-import { notifyAdmin, vnTime } from "@/lib/notify/telegram";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { SITE } from "@/config/site";
@@ -67,11 +65,6 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     if (error.code === "email_exists" || error.code === "user_already_exists" || /already/i.test(error.message)) return { success: SIGNED_UP };
     return { error: "Chưa tạo được tài khoản. Vui lòng thử lại sau." };
   }
-  // Đăng ký lại bằng email chưa xác minh cũng trả về người dùng cũ: chỉ báo khi tài khoản vừa được tạo.
-  const created = Date.parse(data.user?.created_at ?? "");
-  if (Date.now() - created < 2 * 60_000) {
-    after(() => notifyAdmin([`🆕 ${SITE.name}: người dùng mới đăng ký`, `Email: ${parsed.data.email}`, `Lúc: ${vnTime()}`]));
-  }
   try {
     await sendConfirmEmail(parsed.data.email, confirmLink(data.properties.hashed_token, "signup", safePath(form.get("tiep"))));
   } catch (e) {
@@ -79,6 +72,22 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     return { error: "Chưa gửi được email xác nhận. Vui lòng thử lại sau ít phút." };
   }
   return { success: SIGNED_UP };
+}
+
+/**
+ * Bắt đầu đăng nhập / đăng ký bằng Google. Supabase lo phần OAuth (PKCE, mã xác minh lưu trong cookie);
+ * Google trả về /auth/confirm, nơi đổi mã lấy phiên rồi chuyển tới trang `tiep`.
+ */
+export async function signInWithGoogle(_prev: FormState, form: FormData): Promise<FormState> {
+  const c = await authClient();
+  if ("error" in c) return c;
+  const next = safePath(form.get("tiep"));
+  const { data, error } = await c.supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${SITE.url}/auth/confirm?${new URLSearchParams({ tiep: next })}`, queryParams: { prompt: "select_account" } },
+  });
+  if (error || !data.url) return { error: "Chưa mở được đăng nhập Google. Vui lòng thử lại sau." };
+  redirect(data.url);
 }
 
 export async function requestPasswordReset(_prev: FormState, form: FormData): Promise<FormState> {

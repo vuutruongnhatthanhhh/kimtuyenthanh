@@ -16,7 +16,8 @@ const csp = [
   `connect-src 'self' ${supabase}${isDev ? " ws:" : ""}${pixel ? " https://www.facebook.com https://connect.facebook.net" : ""}`.trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  // Đăng nhập Google: khi trình duyệt tắt JavaScript, form chuyển hướng qua Supabase Auth rồi tới Google.
+  `form-action 'self'${supabaseUrl ? ` ${supabaseUrl}` : ""} https://accounts.google.com`,
   "object-src 'none'",
 ].join("; ");
 

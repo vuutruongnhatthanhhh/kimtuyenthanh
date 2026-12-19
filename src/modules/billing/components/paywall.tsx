@@ -2,12 +2,14 @@
 
 import { LockKeyhole } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { rememberSession } from "@/lib/session-result";
-import { checkUnlock, unlockResult } from "../actions";
-import { formatVnd, hasUnlimited, PACKAGES, type ModuleId, type UnlockStatus, type Wallet } from "../plans";
+import { trackInitiateCheckout } from "@/lib/tracking/meta-pixel";
+import { checkUnlock, startCheckout, unlockResult } from "../actions";
+import { formatVnd, hasUnlimited, packageById, type ModuleId, type UnlockStatus, type Wallet } from "../plans";
 
 /** Chuỗi JSON ổn định (khóa sắp xếp) để cùng dữ liệu luôn cho cùng mã băm. */
 function stable(v: unknown): string {
@@ -66,6 +68,40 @@ export function useUnlock(module: ModuleId, data: unknown) {
   return { ...state, unlocked: state.status === "unlocked", pending, ready: !!hash, unlock };
 }
 
+const single = packageById("le-1")!;
+const pack10 = packageById("goi-10")!;
+const monthly = packageById("thang")!;
+/** Tiết kiệm khi mua gói 10 lượt so với mua lẻ 10 lần, và số lượt mà gói tháng bắt đầu lợi hơn mua lẻ. */
+const SAVE_10 = single.price * 10 - pack10.price;
+const MONTHLY_BREAK_EVEN = Math.floor(monthly.price / single.price) + 1;
+
+/** Mua ngay 1 lượt: tạo đơn payOS rồi chuyển thẳng sang trang thanh toán, xong quay lại được kết quả đang xem. */
+function BuySingleButton() {
+  const router = useRouter();
+  const [busy, start] = useTransition();
+  const [error, setError] = useState("");
+  const buy = () => {
+    setError("");
+    start(async () => {
+      const r = await startCheckout(single.id).catch(() => ({ ok: false as const, error: "Không kết nối được máy chủ. Vui lòng thử lại.", needLogin: false }));
+      if (r.ok) {
+        rememberSession("back", backTo());
+        await trackInitiateCheckout(r.orderCode, r.amount);
+        window.location.assign(r.url);
+        return;
+      }
+      if (r.needLogin) return router.push(`/dang-nhap?tiep=${encodeURIComponent(backTo())}`);
+      setError(r.error);
+    });
+  };
+  return (
+    <>
+      <Button variant="gold" onClick={buy} disabled={busy}>{busy ? "Đang mở trang thanh toán…" : `Mua 1 lượt – ${formatVnd(single.price)}`}</Button>
+      {error && <p role="alert" className="basis-full text-danger">{error}</p>}
+    </>
+  );
+}
+
 /** Khung mời mở phần còn lại. */
 export function PaywallPanel({ gate, what = "phần luận giải còn lại" }: { gate: Gate; what?: string }) {
   if (gate.unlocked) return null;
@@ -90,7 +126,7 @@ export function PaywallPanel({ gate, what = "phần luận giải còn lại" }:
                 <p className="mt-2 text-soft">Phần chưa mở: <strong className="font-medium text-ink">{what}</strong>.</p>
                 {gate.status === "guest" && <p className="mt-2 text-soft">Tạo tài khoản miễn phí để xem tiếp. Tài khoản mới được tặng 1 lượt, đủ để mở kết quả này. Kết quả đang xem vẫn được giữ khi bạn quay lại trong tab này.</p>}
                 {gate.status === "locked" && balance > 0 && <p className="mt-2 text-soft">Bạn còn <strong className="text-ink">{balance} lượt</strong>. Mở kết quả này dùng 1 lượt; xem lại sau đó với đúng thông tin này không tốn thêm lượt.</p>}
-                {gate.status === "locked" && balance === 0 && !unlimited && <p className="mt-2 text-soft">Bạn đã dùng hết lượt. Mua thêm để mở phần còn lại: {PACKAGES.map((p) => `${p.name} ${formatVnd(p.price)}`).join(", ")}.</p>}
+                {gate.status === "locked" && balance === 0 && !unlimited && <p className="mt-2 text-soft">Bạn đã dùng hết lượt. Mua 1 lượt ({formatVnd(single.price)}) để mở ngay kết quả này, thanh toán xong bạn quay lại đúng trang này.</p>}
                 {gate.status === "unavailable" && <p className="mt-2 text-soft">{gate.error ?? "Chức năng này chưa sẵn sàng."}</p>}
                 {gate.error && gate.status === "locked" && <p role="alert" className="mt-2 text-danger">{gate.error}</p>}
               </div>
@@ -103,12 +139,19 @@ export function PaywallPanel({ gate, what = "phần luận giải còn lại" }:
                 </>
               )}
               {gate.status === "locked" && balance > 0 && <Button onClick={gate.unlock} disabled={gate.pending || !gate.ready}>{gate.pending ? "Đang mở…" : "Xem thêm (dùng 1 lượt)"}</Button>}
+              {gate.status === "locked" && balance === 0 && !unlimited && <BuySingleButton />}
               {gate.status === "locked" && (
-                <Button asChild variant={balance > 0 ? "outline" : "gold"}>
-                  <Link href="/premium" onClick={() => rememberSession("back", backTo())}>Mua thêm lượt</Link>
+                <Button asChild variant="outline">
+                  <Link href="/premium" onClick={() => rememberSession("back", backTo())}>{balance > 0 ? "Mua thêm lượt" : "Xem gói ưu đãi hơn"}</Link>
                 </Button>
               )}
             </div>
+            {gate.status === "locked" && balance === 0 && !unlimited && (
+              <ul className="mt-4 space-y-1 text-sm text-muted">
+                <li><strong className="font-medium text-gold-soft">{pack10.name} {formatVnd(pack10.price)}</strong>: {formatVnd(pack10.price / 10)} mỗi lượt, tiết kiệm {formatVnd(SAVE_10)} so với mua lẻ 10 lần.</li>
+                <li><strong className="font-medium text-gold-soft">{monthly.name} {formatVnd(monthly.price)}</strong>: xem không giới hạn trong 30 ngày, lợi hơn mua lẻ nếu bạn xem từ {MONTHLY_BREAK_EVEN} kết quả trở lên.</li>
+              </ul>
+            )}
           </>
         )}
       </div>

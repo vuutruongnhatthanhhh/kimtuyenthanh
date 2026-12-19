@@ -37,7 +37,7 @@ export default async function AccountPage() {
           <Button asChild variant="outline" className="mt-4"><Link href="/premium">Mua thêm lượt</Link></Button>
         </section>
       )}
-      <AccountSettings email={session.user.email ?? ""} displayName={data?.display_name ?? ""} />
+      <AccountSettings email={session.user.email ?? ""} displayName={data?.display_name ?? ""} hasPassword={(session.user.identities ?? []).some((i) => i.provider === "email") || !session.user.identities?.length} />
     </Page>
   );
 }
