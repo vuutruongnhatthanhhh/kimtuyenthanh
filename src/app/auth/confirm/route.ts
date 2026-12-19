@@ -5,8 +5,15 @@ import { notifyAdmin, vnTime } from "@/lib/notify/telegram";
 import { getServerClient } from "@/lib/supabase/server";
 import { safePath } from "@/modules/account/safe-path";
 
-/** Tài khoản vừa được tạo trong 2 phút qua (đăng nhập Google lần đầu). Tài khoản cũ liên kết thêm Google thì không tính. */
-const justCreated = (user: User | null | undefined) => !!user && Date.now() - Date.parse(user.created_at) < 2 * 60_000;
+const recent = (at: string | null | undefined) => !!at && Date.now() - Date.parse(at) < 2 * 60_000;
+
+/**
+ * Đăng nhập Google vừa hoàn tất một lần đăng ký: Google vừa được gắn vào tài khoản (lần đầu) VÀ email vừa được xác nhận.
+ * Gồm tài khoản mới tạo bằng Google, và tài khoản đăng ký email trước đó chưa xác nhận rồi đăng nhập Google
+ * (Supabase gộp vào tài khoản cũ và coi email là đã xác nhận). Tài khoản đã xác nhận từ trước, nay gắn thêm Google, thì không tính.
+ */
+const completedViaGoogle = (user: User | null | undefined) =>
+  !!user && recent(user.email_confirmed_at) && (user.identities ?? []).some((i) => i.provider === "google" && recent(i.created_at));
 
 /**
  * Nhận liên kết xác minh email, đặt lại mật khẩu (token_hash) và kết quả đăng nhập Google (code).
@@ -24,7 +31,7 @@ export async function GET(request: NextRequest) {
   if (supabase && code) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     ok = !error;
-    if (ok && data.user?.app_metadata?.provider === "google" && justCreated(data.user)) newGoogleUser = data.user;
+    if (ok && completedViaGoogle(data.user)) newGoogleUser = data.user;
   } else if (supabase && tokenHash && type) {
     const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
     ok = !error;
@@ -38,7 +45,7 @@ export async function GET(request: NextRequest) {
   const registered = newGoogleUser ?? confirmedEmailUser;
   if (registered) {
     const email = registered.email ?? registered.id;
-    const via = newGoogleUser ? " (Google)" : "";
+    const via = !newGoogleUser ? "" : recent(newGoogleUser.created_at) ? " (Google)" : " (Google, trước đó đăng ký email chưa xác nhận)";
     after(() => notifyAdmin([`🆕 ${SITE.name}: người dùng mới đăng ký${via}`, `Email: ${email}`, `Lúc: ${vnTime()}`]));
   }
   // Tài khoản mới (xác minh email xong, hoặc đăng nhập Google lần đầu): đánh dấu để Meta Pixel (nếu người dùng đã đồng ý)

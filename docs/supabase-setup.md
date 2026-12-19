@@ -61,7 +61,7 @@ Migration chỉ tạo mới, không xóa gì. Vẫn nên sao lưu nếu project 
 ## Thông báo Telegram
 
 - Điền `TELEGRAM_BOT_TOKEN` và `TELEGRAM_ADMIN_CHAT_ID` (trên máy và trên hosting). Để trống thì website không gửi gì.
-- Báo khi có tài khoản mới đăng ký xong (email, giờ): đăng ký bằng email thì báo lúc người dùng bấm liên kết xác minh, đăng ký bằng Google thì báo lúc đăng nhập lần đầu và khi một đơn được ghi nhận đã thanh toán (mã đơn, email, gói, số tiền, nội dung chuyển khoản, mã giao dịch, tên và ngân hàng người chuyển, 4 số cuối tài khoản, giờ). Mỗi đơn chỉ báo một lần.
+- Báo khi có tài khoản mới đăng ký xong (email, giờ): đăng ký bằng email thì báo lúc người dùng bấm liên kết xác minh, đăng ký bằng Google thì báo lúc đăng nhập lần đầu (kể cả tài khoản email chưa xác nhận rồi đăng nhập Google cùng email: Supabase gộp vào tài khoản cũ), và khi một đơn được ghi nhận đã thanh toán (mã đơn, email, gói, số tiền, nội dung chuyển khoản, mã giao dịch, tên và ngân hàng người chuyển, 4 số cuối tài khoản, giờ). Mỗi đơn chỉ báo một lần.
 - Gửi sau khi đã trả kết quả cho người dùng (`after`), nên Telegram chậm hay lỗi cũng không ảnh hưởng đăng ký và cộng lượt.
 
 ## Kiểm tra và đưa lên production
