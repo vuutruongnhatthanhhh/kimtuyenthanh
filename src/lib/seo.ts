@@ -20,7 +20,7 @@ export const siteGraph = {
       url: SITE.url,
       logo: { "@type": "ImageObject", url: `${SITE.url}/apple-icon.png`, width: 180, height: 180 },
       email: CONTACT.email,
-      sameAs: [CONTACT.facebook],
+      sameAs: [CONTACT.facebook, CONTACT.tiktok],
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT.email, telephone: `+84${CONTACT.zaloPhone.replace(/^0/, "")}`, availableLanguage: "vi" },
     },
     { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, alternateName: "Kim Tuyen Thanh", url: SITE.url, inLanguage: "vi", description: SITE.description, publisher: { "@id": ORG_ID } },

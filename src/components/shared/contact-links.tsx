@@ -19,6 +19,14 @@ function ZaloIcon({ className }: { className?: string }) {
   );
 }
 
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7Z" />
+    </svg>
+  );
+}
+
 function MailIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -31,6 +39,7 @@ function MailIcon({ className }: { className?: string }) {
 const ITEMS = [
   { key: "fb", label: "Facebook Kim Tuyền Thanh", short: "Facebook", detail: "Nhắn tin qua Facebook", href: CONTACT.facebook, Icon: FacebookIcon },
   { key: "zalo", label: `Zalo ${formatPhone(CONTACT.zaloPhone)}`, short: "Zalo", detail: `Zalo ${formatPhone(CONTACT.zaloPhone)}`, href: zaloUrl(CONTACT.zaloPhone), Icon: ZaloIcon },
+  { key: "tiktok", label: "TikTok @kimtuyenthanh2026", short: "TikTok", detail: "@kimtuyenthanh2026", href: CONTACT.tiktok, Icon: TikTokIcon },
   { key: "email", label: `Email ${CONTACT.email}`, short: "Email", detail: CONTACT.email, href: `mailto:${CONTACT.email}`, Icon: MailIcon },
 ];
 
@@ -57,7 +66,7 @@ export function ContactCards() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {ITEMS.map(({ key, short, detail, href, Icon }) => (
-        <li key={key} className={key === "email" ? "sm:col-span-2" : undefined}>
+        <li key={key}>
           <a href={href} {...external(href)} className="flex items-center gap-4 rounded-sm border border-line/70 bg-umber/50 p-5 transition-colors hover:border-gold">
             <Icon className="size-10 shrink-0 text-gold" />
             <span>

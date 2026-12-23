@@ -1,6 +1,7 @@
 /** Kênh liên hệ hỗ trợ (tạm thời). Đổi ở đây là đổi trên cả trang Liên hệ và chân trang. */
 export const CONTACT = {
   facebook: "https://www.facebook.com/profile.php?id=61597861763344",
+  tiktok: "https://www.tiktok.com/@kimtuyenthanh2026",
   zaloPhone: "0812303471",
   email: "contact@kimtuyenthanh.com",
 } as const;

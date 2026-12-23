@@ -1,4 +1,4 @@
-export interface LegalPage { title: string; lead: string; updated?: string; /** Hiện thẻ Facebook, Zalo, email ở đầu trang. */ contact?: boolean; sections: { h: string; p: string[] }[] }
+export interface LegalPage { title: string; lead: string; updated?: string; /** Hiện thẻ Facebook, Zalo, TikTok, email ở đầu trang. */ contact?: boolean; sections: { h: string; p: string[] }[] }
 
 /** Ngày hiệu lực của bản chính sách hiện tại. Sửa nội dung thì cập nhật ngày này. */
 const UPDATED = "18/12/2026";
@@ -80,7 +80,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
   },
   "lien-he": {
     title: "Liên hệ",
-    lead: "Nhắn cho Kim Tuyền Thanh qua Facebook, Zalo hoặc gửi email tới contact@kimtuyenthanh.com.",
+    lead: "Nhắn cho Kim Tuyền Thanh qua Facebook, Zalo hoặc gửi email tới contact@kimtuyenthanh.com. Theo dõi TikTok @kimtuyenthanh2026 để xem video mới.",
     contact: true,
     sections: [
       { h: "Thanh toán chưa được cộng lượt", p: ["Hãy gửi mã đơn (nằm trong nội dung chuyển khoản, dạng KTT…) và ảnh chụp giao dịch. Chúng tôi kiểm tra và xử lý trong vòng 7 ngày làm việc."] },
