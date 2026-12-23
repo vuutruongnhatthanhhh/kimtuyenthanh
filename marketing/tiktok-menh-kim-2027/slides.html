@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prata&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--night:#1c120d;--umber:#2d1e16;--raised:#38271c;--card:#493123;--gold:#c6a15b;--gold-soft:#d4b47a;--ink:#e8d5b5;--soft:#c9ae8d;--muted:#a68b70;--line:#59432e;--deep:#100b08;--kim:#e2d9c8;--moc:#a9b98a;--thuy:#a5b8bd;--hoa:#dc9a7c;--tho:#d4b47a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.slide{position:relative;width:1080px;height:1920px;overflow:hidden;background-color:var(--night);
+ background-image:repeating-linear-gradient(92deg,rgb(255 220 160/.014) 0 2px,transparent 2px 7px),repeating-linear-gradient(88deg,rgb(0 0 0/.07) 0 1px,transparent 1px 13px),radial-gradient(ellipse 80% 45% at 50% 38%,#3a2618 0%,transparent 70%);
+ color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.55}
+.frame{position:absolute;inset:44px;border:1.5px solid var(--line);border-radius:6px}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgb(198 161 91/.28);border-radius:3px}
+.rings{position:absolute;left:50%;top:700px;width:1500px;height:1500px;transform:translate(-50%,-50%);opacity:.5}
+.content{position:absolute;left:110px;right:130px;top:170px;bottom:380px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:20px;font-family:Prata,serif;font-size:40px;color:var(--ink)}
+.brand svg{width:68px;height:68px;color:var(--gold)}
+.kicker{font-size:26px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2{font-family:'Noto Serif Display',serif;font-weight:500;line-height:1.16;text-wrap:balance}
+h1{font-size:112px}h2{font-size:84px}
+em{font-style:italic;color:var(--gold-soft)}
+.rule{width:120px;height:2px;background:var(--gold);margin:36px 0}
+p{font-size:38px;color:var(--soft)}
+.num{font-family:Prata,serif;color:var(--gold);font-size:30px;letter-spacing:.15em}
+.foot{position:absolute;left:110px;right:130px;bottom:150px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);letter-spacing:.06em}
+.card{background:linear-gradient(180deg,var(--raised),var(--umber));border:1.5px solid var(--line);border-radius:22px;padding:38px 42px}
+.card b{font-family:'Noto Serif Display',serif;font-weight:500;font-size:44px;color:var(--ink);display:block;margin-bottom:6px}
+.card span{font-size:32px;color:var(--soft);display:block;line-height:1.5}
+.stack{display:flex;flex-direction:column;gap:26px}
+.card span.chip{display:inline-block;font-size:25px;line-height:1.5;color:var(--gold);padding:6px 20px;border-radius:99px;border:1.5px solid var(--gold);color:var(--gold);font-size:25px;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+.card span.chip.bad{border-color:var(--hoa);color:var(--hoa)}
+.card span.chip.good{border-color:var(--moc);color:var(--moc)}
+.dots{display:flex;gap:10px;margin-top:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold);width:36px;border-radius:99px}
+.sw{display:flex;gap:22px;margin-top:10px}
+.sw div{flex:1;text-align:center;font-size:27px;color:var(--soft)}
+.sw div i{display:block;height:130px;border-radius:18px;border:1.5px solid rgb(232 213 181/.25);margin-bottom:12px}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.years div{background:var(--umber);border:1.5px solid var(--line);border-radius:18px;padding:22px 28px}
+.years b{font-family:Prata,serif;font-weight:400;font-size:46px;color:var(--gold-soft);display:block;line-height:1.1}
+.years span{font-size:27px;color:var(--soft)}
+</style></head><body>
+
+<!-- 1 BÌA -->
+<section class="slide" id="s1">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div class="brand" style="margin-bottom:auto;margin-top:0">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div class="kicker">Đinh Mùi · 2027</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h1 style="font-size:100px">Nam mệnh <em>Kim</em><br>năm 2027<br>sẽ như thế nào?</h1>
+  <p style="margin-top:46px;font-size:36px">Vận trình tổng quan · Sự nghiệp · Tình duyên<br>Sức khỏe · Màu sắc hợp mệnh</p>
+  <div style="margin-top:auto;font-size:28px;color:var(--gold);letter-spacing:.2em">VUỐT ĐỂ XEM  →</div>
+ </div>
+</section>
+
+<!-- 2 TUỔI KIM -->
+<section class="slide" id="s2"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">01 · AI THUỘC MỆNH KIM?</div>
+  <h2 style="margin-top:20px">Nam sinh những năm này là <em>mệnh Kim</em></h2>
+  <div class="rule"></div>
+  <div class="years">
+   <div><b>1962 · 1963</b><span>Kim Bạc Kim</span></div>
+   <div><b>1970 · 1971</b><span>Thoa Xuyến Kim</span></div>
+   <div><b>1984 · 1985</b><span>Hải Trung Kim</span></div>
+   <div><b>1992 · 1993</b><span>Kiếm Phong Kim</span></div>
+   <div><b>2000 · 2001</b><span>Bạch Lạp Kim</span></div>
+   <div><b>2014 · 2015</b><span>Sa Trung Kim</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 TỔNG QUAN -->
+<section class="slide" id="s3"><div class="frame"></div>
+ <div class="content" style="bottom:300px">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">02 · TỔNG QUAN NĂM</div>
+  <h2 style="margin-top:20px;font-size:72px">Đinh Mùi: <em>Hỏa</em> trên <em>Thổ</em>, nạp âm Thiên Hà Thủy</h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card"><span class="chip bad">CAN ĐINH · HỎA</span><b>Hỏa khắc Kim</b><span>Áp lực, nóng vội, dễ va chạm. Mệnh Kim cần giữ đầu lạnh.</span></div>
+   <div class="card"><span class="chip good">CHI MÙI · THỔ</span><b>Thổ sinh Kim</b><span>Có quý nhân, nền tảng vững. Việc làm chắc tay sẽ được đỡ.</span></div>
+   <div class="card"><span class="chip">NẠP ÂM · THỦY</span><b>Kim sinh Thủy</b><span>Bỏ nhiều công sức, hợp để đầu tư dài hạn hơn là chạy nước rút.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 SỰ NGHIỆP -->
+<section class="slide" id="s4"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">03 · SỰ NGHIỆP &amp; TÀI LỘC</div>
+  <h2 style="margin-top:20px">Chậm mà <em>chắc</em>, tiền đến từ sự bền bỉ</h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card"><b>Nửa đầu năm</b><span>Nhiều việc dồn dập, dễ căng thẳng. Hạn chế đổi việc hoặc đầu tư lớn khi chưa tính kỹ.</span></div>
+   <div class="card"><b>Nửa cuối năm</b><span>Thổ vượng hỗ trợ Kim: dễ có người nâng đỡ, cơ hội thăng tiến hoặc mở rộng công việc rõ hơn.</span></div>
+   <div class="card"><b>Lời khuyên</b><span>Giữ hợp đồng rõ ràng, tích lũy đều, tránh vay mượn theo cảm hứng.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 TÌNH DUYÊN & SỨC KHỎE -->
+<section class="slide" id="s5"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">04 · TÌNH DUYÊN &amp; SỨC KHỎE</div>
+  <h2 style="margin-top:20px">Giữ <em>bình tĩnh</em> là chìa khóa của năm</h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card"><b>Tình duyên, gia đạo</b><span>Hỏa dễ sinh nóng giận. Người đã có gia đình nên nhường nhịn, người độc thân gặp duyên qua bạn bè giới thiệu.</span></div>
+   <div class="card"><b>Sức khỏe</b><span>Kim chủ phổi và hô hấp, da. Hỏa khắc Kim nên chú ý ho, dị ứng, mất ngủ, huyết áp. Nghỉ ngơi đủ, bớt cà phê và rượu.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 MÀU SẮC -->
+<section class="slide" id="s6"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">05 · HỢP MỆNH NĂM 2027</div>
+  <h2 style="margin-top:20px">Màu sắc &amp; hướng nên <em>chọn</em></h2>
+  <div class="rule"></div>
+  <div class="card"><span class="chip good">NÊN DÙNG</span>
+   <div class="sw"><div><i style="background:#f1ece2"></i>Trắng</div><div><i style="background:#9ea3a8"></i>Xám, bạc</div><div><i style="background:#c6a15b"></i>Vàng đồng</div><div><i style="background:#8a6a45"></i>Nâu đất</div></div>
+  </div>
+  <div class="card" style="margin-top:26px"><span class="chip bad">NÊN HẠN CHẾ</span>
+   <div class="sw"><div><i style="background:#b8382c"></i>Đỏ</div><div><i style="background:#d9772b"></i>Cam</div><div><i style="background:#c9587e"></i>Hồng</div><div><i style="background:#7a3f8f"></i>Tím</div></div>
+  </div>
+  <div class="card" style="margin-top:26px"><b>Hướng tốt</b><span>Tây, Tây Bắc (hành Kim) và Tây Nam, Đông Bắc (hành Thổ sinh Kim).</span></div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 CTA -->
+<section class="slide" id="s7">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div style="width:210px;height:210px;color:var(--gold)">__MARK__</div>
+  <div style="font-family:Prata,serif;font-size:72px;margin-top:30px">Kim Tuyền Thanh</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h2 style="font-size:70px">Mỗi người một <em>lá số</em>,<br>mỗi năm một vận</h2>
+  <p style="margin-top:36px;font-size:36px">Lập lá số Tử Vi, Bát Tự, xem hạn năm 2027<br>theo ngày giờ sinh của chính anh.</p>
+  <div style="margin-top:46px;padding:18px 46px;border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:38px;font-weight:500;letter-spacing:.04em">kimtuyenthanh.com</div>
+  <p style="margin-top:34px;font-size:28px;color:var(--muted);font-style:italic">Thấu hiểu bản thân – Sống đời an nhiên.</p>
+  <p style="margin-top:auto;font-size:23px;color:var(--muted)">Nội dung mang tính tham khảo, không thay thế lời khuyên chuyên môn.</p>
+ </div>
+</section>
+</body></html>
