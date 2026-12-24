@@ -48,6 +48,7 @@ export function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean;
                     <NavIcon name={item.icon} className={cn("size-[1.15rem] shrink-0", active ? "text-gold" : "text-muted group-hover:text-gold-soft")} />
                     <span className={cn("truncate", collapsed && "sr-only")}>{item.label}</span>
                     {item.soon && !collapsed && <span className="ml-auto shrink-0 text-xs text-muted">Sắp có</span>}
+                    {item.isNew && !collapsed && <span className="ml-auto shrink-0 rounded-full border border-gold/60 px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-gold-soft uppercase">Mới</span>}
                   </Link>
                 </li>
               );

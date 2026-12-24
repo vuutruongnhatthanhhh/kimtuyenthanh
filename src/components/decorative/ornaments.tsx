@@ -29,6 +29,7 @@ export function GoldDust() {
 const GLYPHS: Record<string, ReactNode> = {
   "tu-vi": <><path d="M6 6h36v36H6zM6 18h36M6 30h36M18 6v12M18 30v12M30 6v12M30 30v12" /><path d="m24 20 1.4 2.8 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="currentColor" /></>,
   "bat-tu": <><path d="M8 42V12M19 42V8M30 42V8M41 42V12" strokeWidth="4" /><path d="M4 43h41M5 9h6M16 5h6M27 5h6M38 9h6" /></>,
+  "van-han": <><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="12" opacity=".45" /><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M36.7 11.3l-2.8 2.8M14.1 33.9l-2.8 2.8" /><text x="24" y="25" textAnchor="middle" dominantBaseline="central" fontSize="11" fill="currentColor" stroke="none">27</text></>,
   "than-so-hoc": <><circle cx="24" cy="24" r="18" /><path d="M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3 11.3 36.7" opacity=".45" /><text x="24" y="25" textAnchor="middle" dominantBaseline="central" fontSize="17" fill="currentColor" stroke="none">9</text></>,
   "tinh-duyen": <><circle cx="18" cy="24" r="12" /><circle cx="30" cy="24" r="12" /><path d="M24 14.5c3 2.5 5 5.8 5 9.5s-2 7-5 9.5c-3-2.5-5-5.8-5-9.5s2-7 5-9.5z" fill="currentColor" fillOpacity=".35" /></>,
   "phong-thuy": <><path d="M15 4h18l11 11v18L33 44H15L4 33V15z" /><circle cx="24" cy="24" r="9" /><path d="m24 12 4 12-4 12-4-12z" fill="currentColor" fillOpacity=".4" /></>,

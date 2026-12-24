@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { SERVICES, type Service } from "@/config/services";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { FEATURED_YEAR } from "@/modules/van-han/config";
+import { YEAR_2027 } from "@/modules/van-han/knowledge/year-2027";
 import { ARTICLES } from "@/modules/tu-vi/knowledge/articles-index";
 import { jsonLdHtml, siteGraph } from "@/lib/seo";
 
@@ -74,7 +76,7 @@ function ChartSketch({ className }: { className?: string }) {
 const jsonLd = siteGraph;
 
 export default function DashboardPage() {
-  const listed = SERVICES.filter((s) => s.onDashboard && s.slug !== "tu-vi");
+  const listed = SERVICES.filter((s) => s.onDashboard && s.slug !== "tu-vi" && s.slug !== "van-han");
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
@@ -85,12 +87,18 @@ export default function DashboardPage() {
         <Astrolabe className="absolute -right-32 -bottom-44 -z-10 size-100 opacity-45 sm:-right-24 sm:-bottom-32 sm:size-120 md:top-1/2 md:bottom-auto md:size-150 md:-translate-y-1/2 md:opacity-100 xl:right-4" />
         <div className="mx-auto max-w-6xl px-4 pt-16 pb-28 sm:px-6 sm:pb-32 md:py-28 lg:px-8 xl:py-36">
           <div className="max-w-lg">
+            <Link href="/van-han" className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-umber/70 px-3.5 py-1.5 text-sm font-medium text-gold-soft transition-colors hover:border-gold hover:bg-raised">
+              <span className="rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-deep uppercase">Mới</span>
+              Vận hạn {FEATURED_YEAR}: năm {YEAR_2027.label} của riêng bạn
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
             <h1 className="text-[2.6rem] leading-[1.12] sm:text-5xl xl:text-[3.4rem]">
               Thấu hiểu bản thân <span className="block text-gold-soft italic">Khám phá tri thức phương Đông</span>
             </h1>
             <p className="mt-6 max-w-md text-lg text-soft">Khám phá hệ thống kiến thức tử vi, bát tự, thần số học và phong thủy truyền thống thông qua công nghệ hiện đại.</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link href="/tu-vi/lap-la-so">Lập lá số tử vi</Link></Button>
+              <Button asChild size="lg"><Link href="/van-han/xem-van-han">Xem vận hạn {FEATURED_YEAR}</Link></Button>
+              <Button asChild size="lg" variant="outline"><Link href="/tu-vi/lap-la-so">Lập lá số tử vi</Link></Button>
               <Button asChild size="lg" variant="outline"><Link href="/bat-tu/lap-la-so">Lập Bát Tự</Link></Button>
             </div>
           </div>
@@ -110,11 +118,40 @@ export default function DashboardPage() {
         </ul>
       </section>
 
+      <section aria-labelledby="van-han-2027" className="border-b border-gold/30 bg-linear-to-r from-raised via-umber to-raised">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[auto_1fr_auto] md:items-center lg:px-8">
+          <ServiceGlyph slug="van-han" className="hidden size-24 text-gold md:block" />
+          <div>
+            <p className="text-sm font-medium tracking-wide text-gold uppercase">Mới · Năm {YEAR_2027.label} {FEATURED_YEAR}</p>
+            <h2 id="van-han-2027" className="mt-1 text-3xl sm:text-4xl">Vận hạn {FEATURED_YEAR} của riêng bạn</h2>
+            <p className="mt-3 max-w-2xl text-soft">Sự nghiệp, tiền bạc, tình cảm, sức khỏe, có phạm Thái Tuế hay không, và tháng nào thuận, tháng nào nên thận trọng. Tính từ ngày sinh của bạn, phần mở đầu xem miễn phí.</p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
+              <li>4 lĩnh vực chi tiết</li><li>12 tháng trong năm</li><li>Thái Tuế và hợp xung</li><li>Gợi ý nên làm, nên tránh</li>
+            </ul>
+          </div>
+          <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
+            <Button asChild size="lg"><Link href="/van-han/xem-van-han">Xem vận hạn của tôi</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link href="/van-han/12-con-giap">Xem 12 con giáp</Link></Button>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <section id="dich-vu" className="pt-16">
-          <h2 className="text-3xl sm:text-4xl">Mười hai danh mục</h2>
-          <p className="mt-2 max-w-prose text-soft">Tử Vi Đẩu Số, Bát Tự, Thần số học, Tình duyên, Chiêm tinh, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe, Đặt tên và Lịch vạn niên đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
+          <h2 className="text-3xl sm:text-4xl">Các danh mục</h2>
+          <p className="mt-2 max-w-prose text-soft">Vận hạn 2027, Tử Vi Đẩu Số, Bát Tự, Thần số học, Tình duyên, Chiêm tinh, Tarot, Kinh Dịch, Phong thủy nhà cửa, Phong thủy văn phòng, Sim số, Biển số xe, Đặt tên và Lịch vạn niên đã mở. Các danh mục khác đang được xây dựng lần lượt.</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            <li className="reveal sm:col-span-2 lg:col-span-6">
+              <Link href="/van-han" className="group relative flex flex-col gap-5 overflow-hidden rounded-sm border border-gold bg-raised p-6 shadow-[0_0_44px_-14px_#c6a15b] transition-[box-shadow,border-color] duration-300 hover:shadow-[0_0_60px_-10px_#c6a15b] sm:flex-row sm:items-center sm:p-7">
+                <ServiceGlyph slug="van-han" className="size-20 shrink-0 text-gold-soft" />
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-gold-soft"><span className="rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-deep uppercase">Mới</span>Đang mở · Danh mục nổi bật</p>
+                  <h3 className="mt-1.5 text-3xl text-ink">Vận hạn {FEATURED_YEAR}</h3>
+                  <p className="mt-1.5 max-w-2xl text-soft">Năm {YEAR_2027.label} đối với Nhật chủ của bạn: bốn lĩnh vực, Thái Tuế và mười hai tháng. Phần mở đầu miễn phí.</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-2 font-medium text-gold-soft transition-transform group-hover:translate-x-1">Xem ngay <ArrowRight className="size-4" aria-hidden="true" /></span>
+              </Link>
+            </li>
             <li className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
               <div className="parchment old-frame group relative flex h-full flex-col gap-6 overflow-hidden rounded-sm p-7 shadow-lift sm:flex-row sm:items-center sm:p-9">
                 <div className="relative z-10 flex-1">

@@ -16,6 +16,7 @@ import {
   ELEMENT_TEXT, GLOSSARY_BAZI, PILLAR_TEXT, RELATION_TEXT, SEASON_TEXT, SHENSHA_TEXT, STAGE_TEXT, STRENGTH_CAVEAT, STRENGTH_TEXT, UNIMPLEMENTED_BAZI,
 } from "../knowledge/others";
 import { GOD_GROUP_TEXT, TEN_GODS } from "../knowledge/ten-gods";
+import { FEATURED_YEAR } from "@/modules/van-han/config";
 import { PillarTable } from "./pillar-table";
 
 const ELEMENTS: Element[] = ["moc", "hoa", "tho", "kim", "thuy"];
@@ -126,6 +127,7 @@ export function BaziView({ chart, actions }: { chart: BaziChart; actions?: React
         </div>
         <div className="no-print flex flex-wrap gap-2">
           {actions}
+          <Button asChild variant="outline"><Link href="/van-han/ket-qua">Vận hạn {FEATURED_YEAR}</Link></Button>
           <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" aria-hidden="true" />In</Button>
           <Button asChild variant="ghost"><Link href="/bat-tu/lap-la-so">Lập lá số mới</Link></Button>
         </div>

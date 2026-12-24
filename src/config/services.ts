@@ -17,6 +17,7 @@ const soon = (slug: string, name: string, category: ServiceCategory, short: stri
 
 /** Nguồn dữ liệu cục bộ cho danh mục dịch vụ; cấu trúc khớp bảng `services` trên Supabase. */
 export const SERVICES: Service[] = [
+  { slug: "van-han", name: "Vận hạn 2027", category: "huyen-hoc", status: "active", onDashboard: true, short: "Năm Đinh Mùi của riêng bạn: sự nghiệp, tiền bạc, tình cảm, sức khỏe và từng tháng.", about: "" },
   { slug: "tu-vi", name: "Tử Vi Đẩu Số", category: "huyen-hoc", status: "active", onDashboard: true, short: "Lập lá số 12 cung và đọc luận giải có cơ sở rõ ràng.", about: "" },
   { slug: "bat-tu", name: "Bát Tự – Tứ Trụ", category: "huyen-hoc", status: "active", onDashboard: true, short: "Bốn trụ năm, tháng, ngày, giờ và tương quan ngũ hành.", about: "" },
   { slug: "than-so-hoc", name: "Thần số học", category: "huyen-hoc", status: "active", onDashboard: true, short: "Ý nghĩa các con số từ ngày sinh và họ tên.", about: "" },

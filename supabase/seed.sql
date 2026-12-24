@@ -1,6 +1,7 @@
 -- Danh mục dịch vụ, khớp src/config/services.ts. Chạy lại nhiều lần vẫn an toàn.
 -- Không chứa dữ liệu người dùng.
 insert into public.services (slug, name, category, description, status, display_order, is_featured) values
+  ('van-han', 'Vận hạn 2027', 'huyen-hoc', 'Năm Đinh Mùi của riêng bạn: sự nghiệp, tiền bạc, tình cảm, sức khỏe và từng tháng.', 'active', -10, true),
   ('tu-vi', 'Tử Vi Đẩu Số', 'huyen-hoc', 'Lập lá số 12 cung và đọc luận giải có cơ sở rõ ràng.', 'active', 0, true),
   ('bat-tu', 'Bát Tự – Tứ Trụ', 'huyen-hoc', 'Bốn trụ năm, tháng, ngày, giờ và tương quan ngũ hành.', 'active', 10, true),
   ('than-so-hoc', 'Thần số học', 'huyen-hoc', 'Ý nghĩa các con số từ ngày sinh và họ tên.', 'active', 20, true),

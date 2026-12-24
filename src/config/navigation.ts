@@ -1,6 +1,6 @@
 import { serviceBySlug } from "./services";
 
-export interface NavItem { label: string; href: string; icon: string; soon?: boolean }
+export interface NavItem { label: string; href: string; icon: string; soon?: boolean; isNew?: boolean }
 
 const svc = (slug: string, icon: string, label?: string): NavItem => {
   const s = serviceBySlug(slug)!;
@@ -17,7 +17,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   },
   {
     title: "Huyền học",
-    items: [svc("tu-vi", "sparkles"), svc("bat-tu", "columns"), svc("than-so-hoc", "hash"), svc("tinh-duyen", "heart"), svc("chiem-tinh", "orbit"), svc("tarot", "cards"), svc("kinh-dich", "menu")],
+    items: [{ ...svc("van-han", "star"), isNew: true }, svc("tu-vi", "sparkles"), svc("bat-tu", "columns"), svc("than-so-hoc", "hash"), svc("tinh-duyen", "heart"), svc("chiem-tinh", "orbit"), svc("tarot", "cards"), svc("kinh-dich", "menu")],
   },
   {
     title: "Phong thủy",
@@ -46,6 +46,6 @@ export const SEGMENT_LABELS: Record<string, string> = {
   "quen-mat-khau": "Quên mật khẩu", "dat-lai-mat-khau": "Đặt lại mật khẩu", "tai-khoan": "Cài đặt tài khoản", "ho-so-cua-toi": "Hồ sơ của tôi",
   them: "Thêm hồ sơ", sua: "Sửa hồ sơ",
   admin: "Quản trị", "nguoi-dung": "Người dùng", "don-hang": "Đơn thanh toán", "quan-tri-vien": "Quản trị viên",
-  tinh: "Tính", xem: "Xem tuổi", "lap-ban-do": "Lập bản đồ sao", "rut-bai": "Rút bài", bai: "78 lá bài", "gieo-que": "Gieo quẻ", que: "64 quẻ", "xem-huong": "Xem hướng", "nguyen-tac": "Bố trí từng phòng", "cung-menh": "Tra cung mệnh", "ban-lam-viec": "Bàn làm việc", "bo-tri": "Bố trí văn phòng", "cay-hop-menh": "Cây hợp mệnh", "xem-sim": "Xem sim", "y-nghia": "Ý nghĩa con số", "dau-so": "Đầu số nhà mạng", "xem-bien": "Xem biển số", "ma-tinh": "Mã tỉnh", "mau-xe": "Màu xe hợp mệnh", "goi-y": "Gợi ý tên", "phan-tich": "Phân tích tên", "tu-dien": "Từ điển tên", "xem-ngay": "Xem ngày", "ngay-tot": "Chọn ngày tốt", "tiet-khi": "24 tiết khí", "ngay-le": "Ngày lễ",
+  tinh: "Tính", xem: "Xem tuổi", "xem-van-han": "Xem vận hạn", "12-con-giap": "12 con giáp", "lap-ban-do": "Lập bản đồ sao", "rut-bai": "Rút bài", bai: "78 lá bài", "gieo-que": "Gieo quẻ", que: "64 quẻ", "xem-huong": "Xem hướng", "nguyen-tac": "Bố trí từng phòng", "cung-menh": "Tra cung mệnh", "ban-lam-viec": "Bàn làm việc", "bo-tri": "Bố trí văn phòng", "cay-hop-menh": "Cây hợp mệnh", "xem-sim": "Xem sim", "y-nghia": "Ý nghĩa con số", "dau-so": "Đầu số nhà mạng", "xem-bien": "Xem biển số", "ma-tinh": "Mã tỉnh", "mau-xe": "Màu xe hợp mệnh", "goi-y": "Gợi ý tên", "phan-tich": "Phân tích tên", "tu-dien": "Từ điển tên", "xem-ngay": "Xem ngày", "ngay-tot": "Chọn ngày tốt", "tiet-khi": "24 tiết khí", "ngay-le": "Ngày lễ",
   ...Object.fromEntries(FOOTER_LINKS.map((l) => [l.href.slice(1), l.label])),
 };

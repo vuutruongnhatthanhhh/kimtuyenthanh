@@ -12,7 +12,7 @@ export const formatVnd = (n: number) => `${n.toLocaleString("vi-VN")}đ`;
 /** Mã module dùng khi ghi nhận kết quả đã mở. */
 export type ModuleId =
   | "tu-vi" | "bat-tu" | "than-so-hoc" | "chiem-tinh" | "tinh-duyen" | "tarot" | "kinh-dich"
-  | "phong-thuy" | "van-phong" | "sim-so" | "bien-so-xe" | "dat-ten-goi-y" | "dat-ten-phan-tich" | "ngay-tot";
+  | "phong-thuy" | "van-phong" | "sim-so" | "bien-so-xe" | "dat-ten-goi-y" | "dat-ten-phan-tich" | "ngay-tot" | "van-han";
 
 export interface Wallet { balance: number; unlimitedUntil: string | null }
 
