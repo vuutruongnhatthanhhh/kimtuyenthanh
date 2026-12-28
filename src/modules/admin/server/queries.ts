@@ -51,6 +51,13 @@ export async function unlockStats(db: Db, userId: string) {
   return [...by].sort((a, b) => b[1] - a[1]);
 }
 
+/** Lượt mở kết quả và số người mở theo từng module trong days ngày gần nhất (null: toàn bộ). Lỗi (vd. chưa chạy migration) trả null. */
+export async function unlockStatsByModule(db: Db, days: number | null) {
+  const { data, error } = await db.rpc("admin_unlock_stats", { p_days: days });
+  if (error) return null;
+  return (data ?? []).map((r) => ({ module: r.module, unlocks: Number(r.unlock_count), users: Number(r.user_count) }));
+}
+
 export async function auditFor(db: Db, userId: string) {
   const { data } = await db.from("admin_audit_log").select("id, admin_email, action, detail, note, created_at").eq("target_user_id", userId).order("created_at", { ascending: false }).limit(50);
   return data ?? [];

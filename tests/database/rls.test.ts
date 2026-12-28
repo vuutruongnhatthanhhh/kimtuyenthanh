@@ -262,3 +262,25 @@ describe("Quản trị", () => {
     await expect(server(`select admin_set_internal('${B}', '${B}', true)`)).rejects.toThrow(/not_admin/);
   });
 });
+
+describe("Thống kê lượt mở theo module", () => {
+  it("đếm lượt và số người theo module, nhiều nhất trước, bỏ tài khoản nội bộ, lọc theo ngày", async () => {
+    const C = "cccccccc-0000-4000-8000-000000000003";
+    await db.exec(`delete from unlocks; delete from internal_accounts;
+      insert into auth.users (id, email) values ('${C}', 'noibo@example.com');
+      insert into internal_accounts (user_id) values ('${C}');
+      insert into unlocks (user_id, module, fingerprint, via, created_at) values
+        ('${A}', 'tarot', '${"1".repeat(64)}', 'credit', now()),
+        ('${A}', 'tarot', '${"2".repeat(64)}', 'credit', now()),
+        ('${B}', 'tarot', '${"3".repeat(64)}', 'credit', now()),
+        ('${B}', 'tu-vi', '${"4".repeat(64)}', 'unlimited', now()),
+        ('${A}', 'tu-vi', '${"5".repeat(64)}', 'credit', now() - interval '20 days'),
+        ('${A}', 'tu-vi', '${"6".repeat(64)}', 'credit', now() - interval '20 days'),
+        ('${A}', 'tu-vi', '${"7".repeat(64)}', 'credit', now() - interval '20 days'),
+        ('${C}', 'kinh-dich', '${"8".repeat(64)}', 'credit', now())`);
+    const q = async (d: string) => (await db.query<Row>(`select module, unlock_count::int as n, user_count::int as u from admin_unlock_stats(${d})`)).rows;
+    expect(await q("null")).toEqual([{ module: "tu-vi", n: 4, u: 2 }, { module: "tarot", n: 3, u: 2 }]);
+    expect(await q("7")).toEqual([{ module: "tarot", n: 3, u: 2 }, { module: "tu-vi", n: 1, u: 1 }]);
+    for (const u of [null, A]) await expect(as(u, "select * from admin_unlock_stats(null)")).rejects.toThrow(/permission denied/);
+  });
+});

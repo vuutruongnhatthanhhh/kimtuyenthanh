@@ -3,15 +3,12 @@ import { NotConfigured } from "@/components/shared/not-configured";
 import { pageMeta } from "@/config/site";
 import { AdjustCreditsForm, InternalToggle, UnlimitedForm } from "@/modules/admin/components/forms";
 import { AuditTable, Empty, OrdersTable, StatCard } from "@/modules/admin/components/parts";
-import { fmtDateTime, fmtMoney, isUnlimitedActive } from "@/modules/admin/format";
+import { fmtDateTime, fmtMoney, isUnlimitedActive, moduleName } from "@/modules/admin/format";
 import { requireAdmin } from "@/modules/admin/server/guard";
 import { auditFor, getUser, listOrders, unlockStats } from "@/modules/admin/server/queries";
-import { serviceBySlug } from "@/config/services";
 
 export const metadata = pageMeta("Chi tiết người dùng", "Quản lý người dùng.", "/admin/nguoi-dung", false);
 
-const MODULE_NAMES: Record<string, string> = { "van-phong": "Phong thủy văn phòng", "dat-ten-goi-y": "Gợi ý tên", "dat-ten-phan-tich": "Phân tích tên", "ngay-tot": "Chọn ngày tốt" };
-const moduleName = (m: string) => MODULE_NAMES[m] ?? serviceBySlug(m)?.name ?? m;
 
 export default async function AdminUser({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

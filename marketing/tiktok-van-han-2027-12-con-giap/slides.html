@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prata&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--night:#1c120d;--umber:#2d1e16;--raised:#38271c;--card:#493123;--gold:#c6a15b;--gold-soft:#d4b47a;--ink:#e8d5b5;--soft:#c9ae8d;--muted:#a68b70;--line:#59432e;--deep:#100b08;--kim:#e2d9c8;--moc:#a9b98a;--thuy:#a5b8bd;--hoa:#dc9a7c;--tho:#d4b47a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.slide{position:relative;width:1080px;height:1920px;overflow:hidden;background-color:var(--night);
+ background-image:repeating-linear-gradient(92deg,rgb(255 220 160/.014) 0 2px,transparent 2px 7px),repeating-linear-gradient(88deg,rgb(0 0 0/.07) 0 1px,transparent 1px 13px),radial-gradient(ellipse 80% 45% at 50% 38%,#3a2618 0%,transparent 70%);
+ color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.55}
+.frame{position:absolute;inset:44px;border:1.5px solid var(--line);border-radius:6px}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgb(198 161 91/.28);border-radius:3px}
+.rings{position:absolute;left:50%;top:700px;width:1500px;height:1500px;transform:translate(-50%,-50%);opacity:.5}
+.content{position:absolute;left:110px;right:130px;top:170px;bottom:380px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:20px;font-family:Prata,serif;font-size:40px;color:var(--ink)}
+.brand svg{width:68px;height:68px;color:var(--gold)}
+.kicker{font-size:26px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2{font-family:'Noto Serif Display',serif;font-weight:500;line-height:1.16;text-wrap:balance}
+h1{font-size:112px}h2{font-size:84px}
+em{font-style:italic;color:var(--gold-soft)}
+.rule{width:120px;height:2px;background:var(--gold);margin:36px 0}
+p{font-size:38px;color:var(--soft)}
+.num{font-family:Prata,serif;color:var(--gold);font-size:30px;letter-spacing:.15em}
+.foot{position:absolute;left:110px;right:130px;bottom:150px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);letter-spacing:.06em}
+.card{background:linear-gradient(180deg,var(--raised),var(--umber));border:1.5px solid var(--line);border-radius:22px;padding:38px 42px}
+.card b{font-family:'Noto Serif Display',serif;font-weight:500;font-size:44px;color:var(--ink);display:block;margin-bottom:6px}
+.card span{font-size:32px;color:var(--soft);display:block;line-height:1.5}
+.stack{display:flex;flex-direction:column;gap:26px}
+.card span.chip{display:inline-block;font-size:25px;line-height:1.5;color:var(--gold);padding:6px 20px;border-radius:99px;border:1.5px solid var(--gold);color:var(--gold);font-size:25px;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+.card span.chip.bad{border-color:var(--hoa);color:var(--hoa)}
+.card span.chip.good{border-color:var(--moc);color:var(--moc)}
+.dots{display:flex;gap:10px;margin-top:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold);width:36px;border-radius:99px}
+.sw{display:flex;gap:22px;margin-top:10px}
+.sw div{flex:1;text-align:center;font-size:27px;color:var(--soft)}
+.sw div i{display:block;height:130px;border-radius:18px;border:1.5px solid rgb(232 213 181/.25);margin-bottom:12px}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.years div{background:var(--umber);border:1.5px solid var(--line);border-radius:18px;padding:22px 28px}
+.years b{font-family:Prata,serif;font-weight:400;font-size:46px;color:var(--gold-soft);display:block;line-height:1.1}
+.years span{font-size:27px;color:var(--soft)}
+
+.row{display:flex;align-items:center;gap:26px}
+.row .nm{flex:0 0 200px;font-family:Prata,serif;font-size:56px;color:var(--gold-soft);line-height:1.1}
+.row .nm small{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:22px;letter-spacing:.12em;margin-top:8px}
+.row span.t{font-size:31px;color:var(--soft);line-height:1.45}
+.row .nm small.g{color:var(--moc)}.row .nm small.w{color:var(--hoa)}.row .nm small.m{color:var(--muted)}
+.dos{list-style:none;display:flex;flex-direction:column;gap:22px}
+.dos li{display:flex;gap:24px;align-items:flex-start;background:linear-gradient(180deg,var(--raised),var(--umber));border:1.5px solid var(--line);border-radius:20px;padding:30px 34px;font-size:34px;color:var(--ink);line-height:1.4}
+.dos li b{flex:0 0 52px;height:52px;border-radius:50%;border:1.5px solid var(--moc);color:var(--moc);display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:2px}
+#s3 .card{padding:64px 40px}#s3 .row .nm{font-size:76px;flex-basis:230px}#s3 .row .nm small{font-size:24px}#s3 .row span.t{font-size:35px}#s4 .card{padding:42px 36px}#s4 .row .nm{font-size:64px;flex-basis:220px}#s4 .row span.t{font-size:33px}#s2 .card{padding:48px 42px}#s2 .card span{font-size:34px}</style></head><body>
+<section class="slide" id="s1">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div class="brand" style="margin-bottom:auto">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div class="kicker">Đinh Mùi · 2027</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h1 style="font-size:100px">Năm 2027<br>hợp với<br><em>tuổi nào?</em></h1>
+  <p style="margin-top:46px;font-size:36px">Một năm chín dần<br>và 12 con giáp đón năm ra sao</p>
+  <div style="margin-top:auto;font-size:28px;color:var(--gold);letter-spacing:.2em">VUỐT ĐỂ XEM  →</div>
+ </div>
+</section>
+<section class="slide" id="s2"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">01 · BỨC TRANH CHUNG</div>
+  <h2 style="margin-top:20px;font-size:72px">Lửa đèn ấm, đất giữa hạ: <em>một năm chín dần</em></h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card"><b>Công việc</b><span>Tay nghề và chi tiết được trọng. Người làm đều tay, giữ lời, giữ chất lượng sẽ được ghi nhận.</span></div>
+   <div class="card"><b>Tiền bạc</b><span>Có đà nhưng dễ rò rỉ. Hợp để xây thói quen tiết kiệm hơn là săn cơ hội nhanh.</span></div>
+   <div class="card"><b>Quan hệ</b><span>Ấm áp và gần gũi hơn. Gia đình, bạn thân gắn kết, chỉ cần giữ lời nói dịu lại.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>2 / 6</span></div>
+</section>
+<section class="slide" id="s3"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">02 · TUỔI ĐƯỢC NĂM TRỢ LỰC</div>
+  <h2 style="margin-top:20px;font-size:70px">Tuổi có <em>quý nhân</em>, có người đồng hành</h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card row"><div class="nm">Ngọ<small class="g">LỤC HỢP</small></div><span class="t">Quan hệ đẹp: dễ được hỗ trợ, có duyên làm ăn hoặc tình cảm.</span></div>
+   <div class="card row"><div class="nm">Mão<small class="g">TAM HỢP</small></div><span class="t">Dễ gặp đối tác hợp ý, quan hệ rộng, sáng tạo có đất dùng.</span></div>
+   <div class="card row"><div class="nm">Hợi<small class="g">TAM HỢP</small></div><span class="t">Thuận cho sáng tạo, nuôi dưỡng, gia đình và bạn bè ấm lên.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>3 / 6</span></div>
+</section>
+<section class="slide" id="s4"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">03 · TUỔI CẦN CHỦ ĐỘNG HƠN</div>
+  <h2 style="margin-top:20px;font-size:72px">Không phải xấu, chỉ cần <em>chuẩn bị kỹ</em></h2>
+  <div class="rule"></div>
+  <div class="stack" style="gap:22px">
+   <div class="card row"><div class="nm">Mùi<small class="w">NĂM TUỔI</small></div><span class="t">Nhiều đổi mới. Chủ động thay đổi có kế hoạch, giữ sức khỏe.</span></div>
+   <div class="card row"><div class="nm">Sửu<small class="w">XUNG · HÌNH</small></div><span class="t">Dễ chuyển động: đổi việc, đổi chỗ ở. Chuẩn bị tài chính dự phòng.</span></div>
+   <div class="card row"><div class="nm">Tuất<small class="w">HÌNH · PHÁ</small></div><span class="t">Cẩn thận giấy tờ, lời hứa. Biết nói "không" đúng lúc.</span></div>
+   <div class="card row"><div class="nm">Tý<small class="w">HẠI</small></div><span class="t">Chuyện nhỏ dễ tích lại. Rà giao kèo, giữ minh bạch.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>4 / 6</span></div>
+</section>
+<section class="slide" id="s5"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">04 · DÙ TUỔI GÌ CŨNG NÊN</div>
+  <h2 style="margin-top:20px;font-size:72px">Bốn việc nên làm <em>cho năm 2027</em></h2>
+  <div class="rule"></div>
+  <ul class="dos">
+   <li><b>1</b>Hoàn thiện việc dang dở thay vì mở quá nhiều việc mới</li>
+   <li><b>2</b>Xây nếp tiết kiệm và quỹ dự phòng đều đặn</li>
+   <li><b>3</b>Chăm quan hệ gần gũi bằng hành động nhỏ, thường xuyên</li>
+   <li><b>4</b>Giữ giờ ngủ, bữa ăn và vận động đều</li>
+  </ul>
+  <p style="margin-top:34px;font-size:30px;color:var(--muted)">Dần, Thìn, Tỵ, Thân, Dậu: năm là nền trung tính, kết quả đến từ nỗ lực của bạn.</p>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>5 / 6</span></div>
+</section>
+<section class="slide" id="s6">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div style="width:210px;height:210px;color:var(--gold)">__MARK__</div>
+  <div style="font-family:Prata,serif;font-size:72px;margin-top:30px">Kim Tuyền Thanh</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h2 style="font-size:70px">Cùng tuổi, <em>vận hạn</em><br>vẫn khác nhau</h2>
+  <p style="margin-top:36px;font-size:36px">Xem vận hạn 2027 của riêng bạn<br>theo bốn lĩnh vực và 12 tháng.</p>
+  <div style="margin-top:46px;padding:18px 46px;border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:38px;font-weight:500;letter-spacing:.04em">kimtuyenthanh.com/van-han</div>
+  <p style="margin-top:34px;font-size:28px;color:var(--muted);font-style:italic">Thấu hiểu bản thân – Sống đời an nhiên.</p>
+  <p style="margin-top:auto;font-size:23px;color:var(--muted);line-height:1.5">Năm Đinh Mùi tính từ Lập Xuân (khoảng 4/2/2027).<br>Nội dung mang tính tham khảo, không phải lời tiên đoán.</p>
+ </div>
+</section>
+</body></html>

@@ -4,10 +4,10 @@ import { createHmac } from "node:crypto";
 import { z } from "zod";
 import { TOO_MANY, rateLimit } from "@/lib/security/rate-limit";
 import { getSession } from "@/lib/supabase/server";
-import { PACKAGES, hasUnlimited, type ModuleId, type PackageId, type UnlockState, type Wallet } from "./plans";
+import { PACKAGES, UNLOCK_MODULES, hasUnlimited, type ModuleId, type PackageId, type UnlockState, type Wallet } from "./plans";
 import { createOrder, type CheckoutResult } from "./server/orders";
 
-const MODULES: readonly ModuleId[] = ["tu-vi", "bat-tu", "than-so-hoc", "chiem-tinh", "tinh-duyen", "tarot", "kinh-dich", "phong-thuy", "van-phong", "sim-so", "bien-so-xe", "dat-ten-goi-y", "dat-ten-phan-tich", "ngay-tot", "van-han"];
+const MODULES = UNLOCK_MODULES;
 const input = z.object({ module: z.enum(MODULES as [ModuleId, ...ModuleId[]]), hash: z.string().regex(/^[0-9a-f]{64}$/) });
 
 /**

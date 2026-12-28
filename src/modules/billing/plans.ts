@@ -14,6 +14,9 @@ export type ModuleId =
   | "tu-vi" | "bat-tu" | "than-so-hoc" | "chiem-tinh" | "tinh-duyen" | "tarot" | "kinh-dich"
   | "phong-thuy" | "van-phong" | "sim-so" | "bien-so-xe" | "dat-ten-goi-y" | "dat-ten-phan-tich" | "ngay-tot" | "van-han";
 
+/** Mọi module có kết quả mở bằng lượt. */
+export const UNLOCK_MODULES: readonly ModuleId[] = ["tu-vi", "bat-tu", "than-so-hoc", "chiem-tinh", "tinh-duyen", "tarot", "kinh-dich", "phong-thuy", "van-phong", "sim-so", "bien-so-xe", "dat-ten-goi-y", "dat-ten-phan-tich", "ngay-tot", "van-han"];
+
 export interface Wallet { balance: number; unlimitedUntil: string | null }
 
 export type UnlockStatus = "checking" | "guest" | "locked" | "unlocked" | "unavailable";

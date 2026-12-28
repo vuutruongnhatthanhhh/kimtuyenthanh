@@ -63,6 +63,7 @@ export type Database = {
       admin_grant: { Args: { p_admin: string; p_email: string }; Returns: "ok" | "not_found" | "already" };
       admin_revoke: { Args: { p_admin: string; p_user: string }; Returns: "ok" | "self" | "not_admin" };
       admin_set_internal: { Args: { p_admin: string; p_user: string; p_internal: boolean }; Returns: boolean };
+      admin_unlock_stats: { Args: { p_days?: number | null }; Returns: { module: string; unlock_count: number; user_count: number }[] };
       admin_set_order_test: { Args: { p_admin: string; p_order: number; p_test: boolean }; Returns: boolean };
     };
     Enums: Record<never, never>;

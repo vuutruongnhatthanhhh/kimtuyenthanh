@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/admin", label: "Tổng quan" },
   { href: "/admin/nguoi-dung", label: "Người dùng" },
   { href: "/admin/don-hang", label: "Đơn thanh toán" },
+  { href: "/admin/thong-ke", label: "Thống kê lượt mở" },
   { href: "/admin/quan-tri-vien", label: "Quản trị viên" },
 ];
 

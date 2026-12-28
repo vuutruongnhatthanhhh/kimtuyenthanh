@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prata&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--night:#1c120d;--umber:#2d1e16;--raised:#38271c;--card:#493123;--gold:#c6a15b;--gold-soft:#d4b47a;--ink:#e8d5b5;--soft:#c9ae8d;--muted:#a68b70;--line:#59432e;--deep:#100b08;--kim:#e2d9c8;--moc:#a9b98a;--thuy:#a5b8bd;--hoa:#dc9a7c;--tho:#d4b47a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.slide{position:relative;width:1080px;height:1920px;overflow:hidden;background-color:var(--night);
+ background-image:repeating-linear-gradient(92deg,rgb(255 220 160/.014) 0 2px,transparent 2px 7px),repeating-linear-gradient(88deg,rgb(0 0 0/.07) 0 1px,transparent 1px 13px),radial-gradient(ellipse 80% 45% at 50% 38%,#3a2618 0%,transparent 70%);
+ color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.55}
+.frame{position:absolute;inset:44px;border:1.5px solid var(--line);border-radius:6px}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgb(198 161 91/.28);border-radius:3px}
+.rings{position:absolute;left:50%;top:700px;width:1500px;height:1500px;transform:translate(-50%,-50%);opacity:.5}
+.content{position:absolute;left:110px;right:130px;top:170px;bottom:380px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:20px;font-family:Prata,serif;font-size:40px;color:var(--ink)}
+.brand svg{width:68px;height:68px;color:var(--gold)}
+.kicker{font-size:26px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2{font-family:'Noto Serif Display',serif;font-weight:500;line-height:1.16;text-wrap:balance}
+h1{font-size:112px}h2{font-size:84px}
+em{font-style:italic;color:var(--gold-soft)}
+.rule{width:120px;height:2px;background:var(--gold);margin:36px 0}
+p{font-size:38px;color:var(--soft)}
+.num{font-family:Prata,serif;color:var(--gold);font-size:30px;letter-spacing:.15em}
+.foot{position:absolute;left:110px;right:130px;bottom:150px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);letter-spacing:.06em}
+.card{background:linear-gradient(180deg,var(--raised),var(--umber));border:1.5px solid var(--line);border-radius:22px;padding:38px 42px}
+.card b{font-family:'Noto Serif Display',serif;font-weight:500;font-size:44px;color:var(--ink);display:block;margin-bottom:6px}
+.card span{font-size:32px;color:var(--soft);display:block;line-height:1.5}
+.stack{display:flex;flex-direction:column;gap:26px}
+.card span.chip{display:inline-block;font-size:25px;line-height:1.5;color:var(--gold);padding:6px 20px;border-radius:99px;border:1.5px solid var(--gold);color:var(--gold);font-size:25px;font-weight:600;letter-spacing:.08em;margin-bottom:14px}
+.card span.chip.bad{border-color:var(--hoa);color:var(--hoa)}
+.card span.chip.good{border-color:var(--moc);color:var(--moc)}
+.dots{display:flex;gap:10px;margin-top:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold);width:36px;border-radius:99px}
+.sw{display:flex;gap:22px;margin-top:10px}
+.sw div{flex:1;text-align:center;font-size:27px;color:var(--soft)}
+.sw div i{display:block;height:130px;border-radius:18px;border:1.5px solid rgb(232 213 181/.25);margin-bottom:12px}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.years div{background:var(--umber);border:1.5px solid var(--line);border-radius:18px;padding:22px 28px}
+.years b{font-family:Prata,serif;font-weight:400;font-size:46px;color:var(--gold-soft);display:block;line-height:1.1}
+.years span{font-size:27px;color:var(--soft)}
+
+.grp{display:flex;align-items:center;gap:30px}
+.grp .nm{flex:0 0 372px;white-space:nowrap;font-family:Prata,serif;font-size:40px;color:var(--gold-soft);line-height:1.2}
+.grp .nm small{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:23px;letter-spacing:.14em;color:var(--muted);margin-top:6px}
+.grp span{font-size:34px;color:var(--soft);line-height:1.45}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card.grp{padding:56px 40px}.pairs{gap:22px}.pairs div{padding:52px 20px!important;font-size:58px!important;background:linear-gradient(180deg,var(--raised),var(--umber));border:1.5px solid var(--line);border-radius:20px;padding:34px 20px;text-align:center;font-family:Prata,serif;font-size:50px;color:var(--gold-soft)}
+.pairs div i{font-style:normal;color:var(--muted);margin:0 12px}
+</style></head><body>
+<section class="slide" id="s1">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div class="brand" style="margin-bottom:auto">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div class="kicker">Tình duyên · 12 con giáp</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h1 style="font-size:100px">Tuổi nào dễ<br><em>nên duyên</em><br>với nhau?</h1>
+  <p style="margin-top:46px;font-size:36px">Tam hợp và lục hợp<br>trong 12 con giáp</p>
+  <div style="margin-top:auto;font-size:28px;color:var(--gold);letter-spacing:.2em">VUỐT ĐỂ XEM  →</div>
+ </div>
+</section>
+<section class="slide" id="s2"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">01 · TAM HỢP</div>
+  <h2 style="margin-top:20px;font-size:76px">Ba tuổi <em>cùng một nhịp</em></h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card grp"><div class="nm">Thân · Tý · Thìn<small>CỤC THỦY</small></div><span>Nhanh nhạy, linh hoạt, cùng nhau tiến lên.</span></div>
+   <div class="card grp"><div class="nm">Tỵ · Dậu · Sửu<small>CỤC KIM</small></div><span>Chín chắn, bền bỉ, thực tế và đáng tin.</span></div>
+   <div class="card grp"><div class="nm">Dần · Ngọ · Tuất<small>CỤC HỎA</small></div><span>Nhiệt huyết, chung lý tưởng, nhiều năng lượng.</span></div>
+   <div class="card grp"><div class="nm">Hợi · Mão · Mùi<small>CỤC MỘC</small></div><span>Hiền hòa, giàu tình cảm, tạo cảm giác ấm áp.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>2 / 5</span></div>
+</section>
+<section class="slide" id="s3"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">02 · LỤC HỢP</div>
+  <h2 style="margin-top:20px;font-size:76px">Từng cặp <em>ăn&nbsp;ý</em> với nhau</h2>
+  <div class="rule"></div>
+  <div class="pairs">
+   <div>Tý<i>·</i>Sửu</div><div>Dần<i>·</i>Hợi</div>
+   <div>Mão<i>·</i>Tuất</div><div>Thìn<i>·</i>Dậu</div>
+   <div>Tỵ<i>·</i>Thân</div><div>Ngọ<i>·</i>Mùi</div>
+  </div>
+  <div style="margin-top:26px;border:1.5px solid var(--gold);border-radius:20px;padding:34px 30px;text-align:center;background:linear-gradient(180deg,var(--raised),var(--umber))"><span class="chip" style="display:inline-block;padding:6px 20px;border-radius:99px;border:1.5px solid var(--gold);color:var(--gold);font-size:25px;font-weight:600;letter-spacing:.08em">CÙNG TUỔI</span><div style="font-family:Prata,serif;font-size:58px;color:var(--gold-soft);margin-top:12px">Tỵ<span style="color:var(--muted);margin:0 14px">·</span>Tỵ</div><div style="font-size:30px;color:var(--soft);margin-top:6px">Cùng nhịp nên dễ đồng cảm với nhau.</div></div>
+  <p style="margin-top:28px;font-size:32px">Sáu cặp lục hợp thường dễ hiểu ý nhau.</p>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>3 / 5</span></div>
+</section>
+<section class="slide" id="s4"><div class="frame"></div>
+ <div class="content">
+  <div class="brand">__MARK__<span>Kim Tuyền Thanh</span></div>
+  <div style="margin-top:80px" class="num">03 · NHƯNG ĐÂY CHỈ LÀ MỘT PHẦN</div>
+  <h2 style="margin-top:20px;font-size:76px">Tình duyên còn xem <em>nhiều lớp</em></h2>
+  <div class="rule"></div>
+  <div class="stack">
+   <div class="card"><b>Nạp âm</b><span>So hành của năm sinh: sinh, khắc hay bình hòa.</span></div>
+   <div class="card"><b>Cung phi</b><span>Hướng hợp với mỗi người trong ngôi nhà chung.</span></div>
+   <div class="card"><b>Bát Tự</b><span>Nhìn sâu hơn vào ngày giờ sinh của cả hai.</span></div>
+   <div class="card"><b>Thần số học</b><span>Con số chủ đạo cho thấy nhịp sống và cách yêu.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>kimtuyenthanh.com</span><span>4 / 5</span></div>
+</section>
+<section class="slide" id="s5">
+ <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="#c6a15b"><circle cx="50" cy="50" r="48" stroke-width=".12"/><circle cx="50" cy="50" r="38" stroke-width=".12" stroke-dasharray=".4 1"/><circle cx="50" cy="50" r="28" stroke-width=".12"/><circle cx="50" cy="50" r="18" stroke-width=".12" stroke-dasharray=".4 1"/></svg>
+ <div class="frame"></div>
+ <div class="content" style="justify-content:center;align-items:center;text-align:center">
+  <div style="width:210px;height:210px;color:var(--gold)">__MARK__</div>
+  <div style="font-family:Prata,serif;font-size:72px;margin-top:30px">Kim Tuyền Thanh</div>
+  <div class="rule" style="margin:34px auto"></div>
+  <h2 style="font-size:70px">Xem <em>tuổi vợ chồng</em><br>của hai người</h2>
+  <p style="margin-top:36px;font-size:36px">So nạp âm, can chi, cung phi, Bát Tự<br>và thần số học, kèm căn cứ rõ ràng.</p>
+  <div style="margin-top:46px;padding:18px 46px;border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:38px;font-weight:500;letter-spacing:.04em">kimtuyenthanh.com/tinh-duyen</div>
+  <p style="margin-top:34px;font-size:28px;color:var(--muted);font-style:italic">Thấu hiểu bản thân – Sống đời an nhiên.</p>
+  <p style="margin-top:auto;font-size:23px;color:var(--muted)">Nội dung mang tính tham khảo, không phán hợp hay không hợp.</p>
+ </div>
+</section>
+</body></html>
